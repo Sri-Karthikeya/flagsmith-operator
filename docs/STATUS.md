@@ -105,3 +105,11 @@ Also unverified: the `--jq` filters in `references/` (they use the same guessed 
 - T1 evidence: [CLI install and help capture](evidence/2026-11-28_T1.txt). Matrix updated for M01, M08, M10, and M19. No login/auth command was run during T1.
 - Next task: T2 (`flagsmith auth status`, then `preflight.py`). Stop after recording T2. No credentials have been displayed, logged, or stored.
 - Latest checkpoint commits: `02da6b6` (`Record T0 baseline`) and `bc7fe60` (`Record T1 CLI prerequisite`).
+
+### T2 result (2026-11-28)
+
+- `flagsmith auth status`: exit 1, not logged in. No login or credential access was performed.
+- `preflight.py`: `ready=false`, exit 3; CLI v2.0.0 detected, login failed, context and server checks skipped.
+- `FLAGSMITH_SANDBOX` and `FLAGSMITH_SANDBOX_PROJECT` are unset in this shell. No project or environment was resolved, and no live command was run.
+- Evidence: `docs/evidence/2026-11-28_T2.txt` (identity/token-like output scrubbed).
+- T2 cannot pass until the human completes the login and sandbox environment setup in Part B section 3. Codex must not proceed to T3 until a fresh preflight confirms the expected sandbox project and environment.

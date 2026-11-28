@@ -1,0 +1,23 @@
+﻿T2 read-only login/sandbox preflight checks, 2026-11-28
+FLAGSMITH_SANDBOX=<unset>
+FLAGSMITH_SANDBOX_PROJECT=<unset>
+
+=== flagsmith auth status (identity/token-like values scrubbed) ===
+flagsmith.exe : Error: not logged in
+At line:10 char:16
++ $authOutput = (& flagsmith auth status 2>&1 | Out-String)
++                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error: not logged in:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Run `flagsmith login`, or set FLAGSMITH_API_KEY for non-interactive use.
+
+exit=1
+
+=== python skill/flagsmith-operator/scripts/preflight.py ===
+cli=ok (flagsmith 2.0.0)
+login=fail (not logged in; run 'flagsmith login' or set static credentials in the environment)
+context=skipped
+server=skipped
+ready=false
+exit=3
