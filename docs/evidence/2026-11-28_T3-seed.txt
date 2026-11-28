@@ -1,0 +1,44 @@
+T3 seed CLI output supplied by human from authenticated PowerShell terminal, 2026-11-28
+Project/environment confirmed by T2: operator-sandbox / Development.
+
+flagsmith feature create new_checkout --description "T3 sandbox seed"
+Created feature new_checkout (308137)
+Feature         new_checkout (308137)
+Description     T3 sandbox seed
+Type            standard
+Default value   -
+Enabled         false
+
+flagsmith feature create banner_text --description "T3 sandbox seed" --value "Welcome"
+Created feature banner_text (308138)
+Feature         banner_text (308138)
+Description     T3 sandbox seed
+Type            standard
+Default value   Welcome
+Enabled         false
+
+flagsmith feature create old_banner --description "T3 sandbox seed" --enabled
+Created feature old_banner (308139)
+Feature         old_banner (308139)
+Description     T3 sandbox seed
+Type            standard
+Default value   -
+Enabled         true
+
+flagsmith feature list
+NAME               ID       TYPE           DEFAULT VALUE   DESCRIPTION
+show_demo_button   308120   multivariate   control
+new_checkout       308137   standard       -               T3 sandbox seed
+banner_text        308138   standard       Welcome         T3 sandbox seed
+old_banner         308139   standard       -               T3 sandbox seed
+
+4 features
+
+flagsmith flag list
+NAME               TYPE           STATE   VALUE     LIFECYCLE
+show_demo_button   multivariate   off     control   new
+new_checkout       standard       off     -         new
+banner_text        standard       off     Welcome   new
+old_banner         standard       on      -         new
+
+4 flags
