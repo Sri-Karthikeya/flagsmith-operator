@@ -113,3 +113,11 @@ Also unverified: the `--jq` filters in `references/` (they use the same guessed 
 - `FLAGSMITH_SANDBOX` and `FLAGSMITH_SANDBOX_PROJECT` are unset in this shell. No project or environment was resolved, and no live command was run.
 - Evidence: `docs/evidence/2026-11-28_T2.txt` (identity/token-like output scrubbed).
 - T2 cannot pass until the human completes the login and sandbox environment setup in Part B section 3. Codex must not proceed to T3 until a fresh preflight confirms the expected sandbox project and environment.
+
+### T2 retry after human setup report (2026-11-28)
+
+- The human reports that `flagsmith init` wrote `flagsmith.json` and set `FLAGSMITH_SANDBOX=1` / `FLAGSMITH_SANDBOX_PROJECT=operator-sandbox` in their terminal.
+- In Codex's command environment, with those two sandbox variables set for the check, `flagsmith auth status` still exits 1 (`not logged in`) and `preflight.py` returns `ready=false` (exit 3). The login/context checks cannot be confirmed from this process; it may not share the terminal's authentication store.
+- No credentials were inspected, copied, or requested. No project or environment was resolved, and T3 was not run.
+- Evidence: `docs/evidence/2026-11-28_T2-retry.txt`.
+- T2 remains pending. Do not continue until the human confirms the read-only `flagsmith auth status` and preflight result from the same terminal context, with any personal identity details redacted. Never share credential values.
