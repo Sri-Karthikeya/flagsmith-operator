@@ -1,0 +1,94 @@
+﻿T0 baseline, 2026-11-28 (Windows PowerShell)
+Python: 3.11.9
+Required T0 repository files: all present
+
+=== pip install pytest ruff mypy ===
+python.exe : WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection 
+broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000020AF4F4DE10>: Failed 
+to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its 
+access permissions')': /simple/pytest/
+At line:8 char:1
++ & .venv/Scripts/python.exe -m pip install pytest ruff mypy 2>&1 | Out ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Retryi.../simple/pytest/:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 
+'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000020AF827DD50>: Failed to 
+establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access 
+permissions')': /simple/pytest/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 
+'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000020AF827E410>: Failed to 
+establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access 
+permissions')': /simple/pytest/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 
+'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000020AF827F250>: Failed to 
+establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access 
+permissions')': /simple/pytest/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 
+'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000020AF827F9D0>: Failed to 
+establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access 
+permissions')': /simple/pytest/
+ERROR: Could not find a version that satisfies the requirement pytest (from versions: none)
+ERROR: No matching distribution found for pytest
+exit=1
+
+=== pytest tests/unit tests/failure -q ===
+python.exe : E:\hackathon\flagsmith-operator\.venv\Scripts\python.exe: No module named pytest
+At line:12 char:1
++ & .venv/Scripts/python.exe -m pytest tests/unit tests/failure -q 2>&1 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\hackathon\fl...le named pytest:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit=1
+
+=== ruff check . ===
+python.exe : E:\hackathon\flagsmith-operator\.venv\Scripts\python.exe: No module named ruff
+At line:16 char:1
++ & .venv/Scripts/python.exe -m ruff check . 2>&1 | Out-String -Stream  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\hackathon\fl...dule named ruff:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit=1
+
+=== mypy --strict skill ===
+python.exe : E:\hackathon\flagsmith-operator\.venv\Scripts\python.exe: No module named mypy
+At line:20 char:1
++ & .venv/Scripts/python.exe -m mypy --strict skill 2>&1 | Out-String - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\hackathon\fl...dule named mypy:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit=1
+
+=== python package_skill.py ===
+built=E:\hackathon\flagsmith-operator\dist\flagsmith-operator.zip
+files=24
+size_bytes=41312
+  flagsmith-operator/assets/report-template.md
+  flagsmith-operator/references/cli-quickref.md
+  flagsmith-operator/references/evaluation-debugging.md
+  flagsmith-operator/references/feature-management.md
+  flagsmith-operator/references/flag-maintenance.md
+  flagsmith-operator/references/incident-response.md
+  flagsmith-operator/references/release-workflow.md
+  flagsmith-operator/references/safety-rules.md
+  flagsmith-operator/scripts/find_flag_references.py
+  flagsmith-operator/scripts/generate_report.py
+  flagsmith-operator/scripts/lib/__init__.py
+  flagsmith-operator/scripts/lib/adapter.py
+  flagsmith-operator/scripts/lib/cli.py
+  flagsmith-operator/scripts/lib/context.py
+  flagsmith-operator/scripts/lib/guard.py
+  flagsmith-operator/scripts/lib/output.py
+  flagsmith-operator/scripts/lib/reader.py
+  flagsmith-operator/scripts/lib/redact.py
+  flagsmith-operator/scripts/lib/store.py
+  flagsmith-operator/scripts/preflight.py
+  flagsmith-operator/scripts/restore.py
+  flagsmith-operator/scripts/snapshot.py
+  flagsmith-operator/scripts/verify_change.py
+  flagsmith-operator/SKILL.md
+exit=0

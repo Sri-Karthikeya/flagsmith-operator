@@ -90,3 +90,15 @@ Also unverified: the `--jq` filters in `references/` (they use the same guessed 
 7. Install the skill in Claude Code and Codex; run the 16 evals with and without the skill; record steps and tokens; fill the README token section.
 8. Run the demo (`docs/DEMO_SCRIPT.md`), record, link the video in the README.
 9. Log every run in `docs/TEST_LOG.md` with evidence under `docs/evidence/`; add section 7 "Done by Codex" here.
+
+## 7. Done by Codex
+
+### T0 baseline (2026-11-28)
+
+- All required repository files listed in Part B section 4 are present.
+- Environment: Windows PowerShell, Python 3.11.9, Git available. The repository was on `main` at `90fe5e5` before the T0 checkpoint. `.venv` was created locally.
+- `pip install pytest ruff mypy` failed because network access is blocked (`WinError 10013`); none of the packages are available in `.venv`.
+- `pytest tests/unit tests/failure -q`, `ruff check .`, and `mypy --strict skill` could not run because their packages are unavailable. These are blocked, not passing.
+- `python package_skill.py` passed: 24 files, 41,312 bytes. No CLI or Flagsmith account was accessed; no live behavior is verified.
+- Evidence: `docs/evidence/2026-11-28_T0.txt`.
+- Next task: T1 (inspect/install the official Flagsmith CLI and capture help). Do not proceed to T2 until T1 is complete. Part B requires human approval before installing software; installation was not attempted.
