@@ -120,4 +120,7 @@ Also unverified: the `--jq` filters in `references/` (they use the same guessed 
 - In Codex's command environment, with those two sandbox variables set for the check, `flagsmith auth status` still exits 1 (`not logged in`) and `preflight.py` returns `ready=false` (exit 3). The login/context checks cannot be confirmed from this process; it may not share the terminal's authentication store.
 - No credentials were inspected, copied, or requested. No project or environment was resolved, and T3 was not run.
 - Evidence: `docs/evidence/2026-11-28_T2-retry.txt`.
-- T2 remains pending. Do not continue until the human confirms the read-only `flagsmith auth status` and preflight result from the same terminal context, with any personal identity details redacted. Never share credential values.
+- The human supplied sanitized terminal output confirming `flagsmith auth status` succeeded and `preflight.py` returned `ready=true`: project `operator-sandbox`, environment `Development`, server `2.295.2`, writes supported, production=no. T2 is complete based on that user-terminal evidence.
+- Codex's command environment still reports not logged in, so its keychain-backed auth context is not shared. T3 live writes cannot be issued from Codex until an authorized execution path is available. Do not request or copy credentials; a CLI command run by the human in their already-authenticated terminal is an option if needed.
+- Evidence: `docs/evidence/2026-11-28_T2-human-terminal.txt` (email and token expiry details redacted), in addition to the Codex retry evidence above.
+- T3 is next. The percentage-split segment requirement remains for T4; do not mark anything Tested live until its evidence is saved.
