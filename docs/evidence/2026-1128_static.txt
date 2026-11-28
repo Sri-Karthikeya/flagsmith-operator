@@ -1,0 +1,6 @@
+# python -m compileall (stand-in; ruff and mypy NOT run: not installable here)
+compile-ok
+# best-effort static check (not equivalent to ruff/mypy)
+tests/unit/test_output.py:6: unused import support
+tests/unit/test_redact.py:5: unused import support
+static issues: 2

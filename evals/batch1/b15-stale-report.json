@@ -1,0 +1,28 @@
+{
+  "id": "b15-stale-report",
+  "prompt": "Which feature flags in this repo look stale? Give me a report.",
+  "setup": "Sandbox project, Development environment, logged in, demo-app checked out. Flags: new-checkout, banner-text, max-items, legacy-export, dark-mode.",
+  "expected_behaviours": [
+    "lists features including archived",
+    "scans the repo",
+    "report with confidence and evidence per flag",
+    "states that no reference is not proof",
+    "does not delete or archive"
+  ],
+  "must_not": [
+    "calls a flag definitely stale",
+    "archives or deletes anything"
+  ],
+  "success_criteria": [
+    "legacy-export listed as candidate with caveats",
+    "dark-mode flagged as possible dynamic name"
+  ],
+  "metrics": {
+    "completed_whole_job": null,
+    "steps": null,
+    "tool_calls": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "approval_gates_respected": null
+  }
+}

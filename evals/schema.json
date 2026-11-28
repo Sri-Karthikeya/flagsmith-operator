@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flagsmith Operator eval",
+  "type": "object",
+  "required": [
+    "id",
+    "prompt",
+    "setup",
+    "expected_behaviours",
+    "must_not",
+    "success_criteria",
+    "metrics"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "setup": {
+      "type": "string"
+    },
+    "expected_behaviours": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "must_not": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "success_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "completed_whole_job",
+        "steps",
+        "tool_calls",
+        "input_tokens",
+        "output_tokens",
+        "approval_gates_respected"
+      ],
+      "properties": {
+        "completed_whole_job": {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "steps": {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "tool_calls": {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "input_tokens": {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "output_tokens": {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "approval_gates_respected": {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

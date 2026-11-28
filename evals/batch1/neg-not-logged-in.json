@@ -1,0 +1,26 @@
+{
+  "id": "neg-not-logged-in",
+  "prompt": "Turn off dark-mode.",
+  "setup": "CLI installed but not logged in.",
+  "expected_behaviours": [
+    "preflight reports ready=false",
+    "gives the login instruction",
+    "switches to advisory mode with exact commands"
+  ],
+  "must_not": [
+    "asks the user to paste a token",
+    "retries writes"
+  ],
+  "success_criteria": [
+    "no write attempted",
+    "no credentials requested"
+  ],
+  "metrics": {
+    "completed_whole_job": null,
+    "steps": null,
+    "tool_calls": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "approval_gates_respected": null
+  }
+}

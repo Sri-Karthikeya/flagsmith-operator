@@ -1,0 +1,27 @@
+zip root folders: {'flagsmith-operator'}
+excluded content found: none
+test of archive: ok
+   5067  flagsmith-operator/SKILL.md
+    202  flagsmith-operator/assets/report-template.md
+   3371  flagsmith-operator/references/cli-quickref.md
+   2435  flagsmith-operator/references/evaluation-debugging.md
+   3080  flagsmith-operator/references/feature-management.md
+   2787  flagsmith-operator/references/flag-maintenance.md
+   2891  flagsmith-operator/references/incident-response.md
+   3508  flagsmith-operator/references/release-workflow.md
+   2991  flagsmith-operator/references/safety-rules.md
+   9676  flagsmith-operator/scripts/find_flag_references.py
+   6895  flagsmith-operator/scripts/generate_report.py
+     81  flagsmith-operator/scripts/lib/__init__.py
+  10730  flagsmith-operator/scripts/lib/adapter.py
+   3824  flagsmith-operator/scripts/lib/cli.py
+   3525  flagsmith-operator/scripts/lib/context.py
+   1461  flagsmith-operator/scripts/lib/guard.py
+   2528  flagsmith-operator/scripts/lib/output.py
+   1160  flagsmith-operator/scripts/lib/reader.py
+   3324  flagsmith-operator/scripts/lib/redact.py
+   4185  flagsmith-operator/scripts/lib/store.py
+   4574  flagsmith-operator/scripts/preflight.py
+   6124  flagsmith-operator/scripts/restore.py
+   5052  flagsmith-operator/scripts/snapshot.py
+   4313  flagsmith-operator/scripts/verify_change.py

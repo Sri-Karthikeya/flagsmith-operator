@@ -1,0 +1,5 @@
+{
+  "project": {"name": "hackathon-sandbox", "id": 101},
+  "environment": {"name": "Development", "key": "DEVELOPMENT_SDK_KEY_EXAMPLE"},
+  "api_url": "https://flagsmith.example.test"
+}

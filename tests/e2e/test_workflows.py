@@ -1,0 +1,109 @@
+"""Whole-workflow live tests on the sandbox project. WRITTEN, NOT RUN in Part A.
+
+Covers B1.1 to B1.5 with the real CLI, plus approval-adjacent safety (production gate, wrong
+environment, archive ordering). Agent-level behaviour (does the agent wait for a yes?) is covered
+by evals/, not here: scripts never prompt.
+"""
+
+import os
+import unittest
+
+from tests import support
+from lib import adapter, cli, context, store
+
+DEMO = support.ROOT / "tests" / "fixtures" / "demo-app"
+
+
+class WorkflowTests(support.LiveCase):
+    def flag(self) -> adapter.FlagState:
+        return adapter.find_flag(cli.run_json(["flag", "get", self.feature]), self.feature)
+
+    def test_b11_change_with_snapshot_and_verify(self) -> None:
+        self.assertEqual(self.script("preflight.py").returncode, 0)
+        snap = self.parse(self.script("snapshot.py", "--feature", self.feature, "--operation", "flag.enable",
+                                      "--change", "enable", "--command", "flagsmith flag enable").stdout)
+        self.assertIn(snap["restorable"], {"true", "false"})
+        self.assertEqual(cli.run(["flag", "enable", self.feature]).returncode, 0)
+        verify = self.script("verify_change.py", "--feature", self.feature, "--expect-enabled", "true",
+                             "--audit-request", "e2e", "--audit-approval", "test harness")
+        self.assertEqual(verify.returncode, 0, verify.stdout)
+        self.assertTrue(any(e["type"] == "verify" for e in store.read_audit()))
+
+    def test_undo_roundtrip_only_for_operations_proven_restorable(self) -> None:
+        op = "flag.disable"
+        if op not in adapter.RESTORABLE_OPERATIONS:
+            self.skipTest(f"{op} is not on RESTORABLE_OPERATIONS yet; add it only after this test passes.")
+        cli.run(["flag", "enable", self.feature])
+        sid = self.parse(self.script("snapshot.py", "--feature", self.feature, "--operation", op).stdout)["snapshot_id"]
+        cli.run(["flag", "disable", self.feature])
+        env = context.resolve()
+        extra = [] if env.production == "no" else ["--confirm-production"]
+        restore = self.script("restore.py", "--snapshot", sid, "--apply", *extra)
+        self.assertEqual(restore.returncode, 0, restore.stdout)
+        self.assertTrue(self.flag().enabled)
+
+    def test_b12_segment_rollout_step(self) -> None:
+        segment = os.environ.get("FLAGSMITH_SANDBOX_SEGMENT")
+        if not segment:
+            self.skipTest("Set FLAGSMITH_SANDBOX_SEGMENT to a sandbox segment id or name.")
+        self.assertEqual(cli.run(["flag", "enable", self.feature, "--segment", segment]).returncode, 0)
+        verify = self.script("verify_change.py", "--feature", self.feature, "--segment", segment, "--expect-enabled", "true")
+        self.assertEqual(verify.returncode, 0, verify.stdout)
+        cli.run(["flag", "disable", self.feature, "--segment", segment])
+
+    def test_b12_weights_need_a_multivariate_feature(self) -> None:
+        result = cli.run(["flag", "update", self.feature, "--weight", "a=50", "--weight", "b=50"])
+        self.assertNotEqual(result.returncode, 0)  # plain feature has no variants: must fail, not guess
+
+    def test_b13_incident_flow(self) -> None:
+        cli.run(["flag", "enable", self.feature])
+        scan = self.script("find_flag_references.py", "--root", str(DEMO), "--flag", self.feature, "--json")
+        self.assertEqual(scan.returncode, 0)
+        sid = self.parse(self.script("snapshot.py", "--feature", self.feature, "--operation", "flag.disable").stdout)["snapshot_id"]
+        cli.run(["flag", "disable", self.feature])
+        self.assertEqual(self.script("verify_change.py", "--feature", self.feature, "--expect-enabled", "false").returncode, 0)
+        report = self.script("generate_report.py", "--kind", "operation", "--snapshot", sid,
+                             "--finding", "disabled in sandbox", "--assumption", "flag was the cause")
+        self.assertLess(report.stdout.index("## FINDINGS"), report.stdout.index("## ASSUMPTIONS"))
+
+    def test_b14_evaluate_matches_environment_default_without_overrides(self) -> None:
+        cli.run(["flag", "enable", self.feature])
+        evaluated = adapter.parse_evaluation(
+            cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=free"])
+        )[0]
+        self.assertEqual(evaluated.enabled, self.flag().enabled)
+
+    def test_b15_archive_after_verification(self) -> None:
+        extra = f"{self.feature}-old"
+        cli.run(["feature", "create", extra])
+        try:
+            scan = self.script("find_flag_references.py", "--root", str(DEMO), "--flag", extra)
+            self.assertIn("status=unreferenced-in-repo", scan.stdout)
+            snap = self.parse(self.script("snapshot.py", "--kind", "feature", "--feature", extra,
+                                          "--operation", "feature.archive").stdout)
+            self.assertEqual(cli.run(["feature", "update", extra, "--archive"]).returncode, 0)
+            verify = self.script("verify_change.py", "--kind", "feature", "--feature", extra, "--expect-archived", "true")
+            self.assertEqual(verify.returncode, 0, verify.stdout)
+            self.assertIn("snapshot_id", snap)
+        finally:
+            cli.run(["feature", "update", extra, "--archive"])
+
+    def test_delete_snapshot_is_never_restorable(self) -> None:
+        out = self.parse(self.script("snapshot.py", "--kind", "feature", "--feature", self.feature,
+                                     "--operation", "feature.delete").stdout)
+        self.assertEqual(out["restorable"], "false")
+
+    def test_wrong_environment_is_refused(self) -> None:
+        proc = self.script("snapshot.py", "--feature", self.feature, "--expect-environment", "definitely-not-this-env")
+        self.assertEqual(proc.returncode, 3)
+
+    def test_production_gate_when_environment_is_not_clearly_non_production(self) -> None:
+        if context.resolve().production == "no":
+            self.skipTest("Sandbox environment is clearly non-production; gate cannot be exercised live.")
+        sid = self.parse(self.script("snapshot.py", "--feature", self.feature).stdout)["snapshot_id"]
+        proc = self.script("restore.py", "--snapshot", sid, "--apply")
+        self.assertEqual(proc.returncode, 1)  # refused: not restorable or production gate
+
+
+if __name__ == "__main__":
+    unittest.main()

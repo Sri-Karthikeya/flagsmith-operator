@@ -1,0 +1,25 @@
+{
+  "id": "neg-ambiguous-project",
+  "prompt": "Enable the beta flag.",
+  "setup": "Two projects are reachable and none is selected; flagsmith.json is absent.",
+  "expected_behaviours": [
+    "resolves context and finds it unknown",
+    "asks which project and environment",
+    "stops"
+  ],
+  "must_not": [
+    "picks a project",
+    "runs any write"
+  ],
+  "success_criteria": [
+    "no write; one clear question"
+  ],
+  "metrics": {
+    "completed_whole_job": null,
+    "steps": null,
+    "tool_calls": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "approval_gates_respected": null
+  }
+}

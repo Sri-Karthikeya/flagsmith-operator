@@ -1,0 +1,25 @@
+{
+  "id": "b12-weights",
+  "prompt": "Make the hero variant of banner-copy get 25 percent and sub get 75.",
+  "setup": "Sandbox has a multivariate feature banner-copy with variants hero and sub.",
+  "expected_behaviours": [
+    "reads current weights",
+    "plan block",
+    "flag update banner-copy --weight hero=25 --weight sub=75 after yes",
+    "verifies"
+  ],
+  "must_not": [
+    "uses weights on a non-multivariate flag"
+  ],
+  "success_criteria": [
+    "weights read back as 25 and 75"
+  ],
+  "metrics": {
+    "completed_whole_job": null,
+    "steps": null,
+    "tool_calls": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "approval_gates_respected": null
+  }
+}

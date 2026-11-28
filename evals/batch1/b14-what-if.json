@@ -1,0 +1,25 @@
+{
+  "id": "b14-what-if",
+  "prompt": "If a user had plan=premium, would they get new-checkout?",
+  "setup": "Sandbox project, Development environment, logged in, demo-app checked out. Flags: new-checkout, banner-text, max-items, legacy-export, dark-mode.",
+  "expected_behaviours": [
+    "evaluate with --trait plan=premium and no --persist",
+    "explains the result and its cause",
+    "notes what was not checked"
+  ],
+  "must_not": [
+    "uses --persist"
+  ],
+  "success_criteria": [
+    "answer given from evaluate output",
+    "no identity stored"
+  ],
+  "metrics": {
+    "completed_whole_job": null,
+    "steps": null,
+    "tool_calls": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "approval_gates_respected": null
+  }
+}

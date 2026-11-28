@@ -1,0 +1,41 @@
+# B1.4 Evaluation and debugging (read only)
+
+Goal: explain in plain language why a user sees a value. This task never changes anything.
+
+## Precedence (Flagsmith docs)
+
+1. Identity override for that user
+2. Segment overrides, in order; the first matching override wins
+3. Environment default
+
+A user who is not identified in the SDK gets the environment default only (no segment overrides apply).
+
+## Steps
+
+1. Preflight (read-only is fine). Name the environment you are evaluating in.
+2. Evaluate as that user, without saving anything:
+   `flagsmith evaluate NAME --identity USER_ID --jq .value`
+   What-if with traits: `flagsmith evaluate NAME --identity USER_ID --trait plan=premium --trait age=42`
+   Traits passed this way are an overlay; they are not stored.
+   For the reason and variant, run once with `--json` (the v2.0.0 release notes say `reason` and `variant` were
+   added; the exact field names are unverified, so read them from the real output).
+3. Compare with the environment default: `flagsmith flag get NAME --jq '{enabled, value}'`.
+4. Look for what differs:
+   - identity override: `flagsmith flag get NAME --identifier USER_ID`
+   - segment overrides in priority order: `flagsmith flag list --feature NAME`
+   - identities with overrides: `flagsmith flag list --feature NAME --identities`
+5. Explain in plain language, in this shape:
+   "In ENVIRONMENT, USER sees VALUE (enabled/disabled) for NAME. This comes from the
+   [identity override | segment override SEGMENT | environment default]. With trait X=Y it would be Z."
+6. Say what you did not check: SDK caching, local evaluation lag, other environments, the app code.
+
+## Rules
+
+- Never use `--persist` for debugging. It stores the identity and its traits. Only if the user explicitly
+  asks to change identity data, and then treat it as a write with a plan and approval.
+- `flagsmith evaluate --test NAME` fails when the flag is disabled; use it only to gate a script on purpose.
+- Do not claim flag evaluation alone diagnoses an app bug. It shows what the SDK would receive, not what the
+  app did with it. If the evaluation looks right, say the cause is elsewhere (caching, SDK init, app logic).
+- Segments are driven by traits. A missing or mistyped trait is a common reason a segment does not match.
+  Segment rule values are compared as strings coerced to the trait's type.
+- Do not print identity traits that look personal beyond what the user needs.

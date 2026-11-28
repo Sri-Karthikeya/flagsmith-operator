@@ -1,0 +1,170 @@
+test_assumptions_list_is_present (tests.unit.test_adapter.AdapterTests.test_assumptions_list_is_present) ... ok
+test_bool_is_not_integer (tests.unit.test_adapter.AdapterTests.test_bool_is_not_integer) ... ok
+test_find_flag (tests.unit.test_adapter.AdapterTests.test_find_flag) ... ok
+test_list_shapes (tests.unit.test_adapter.AdapterTests.test_list_shapes) ... ok
+test_missing_field_raises_with_names_tried (tests.unit.test_adapter.AdapterTests.test_missing_field_raises_with_names_tried) ... ok
+test_name_and_value_alternatives (tests.unit.test_adapter.AdapterTests.test_name_and_value_alternatives) ... ok
+test_norm (tests.unit.test_adapter.AdapterTests.test_norm) ... ok
+test_parse_config_forms (tests.unit.test_adapter.AdapterTests.test_parse_config_forms) ... ok
+test_parse_evaluation (tests.unit.test_adapter.AdapterTests.test_parse_evaluation) ... ok
+test_parse_features (tests.unit.test_adapter.AdapterTests.test_parse_features) ... ok
+test_parse_flags_from_example_fixture (tests.unit.test_adapter.AdapterTests.test_parse_flags_from_example_fixture) ... ok
+test_parse_version (tests.unit.test_adapter.AdapterTests.test_parse_version) ... ok
+test_restorable_list_starts_empty_and_delete_never_restorable (tests.unit.test_adapter.AdapterTests.test_restorable_list_starts_empty_and_delete_never_restorable) ... ok
+test_restore_commands_use_documented_commands_only (tests.unit.test_adapter.AdapterTests.test_restore_commands_use_documented_commands_only) ... ok
+test_restore_feature_commands (tests.unit.test_adapter.AdapterTests.test_restore_feature_commands) ... ok
+test_state_dict_roundtrip (tests.unit.test_adapter.AdapterTests.test_state_dict_roundtrip) ... ok
+test_expected_environment_mismatch (tests.unit.test_context.ContextTests.test_expected_environment_mismatch) ... ok
+test_fetch_server_version_parses_and_fails_soft (tests.unit.test_context.ContextTests.test_fetch_server_version_parses_and_fails_soft) ... ok
+test_missing_project_stops (tests.unit.test_context.ContextTests.test_missing_project_stops) ... ok
+test_production_level (tests.unit.test_context.ContextTests.test_production_level) ... ok
+test_production_wins_over_non_prod_words (tests.unit.test_context.ContextTests.test_production_wins_over_non_prod_words) ... ok
+test_resolve_ok (tests.unit.test_context.ContextTests.test_resolve_ok) ... ok
+test_writes_supported (tests.unit.test_context.ContextTests.test_writes_supported) ... ok
+test_every_eval_matches_schema (tests.unit.test_evals.EvalTests.test_every_eval_matches_schema) ... ok
+test_ids_match_file_names_and_are_unique (tests.unit.test_evals.EvalTests.test_ids_match_file_names_and_are_unique) ... ok
+test_metrics_start_empty (tests.unit.test_evals.EvalTests.test_metrics_start_empty) ... ok
+test_negative_prompts_present (tests.unit.test_evals.EvalTests.test_negative_prompts_present) ... ok
+test_two_prompts_per_capability (tests.unit.test_evals.EvalTests.test_two_prompts_per_capability) ... ok
+test_built_up_name_lowers_confidence (tests.unit.test_find_flag_references.ScannerTests.test_built_up_name_lowers_confidence) ... ok
+test_cli_json_and_compact_output (tests.unit.test_find_flag_references.ScannerTests.test_cli_json_and_compact_output) ... ok
+test_docs_only_give_low_mentions (tests.unit.test_find_flag_references.ScannerTests.test_docs_only_give_low_mentions) ... ok
+test_from_cli_uses_non_archived_features (tests.unit.test_find_flag_references.ScannerTests.test_from_cli_uses_non_archived_features) ... ok
+test_identifier_variants_are_low (tests.unit.test_find_flag_references.ScannerTests.test_identifier_variants_are_low) ... ok
+test_ignored_folders_binary_and_large (tests.unit.test_find_flag_references.ScannerTests.test_ignored_folders_binary_and_large) ... ok
+test_name_inside_longer_name_is_not_a_match (tests.unit.test_find_flag_references.ScannerTests.test_name_inside_longer_name_is_not_a_match) ... ok
+test_plain_string_is_medium (tests.unit.test_find_flag_references.ScannerTests.test_plain_string_is_medium) ... ok
+test_snippets_are_redacted (tests.unit.test_find_flag_references.ScannerTests.test_snippets_are_redacted) ... ok
+test_unused_flag_is_candidate_but_never_high (tests.unit.test_find_flag_references.ScannerTests.test_unused_flag_is_candidate_but_never_high) ... ok
+test_usage_errors (tests.unit.test_find_flag_references.ScannerTests.test_usage_errors) ... ok
+test_used_flag_is_high_confidence (tests.unit.test_find_flag_references.ScannerTests.test_used_flag_is_high_confidence) ... ok
+test_without_dynamic_names_unreferenced_is_medium (tests.unit.test_find_flag_references.ScannerTests.test_without_dynamic_names_unreferenced_is_medium) ... ok
+test_missing_inputs (tests.unit.test_generate_report.ReportTests.test_missing_inputs) ... ok
+test_operation_report_with_snapshot (tests.unit.test_generate_report.ReportTests.test_operation_report_with_snapshot) ... ok
+test_out_file_written (tests.unit.test_generate_report.ReportTests.test_out_file_written) ... ok
+test_reports_contain_no_secrets (tests.unit.test_generate_report.ReportTests.test_reports_contain_no_secrets) ... ok
+test_stale_report_orders_candidates_first (tests.unit.test_generate_report.ReportTests.test_stale_report_orders_candidates_first) ... ok
+test_stale_report_sections_and_caveats (tests.unit.test_generate_report.ReportTests.test_stale_report_sections_and_caveats) ... ok
+test_emit_json (tests.unit.test_output.OutputTests.test_emit_json) ... ok
+test_kv_formats_values (tests.unit.test_output.OutputTests.test_kv_formats_values) ... ok
+test_kv_redacts (tests.unit.test_output.OutputTests.test_kv_redacts) ... ok
+test_plan_block_has_every_required_part (tests.unit.test_output.OutputTests.test_plan_block_has_every_required_part) ... ok
+test_risk_labels (tests.unit.test_output.OutputTests.test_risk_labels) ... ok
+test_bad_names_rejected (tests.unit.test_packaging.PackagingTests.test_bad_names_rejected) ... ok
+test_description_limit (tests.unit.test_packaging.PackagingTests.test_description_limit) ... ok
+test_env_and_key_files_fail_build (tests.unit.test_packaging.PackagingTests.test_env_and_key_files_fail_build) ... ok
+test_every_referenced_path_exists (tests.unit.test_packaging.PackagingTests.test_every_referenced_path_exists) ... ok
+test_main_returns_codes (tests.unit.test_packaging.PackagingTests.test_main_returns_codes) ... built=/tmp/tmp_8i0a1_h/m.zip
+files=24
+size_bytes=41312
+  flagsmith-operator/SKILL.md
+  flagsmith-operator/assets/report-template.md
+  flagsmith-operator/references/cli-quickref.md
+  flagsmith-operator/references/evaluation-debugging.md
+  flagsmith-operator/references/feature-management.md
+  flagsmith-operator/references/flag-maintenance.md
+  flagsmith-operator/references/incident-response.md
+  flagsmith-operator/references/release-workflow.md
+  flagsmith-operator/references/safety-rules.md
+  flagsmith-operator/scripts/find_flag_references.py
+  flagsmith-operator/scripts/generate_report.py
+  flagsmith-operator/scripts/lib/__init__.py
+  flagsmith-operator/scripts/lib/adapter.py
+  flagsmith-operator/scripts/lib/cli.py
+  flagsmith-operator/scripts/lib/context.py
+  flagsmith-operator/scripts/lib/guard.py
+  flagsmith-operator/scripts/lib/output.py
+  flagsmith-operator/scripts/lib/reader.py
+  flagsmith-operator/scripts/lib/redact.py
+  flagsmith-operator/scripts/lib/store.py
+  flagsmith-operator/scripts/preflight.py
+  flagsmith-operator/scripts/restore.py
+  flagsmith-operator/scripts/snapshot.py
+  flagsmith-operator/scripts/verify_change.py
+BUILD FAILED
+  - SKILL.md is missing.
+ok
+test_missing_referenced_path_fails (tests.unit.test_packaging.PackagingTests.test_missing_referenced_path_fails) ... ok
+test_name_must_equal_folder (tests.unit.test_packaging.PackagingTests.test_name_must_equal_folder) ... ok
+test_planted_fake_token_fails_build (tests.unit.test_packaging.PackagingTests.test_planted_fake_token_fails_build) ... ok
+test_real_description_within_limit (tests.unit.test_packaging.PackagingTests.test_real_description_within_limit) ... ok
+test_real_skill_builds_with_correct_root (tests.unit.test_packaging.PackagingTests.test_real_skill_builds_with_correct_root) ... ok
+test_real_skill_has_no_secrets (tests.unit.test_packaging.PackagingTests.test_real_skill_has_no_secrets) ... ok
+test_real_skill_md_is_under_150_lines (tests.unit.test_packaging.PackagingTests.test_real_skill_md_is_under_150_lines) ... ok
+test_skill_md_size_limit (tests.unit.test_packaging.PackagingTests.test_skill_md_size_limit) ... ok
+test_tests_docs_evals_and_pycache_excluded (tests.unit.test_packaging.PackagingTests.test_tests_docs_evals_and_pycache_excluded) ... ok
+test_zip_is_reproducible (tests.unit.test_packaging.PackagingTests.test_zip_is_reproducible) ... ok
+test_cli_missing (tests.unit.test_preflight.PreflightTests.test_cli_missing) ... ok
+test_cli_v1_rejected (tests.unit.test_preflight.PreflightTests.test_cli_v1_rejected) ... ok
+test_expect_environment_mismatch_stops (tests.unit.test_preflight.PreflightTests.test_expect_environment_mismatch_stops) ... ok
+test_help_and_usage_error (tests.unit.test_preflight.PreflightTests.test_help_and_usage_error) ... ok
+test_json_output (tests.unit.test_preflight.PreflightTests.test_json_output) ... ok
+test_missing_project (tests.unit.test_preflight.PreflightTests.test_missing_project) ... ok
+test_not_logged_in (tests.unit.test_preflight.PreflightTests.test_not_logged_in) ... ok
+test_production_detected (tests.unit.test_preflight.PreflightTests.test_production_detected) ... ok
+test_ready (tests.unit.test_preflight.PreflightTests.test_ready) ... ok
+test_unknown_environment_name_is_not_trusted (tests.unit.test_preflight.PreflightTests.test_unknown_environment_name_is_not_trusted) ... ok
+test_auth_header_token (tests.unit.test_redact.RedactTests.test_auth_header_token) ... ok
+test_aws_and_slack (tests.unit.test_redact.RedactTests.test_aws_and_slack) ... ok
+test_bearer_and_jwt (tests.unit.test_redact.RedactTests.test_bearer_and_jwt) ... ok
+test_env_assignment_keeps_name_hides_value (tests.unit.test_redact.RedactTests.test_env_assignment_keeps_name_hides_value) ... ok
+test_find_secrets_names_pattern (tests.unit.test_redact.RedactTests.test_find_secrets_names_pattern) ... ok
+test_flagsmith_server_key_prefix (tests.unit.test_redact.RedactTests.test_flagsmith_server_key_prefix) ... ok
+test_github_tokens (tests.unit.test_redact.RedactTests.test_github_tokens) ... ok
+test_json_secret_field (tests.unit.test_redact.RedactTests.test_json_secret_field) ... ok
+test_placeholders_are_not_flagged (tests.unit.test_redact.RedactTests.test_placeholders_are_not_flagged) ... ok
+test_plain_text_untouched (tests.unit.test_redact.RedactTests.test_plain_text_untouched) ... ok
+test_redact_value_recurses (tests.unit.test_redact.RedactTests.test_redact_value_recurses) ... ok
+test_archive_before_merge_is_refused_in_text (tests.unit.test_references.ReferenceTests.test_archive_before_merge_is_refused_in_text) ... ok
+test_no_command_line_example_uses_persist (tests.unit.test_references.ReferenceTests.test_no_command_line_example_uses_persist) ... ok
+test_no_docs_folder_references_in_shipped_skill (tests.unit.test_references.ReferenceTests.test_no_docs_folder_references_in_shipped_skill) ... ok
+test_no_todo_markers_in_shipped_files (tests.unit.test_references.ReferenceTests.test_no_todo_markers_in_shipped_files) ... ok
+test_persist_is_never_recommended (tests.unit.test_references.ReferenceTests.test_persist_is_never_recommended) ... ok
+test_reference_files_under_200_lines (tests.unit.test_references.ReferenceTests.test_reference_files_under_200_lines) ... ok
+test_rollout_text_separates_weights_from_percentage_segments (tests.unit.test_references.ReferenceTests.test_rollout_text_separates_weights_from_percentage_segments) ... ok
+test_router_table_points_to_existing_files (tests.unit.test_references.ReferenceTests.test_router_table_points_to_existing_files) ... ok
+test_safety_rules_cover_every_risk (tests.unit.test_references.ReferenceTests.test_safety_rules_cover_every_risk) ... ok
+test_skill_md_has_advisory_mode_and_approval (tests.unit.test_references.ReferenceTests.test_skill_md_has_advisory_mode_and_approval) ... ok
+test_apply_in_production_needs_confirmation (tests.unit.test_snapshot_restore.RestoreApplyTests.test_apply_in_production_needs_confirmation) ... ok
+test_apply_in_production_with_confirmation (tests.unit.test_snapshot_restore.RestoreApplyTests.test_apply_in_production_with_confirmation) ... ok
+test_apply_restores_and_verifies (tests.unit.test_snapshot_restore.RestoreApplyTests.test_apply_restores_and_verifies) ... ok
+test_apply_unknown_environment_name_is_treated_as_production (tests.unit.test_snapshot_restore.RestoreApplyTests.test_apply_unknown_environment_name_is_treated_as_production) ... ok
+test_audit_trail_written_on_apply (tests.unit.test_snapshot_restore.RestoreApplyTests.test_audit_trail_written_on_apply) ... ok
+test_dry_run_is_default_and_does_not_write (tests.unit.test_snapshot_restore.RestoreApplyTests.test_dry_run_is_default_and_does_not_write) ... ok
+test_failed_step_stops_and_reports (tests.unit.test_snapshot_restore.RestoreApplyTests.test_failed_step_stops_and_reports) ... ok
+test_wrong_environment_refused (tests.unit.test_snapshot_restore.RestoreApplyTests.test_wrong_environment_refused) ... ok
+test_wrong_project_refused (tests.unit.test_snapshot_restore.RestoreApplyTests.test_wrong_project_refused) ... ok
+test_delete_is_never_restorable_even_if_listed (tests.unit.test_snapshot_restore.SnapshotRestoreTests.test_delete_is_never_restorable_even_if_listed) ... ok
+test_restore_apply_refused_when_not_restorable (tests.unit.test_snapshot_restore.SnapshotRestoreTests.test_restore_apply_refused_when_not_restorable) ... ok
+test_restore_dry_run_not_restorable_shows_unproven_commands (tests.unit.test_snapshot_restore.SnapshotRestoreTests.test_restore_dry_run_not_restorable_shows_unproven_commands) ... ok
+test_restore_missing_snapshot (tests.unit.test_snapshot_restore.SnapshotRestoreTests.test_restore_missing_snapshot) ... ok
+test_snapshot_feature_kind_records_archive_state (tests.unit.test_snapshot_restore.SnapshotRestoreTests.test_snapshot_feature_kind_records_archive_state) ... ok
+test_snapshot_flags_production_as_high_risk (tests.unit.test_snapshot_restore.SnapshotRestoreTests.test_snapshot_flags_production_as_high_risk) ... ok
+test_snapshot_prints_plan_block_when_change_given (tests.unit.test_snapshot_restore.SnapshotRestoreTests.test_snapshot_prints_plan_block_when_change_given) ... ok
+test_snapshot_refuses_wrong_environment (tests.unit.test_snapshot_restore.SnapshotRestoreTests.test_snapshot_refuses_wrong_environment) ... ok
+test_snapshot_saves_state_and_is_not_restorable_by_default (tests.unit.test_snapshot_restore.SnapshotRestoreTests.test_snapshot_saves_state_and_is_not_restorable_by_default) ... ok
+test_snapshot_unknown_feature (tests.unit.test_snapshot_restore.SnapshotRestoreTests.test_snapshot_unknown_feature) ... ok
+test_atomic_write_failure_cleans_up (tests.unit.test_store.StoreTests.test_atomic_write_failure_cleans_up) ... ok
+test_atomic_write_leaves_no_temp_files (tests.unit.test_store.StoreTests.test_atomic_write_leaves_no_temp_files) ... ok
+test_audit_append_only_and_redacted (tests.unit.test_store.StoreTests.test_audit_append_only_and_redacted) ... ok
+test_bad_and_missing_ids (tests.unit.test_store.StoreTests.test_bad_and_missing_ids) ... ok
+test_home_override_and_default (tests.unit.test_store.StoreTests.test_home_override_and_default) ... ok
+test_read_audit_skips_garbage_and_missing_file (tests.unit.test_store.StoreTests.test_read_audit_skips_garbage_and_missing_file) ... ok
+test_snapshot_id_shape (tests.unit.test_store.StoreTests.test_snapshot_id_shape) ... ok
+test_snapshot_is_append_only (tests.unit.test_store.StoreTests.test_snapshot_is_append_only) ... ok
+test_snapshot_roundtrip_and_redaction (tests.unit.test_store.StoreTests.test_snapshot_roundtrip_and_redaction) ... ok
+test_audit_fields_written (tests.unit.test_verify_change.VerifyTests.test_audit_fields_written) ... ok
+test_feature_archive_check (tests.unit.test_verify_change.VerifyTests.test_feature_archive_check) ... ok
+test_match (tests.unit.test_verify_change.VerifyTests.test_match) ... ok
+test_mismatch_lists_fields (tests.unit.test_verify_change.VerifyTests.test_mismatch_lists_fields) ... ok
+test_no_audit_without_options (tests.unit.test_verify_change.VerifyTests.test_no_audit_without_options) ... ok
+test_not_json_is_exit_4 (tests.unit.test_verify_change.VerifyTests.test_not_json_is_exit_4) ... ok
+test_override_scope_passed_through (tests.unit.test_verify_change.VerifyTests.test_override_scope_passed_through) ... ok
+test_unreadable_is_exit_4 (tests.unit.test_verify_change.VerifyTests.test_unreadable_is_exit_4) ... ok
+test_usage_errors (tests.unit.test_verify_change.VerifyTests.test_usage_errors) ... ok
+test_value_compare_is_string_normalised (tests.unit.test_verify_change.VerifyTests.test_value_compare_is_string_normalised) ... ok
+
+----------------------------------------------------------------------
+Ran 136 tests in 9.946s
+
+OK

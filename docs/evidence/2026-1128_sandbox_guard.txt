@@ -1,0 +1,7 @@
+# live suite with FLAGSMITH_SANDBOX=1 but WRONG project (fake CLI): must refuse
+setUpClass (tests.e2e.test_workflows.WorkflowTests) ... skipped "Refusing to run: active project 'hackathon-sandbox' is not the sandbox project 'some-real-project'."
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.041s
+
+OK (skipped=1)

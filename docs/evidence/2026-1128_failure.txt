@@ -1,0 +1,25 @@
+test_binary_command_default (tests.failure.test_cli_failures.CliFailureTests.test_binary_command_default) ... ok
+test_missing_binary (tests.failure.test_cli_failures.CliFailureTests.test_missing_binary) ... ok
+test_no_input_always_added (tests.failure.test_cli_failures.CliFailureTests.test_no_input_always_added) ... ok
+test_no_shell_is_used_so_metacharacters_stay_literal (tests.failure.test_cli_failures.CliFailureTests.test_no_shell_is_used_so_metacharacters_stay_literal) ... ok
+test_non_zero_exit_is_reported_and_redacted (tests.failure.test_cli_failures.CliFailureTests.test_non_zero_exit_is_reported_and_redacted) ... ok
+test_output_that_is_not_json (tests.failure.test_cli_failures.CliFailureTests.test_output_that_is_not_json) ... ok
+test_scope_options_added (tests.failure.test_cli_failures.CliFailureTests.test_scope_options_added) ... ok
+test_timeout (tests.failure.test_cli_failures.CliFailureTests.test_timeout) ... ok
+test_audit_log_never_contains_secrets (tests.failure.test_safety_failures.SafetyFailureTests.test_audit_log_never_contains_secrets) ... ok
+test_cli_error_leaks_no_secret (tests.failure.test_safety_failures.SafetyFailureTests.test_cli_error_leaks_no_secret) ... ok
+test_evaluate_persist_is_never_issued_by_any_script (tests.failure.test_safety_failures.SafetyFailureTests.test_evaluate_persist_is_never_issued_by_any_script) ... ok
+test_help_for_every_script (tests.failure.test_safety_failures.SafetyFailureTests.test_help_for_every_script) ... ok
+test_not_found_flag_stops_with_clear_error (tests.failure.test_safety_failures.SafetyFailureTests.test_not_found_flag_stops_with_clear_error) ... ok
+test_path_traversal_snapshot_id_rejected (tests.failure.test_safety_failures.SafetyFailureTests.test_path_traversal_snapshot_id_rejected) ... ok
+test_read_scripts_never_write (tests.failure.test_safety_failures.SafetyFailureTests.test_read_scripts_never_write) ... ok
+test_restore_without_apply_never_writes (tests.failure.test_safety_failures.SafetyFailureTests.test_restore_without_apply_never_writes) ... ok
+test_scripts_never_prompt (tests.failure.test_safety_failures.SafetyFailureTests.test_scripts_never_prompt) ... ok
+test_snapshot_failure_writes_no_snapshot (tests.failure.test_safety_failures.SafetyFailureTests.test_snapshot_failure_writes_no_snapshot) ... ok
+test_unexpected_json_shape_stops_and_points_at_assumptions (tests.failure.test_safety_failures.SafetyFailureTests.test_unexpected_json_shape_stops_and_points_at_assumptions) ... ok
+test_wrong_environment_never_reaches_a_write (tests.failure.test_safety_failures.SafetyFailureTests.test_wrong_environment_never_reaches_a_write) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.538s
+
+OK

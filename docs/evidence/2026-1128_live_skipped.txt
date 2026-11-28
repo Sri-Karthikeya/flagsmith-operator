@@ -1,0 +1,13 @@
+# live suites without the sandbox variable (must skip)
+setUpClass (tests.cli.test_cli_commands.LiveCliTests) ... skipped 'Live test: set FLAGSMITH_SANDBOX=1 (see docs/TESTING.md).'
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK (skipped=1)
+setUpClass (tests.e2e.test_workflows.WorkflowTests) ... skipped 'Live test: set FLAGSMITH_SANDBOX=1 (see docs/TESTING.md).'
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK (skipped=1)

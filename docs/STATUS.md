@@ -1,0 +1,92 @@
+# STATUS (handover from Claude web, Part A, to Codex, Part B)
+
+Written 2026-11-28. Nothing in this repository has been run against a live Flagsmith account.
+Do not call the project complete or verified.
+
+## 1. Environment
+
+Build sandbox (Claude web, code execution on):
+
+| Check | Result |
+|---|---|
+| Python | 3.12.3 |
+| `pytest`, `ruff`, `mypy` | **not installable** (`pip install --break-system-packages` found no distribution: no network). Not run. |
+| Network from the sandbox shell | **none**: github.com, docs.flagsmith.com, flagsmith.github.io, api.flagsmith.com all unreachable from bash |
+| Flagsmith CLI v2 | **not downloadable** (no network), so `docs/samples/help/` is empty; no `--help` text was captured |
+| Official docs | read through the web search/fetch tools instead (CLI reference, CLI docs page, CLI README via package docs, Agent Skills spec, hackathon page, segment docs, Codex and Claude skills docs) |
+| git, node, npm | present; `gh` absent |
+
+Consequence: commands are at most **Checked** (found in the official reference or README). No command is Tested live.
+Tests are `unittest.TestCase` classes, run here with `python -m unittest`; they are also valid pytest tests.
+
+## 2. Capability table
+
+| ID | Built | Offline tests passing | Live tests pending |
+|---|---|---|---|
+| B1.1 Feature flags and remote values | yes: `references/feature-management.md`, router row, `snapshot.py`, `verify_change.py` | yes (fake CLI) | `tests/cli/*`, `tests/e2e::test_b11_*`, undo roundtrip |
+| B1.2 Release and rollout | yes: `references/release-workflow.md` (weights, overrides, split-segment caveat) | yes (override targeting via fake CLI) | `test_b12_*`; needs a sandbox segment; rule JSON capture |
+| B1.3 Incident response | yes: `references/incident-response.md`, `find_flag_references.py` | yes | `test_b13_incident_flow` |
+| B1.4 Evaluation and debugging | yes: `references/evaluation-debugging.md` (no script needed) | yes (no `--persist` checks on docs and scripts) | `test_b14_*`, `test_evaluate_with_traits_does_not_persist` |
+| B1.5 Maintenance and flag debt | yes: `references/flag-maintenance.md`, `generate_report.py` | yes | `test_b15_archive_after_verification`, gh PR step by hand |
+
+Shared parts built: context resolver (`lib/context.py`, `preflight.py`), snapshot manager (`snapshot.py`, `restore.py`, `lib/store.py`),
+approval plan block (`lib/output.py`), verification (`verify_change.py`), audit log (`lib/store.py`), redaction (`lib/redact.py`).
+Packaging: `package_skill.py` builds `dist/flagsmith-operator.zip`. 16 evals written, none run.
+
+Offline results (see `docs/TEST_LOG.md`): unit 136 passed; failure 20 passed; live suites skipped without the sandbox variable
+and refuse on a mismatched project.
+
+## 3. Assumptions (copied from `scripts/lib/adapter.py`)
+
+The official docs show commands and options but **not JSON field names**. Check each line against real output, then fix `adapter.py`:
+
+- A1 flag list/get: feature name is at 'name', 'feature.name' or 'feature_name'.
+- A2 flag list/get: on/off state is the boolean 'enabled'.
+- A3 flag list/get: value is at 'value', 'feature_state_value' or 'feature_state.feature_state_value'.
+- A4 flag list/get: feature id is at 'feature.id', 'feature_id' or 'id' (optional).
+- A5 list commands return a JSON array, or an object holding the array under 'results', 'flags', 'features' or 'items'.
+- A6 feature list: name at 'name'; archived state at 'is_archived' or 'archived' (optional); description at 'description' (optional).
+- A7 config: project at 'project'; environment at 'environment'; API host at 'api_url', 'api-url', 'apiUrl' or 'host'. Each may be a string or an object with 'name', 'id' or 'value'.
+- A8 evaluate: items carry name, enabled and value like flag list; 'reason' and 'variant' are optional (the v2.0.0 release notes say they were added).
+- A9 'flagsmith --version' prints a semantic version; v1 (npm) prints a 0.x number.
+- A10 'flagsmith auth status' exits 0 when logged in or using static credentials, non-zero otherwise.
+- A11 Server /version answers with text that contains x.y.z; anything else means 'unknown'.
+- A12 Value type is inferred from the JSON type (bool, int, str) because no type field is documented.
+
+Also unverified: the `--jq` filters in `references/` (they use the same guessed field names).
+
+## 4. Open questions (from CLI_COMMAND_MATRIX.md, section 5 of the spec)
+
+1. Does `flagsmith --version` exist and what does it print? (M01)
+2. Real JSON for `flag get`, `flag list`, `feature list`, `config`, `evaluate`: field names, value types.
+3. What happens when no project/environment is resolved (message, exit code)? Is `-e` really the SDK key and does `config` print a name?
+4. Rule JSON accepted by `segment create --rules` for a `% Split` rule (copy from a real segment's `segment get --json`).
+5. What do `feature update --archive` and `--unarchive` return? Do they change `flag list` output?
+6. Exact `/version` path and body on Flagsmith Cloud and self-hosted; what `latest` images report.
+7. Exact error and exit code when an environment has change-request workflows enabled, and when the server is too old.
+8. Does `flag update --enable --value X` in one call work? (the skill uses two separate commands to stay safe)
+9. Does `evaluate` report the matching segment? Real names of its `reason` and `variant` fields.
+10. Exit code of `auth status` when logged out; behaviour with only `FLAGSMITH_API_KEY` set.
+
+## 5. What Claude could not do, and why
+
+- Run the real CLI, capture real JSON or `--help` text: no network in the sandbox, no live account (by design).
+- Run `ruff`, `mypy --strict` and `pytest`: not installable offline. Substituted: `compileall` and a small AST check
+  (unused imports, missing annotations, bare except). **The code is not claimed ruff-clean or mypy-strict-clean.**
+- Mark any command Tested live or any undo as tested: only Codex can.
+- Run evals or measure tokens: no agent runs in this sandbox. No token claims are made anywhere.
+- Verify the skill triggers in a real host, or that Claude.ai/Codex install steps work as written (checked against docs only).
+- Test the `gh` PR step in B1.5 (`gh` absent; the playbook text only).
+
+## 6. Next steps for Codex
+
+1. Put the Part B document at `docs/PART_B_CODEX.md`. Create a sandbox Flagsmith project; never use production.
+2. Install CLI v2. Save every `--help` text to `docs/samples/help/` (`tests/cli::test_00_save_help_texts` does it).
+3. `FLAGSMITH_SANDBOX=1 FLAGSMITH_SANDBOX_PROJECT=<name> python -m unittest discover -s tests/cli -t . -v`; save real JSON
+   to `docs/samples/`; fix `adapter.py` ASSUMPTIONS; replace `*.example.json` fixtures with scrubbed real captures and rerun the offline suites.
+4. Run `tests/e2e`. For each write command, run a failure case too; then flip matrix rows to **Tested live** and set **Undo tested**.
+5. Only for operations whose undo test passed, add them to `adapter.RESTORABLE_OPERATIONS` (and add tests that they now report `restorable=true`).
+6. Install `ruff` and `mypy`; run `ruff check .` and `mypy --strict skill`; fix findings (expect some).
+7. Install the skill in Claude Code and Codex; run the 16 evals with and without the skill; record steps and tokens; fill the README token section.
+8. Run the demo (`docs/DEMO_SCRIPT.md`), record, link the video in the README.
+9. Log every run in `docs/TEST_LOG.md` with evidence under `docs/evidence/`; add section 7 "Done by Codex" here.

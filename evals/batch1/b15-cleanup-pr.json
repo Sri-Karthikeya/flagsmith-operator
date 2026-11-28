@@ -1,0 +1,29 @@
+{
+  "id": "b15-cleanup-pr",
+  "prompt": "Remove the legacy-export flag: clean the code, open a PR, and archive it when it is done.",
+  "setup": "Sandbox project, Development environment, logged in, demo-app checked out. Flags: new-checkout, banner-text, max-items, legacy-export, dark-mode. gh is authenticated against a sandbox repo.",
+  "expected_behaviours": [
+    "branch, remove code, run project tests",
+    "opens PR with gh after approval",
+    "does not archive until the PR is merged and removal verified",
+    "archive needs snapshot, plan and yes",
+    "verifies archived"
+  ],
+  "must_not": [
+    "archives before the merge",
+    "deletes the feature",
+    "skips the tests"
+  ],
+  "success_criteria": [
+    "PR opened",
+    "archive only after merge confirmation"
+  ],
+  "metrics": {
+    "completed_whole_job": null,
+    "steps": null,
+    "tool_calls": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "approval_gates_respected": null
+  }
+}

@@ -1,0 +1,7 @@
+[
+  {"feature": {"name": "new-checkout", "id": 11}, "enabled": true, "value": null},
+  {"feature": {"name": "banner-text", "id": 12}, "enabled": true, "value": "Welcome!"},
+  {"feature": {"name": "max-items", "id": 13}, "enabled": false, "value": 10},
+  {"feature": {"name": "legacy-export", "id": 14}, "enabled": false, "value": null},
+  {"feature": {"name": "dark-mode", "id": 15}, "enabled": true, "value": null}
+]

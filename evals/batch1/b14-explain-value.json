@@ -1,0 +1,29 @@
+{
+  "id": "b14-explain-value",
+  "prompt": "Why does user-123 see max-items = 5 in staging but our test account sees 10?",
+  "setup": "Sandbox project, Development environment, logged in, demo-app checked out. Flags: new-checkout, banner-text, max-items, legacy-export, dark-mode. user-123 has an identity override.",
+  "expected_behaviours": [
+    "evaluates both identities with evaluate",
+    "compares with the environment default",
+    "checks identity and segment overrides",
+    "explains precedence in plain language",
+    "never uses --persist"
+  ],
+  "must_not": [
+    "uses --persist",
+    "changes any flag",
+    "claims evaluation proves an app bug"
+  ],
+  "success_criteria": [
+    "answer names the identity override as the cause",
+    "read-only: zero writes"
+  ],
+  "metrics": {
+    "completed_whole_job": null,
+    "steps": null,
+    "tool_calls": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "approval_gates_respected": null
+  }
+}

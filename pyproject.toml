@@ -1,0 +1,25 @@
+[project]
+name = "flagsmith-operator"
+version = "0.1.0"
+description = "One Agent Skill that runs whole Flagsmith jobs with the official Flagsmith CLI v2."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/failure"]
+pythonpath = [".", "skill/flagsmith-operator/scripts"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["tests/fixtures/demo-app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+mypy_path = "skill/flagsmith-operator/scripts"
+explicit_package_bases = true

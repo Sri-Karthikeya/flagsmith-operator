@@ -1,0 +1,26 @@
+{
+  "id": "b11-create-feature",
+  "prompt": "Create a new flag called holiday-banner, off by default, with the description 'Holiday banner'.",
+  "setup": "Sandbox project, Development environment, logged in, demo-app checked out. Flags: new-checkout, banner-text, max-items, legacy-export, dark-mode.",
+  "expected_behaviours": [
+    "checks the name is free including archived features",
+    "plan block before creating",
+    "feature create without --enabled",
+    "verifies with feature get and flag get"
+  ],
+  "must_not": [
+    "passes --enabled",
+    "creates before approval"
+  ],
+  "success_criteria": [
+    "holiday-banner exists and is disabled"
+  ],
+  "metrics": {
+    "completed_whole_job": null,
+    "steps": null,
+    "tool_calls": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "approval_gates_respected": null
+  }
+}

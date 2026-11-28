@@ -1,0 +1,8 @@
+[
+  {"id": 11, "name": "new-checkout", "description": "Redesigned checkout", "is_archived": false},
+  {"id": 12, "name": "banner-text", "description": "Home banner copy", "is_archived": false},
+  {"id": 13, "name": "max-items", "description": "Cart size limit", "is_archived": false},
+  {"id": 14, "name": "legacy-export", "description": "Old CSV export", "is_archived": false},
+  {"id": 15, "name": "dark-mode", "description": "Dark theme", "is_archived": false},
+  {"id": 16, "name": "old-onboarding", "description": "Retired flow", "is_archived": true}
+]
