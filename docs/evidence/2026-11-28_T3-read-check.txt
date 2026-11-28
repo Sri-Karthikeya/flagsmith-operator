@@ -1,0 +1,12 @@
+﻿T3 read-only CLI availability check, 2026-11-28
+Command: flagsmith flag list --json
+exit=1
+flagsmith.exe : Error: not logged in
+At line:7 char:11
++ $result = & flagsmith flag list --json 2>&1 | Out-String
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error: not logged in:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Run `flagsmith login`, or set FLAGSMITH_API_KEY for non-interactive use.
+
