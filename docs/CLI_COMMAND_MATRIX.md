@@ -1,8 +1,8 @@
 # CLI command matrix
 
-- CLI version documented: **v2.0.0** (released 2026-08-21 per the CLI release page)
+- CLI version installed: **v2.0.0** (`flagsmith --version`, captured in `docs/samples/help/version.txt`)
 - Flagsmith instance tested: **none** (Part A has no live account)
-- Last checked: **2026-11-28**, by Claude web, from official pages only
+- Last checked: **2026-11-28**, by Codex against the installed v2.0.0 help text and official pages
 - Statuses: `Unverified` = not found in an official source; `Checked` = found in the official reference or README; `Tested live` = Codex only.
   **No row is Tested live yet.** "Undo tested" is `yes` only after Codex restores a state through the skill and the read-back matches.
 
@@ -12,16 +12,16 @@ Sources: [CLI reference](https://flagsmith.github.io/flagsmith-cli/) (R), [CLI d
 
 | ID | Capability | User asks | Exact command | Kind | Status | Undo tested | Notes |
 |---|---|---|---|---|---|---|---|
-| M01 | all | "which version / is the CLI v2?" | `flagsmith --version` | read | Unverified | n/a | Flag not in the reference pages read; cobra-style CLIs usually have it. Fallback if it fails: report "cannot read version". |
+| M01 | all | "which version / is the CLI v2?" | `flagsmith --version` | read | Checked (installed CLI) | n/a | Saved output: `docs/samples/help/version.txt` (`flagsmith version v2.0.0`). |
 | M02 | all | "am I logged in?" | `flagsmith auth status` | read | Checked (R) | n/a | Shows identity, organisation, credential source. Exit code on logged-out is assumed non-zero (A10). |
 | M03 | all | "which project and environment?" | `flagsmith config --json` | read | Checked (R) | n/a | "Shows the resolved context and where each value comes from." JSON field names not documented (A7). |
 | M04 | B1.1 | list flags in this environment | `flagsmith flag list` | read | Checked (R) | n/a | `--feature NAME` lists that feature's segment overrides in priority order; add `--identities` for identity overrides; `--segment ID`. |
 | M05 | B1.1, B1.3 | one flag's state | `flagsmith flag get NAME` | read | Checked (R) | n/a | `--segment ID` or `--identifier ID` shows an override. |
 | M06 | B1.1 | list features | `flagsmith feature list` | read | Checked (R) | n/a | `--include-archived` includes archived features. |
 | M07 | B1.1 | one feature and variants | `flagsmith feature get NAME` | read | Checked (R) | n/a | "Show a feature and its variants." |
-| M08 | B1.1 | create a flag | `flagsmith feature create NAME --description D [--value V] [--enabled] [--variants @file]` | write | Checked (R) | no | Off by default. Creates the definition; environment state is per `flag` commands. |
+| M08 | B1.1 | create a flag | `flagsmith feature create NAME [--description D] [--value V] [--enabled] [--variants @file]` | write | Checked (installed CLI) | no | `--description` is optional. Off by default. Creates the definition; environment state is per `flag` commands. |
 | M09 | B1.1, B1.3 | turn a flag on | `flagsmith flag enable NAME` | write | Checked (R) | no | Documented as shorthand for `flag update --enable`. Both forms exist. Accepts `--segment`, `--identifier`. |
-| M10 | B1.1, B1.3 | turn a flag off | `flagsmith flag disable NAME` | write | Checked (M) | no | Shorthand for `flag update --disable` per the README; its own reference page was not read. |
+| M10 | B1.1, B1.3 | turn a flag off | `flagsmith flag disable NAME` | write | Checked (installed CLI) | no | Shorthand for `flag update --disable`; `--segment ID` and `--identifier ID` target overrides. |
 | M11 | B1.1 | change a value | `flagsmith flag update NAME --value V [--type string\|integer\|boolean]` | write | Checked (R) | no | Type inferred unless `--type` is given. |
 | M12 | B1.2 | override for one segment/identity | `flagsmith flag update NAME --enable --segment ID` / `--identifier ID` | write | Checked (R) | no | Targets the override instead of the environment default. `--priority N` moves a segment override (0 first). |
 | M13 | B1.2 | re-weight variants | `flagsmith flag update NAME --weight key=PERCENT ...` | write | Checked (R) | no | Multivariate flags only; repeatable or comma-separated. |
@@ -30,7 +30,7 @@ Sources: [CLI reference](https://flagsmith.github.io/flagsmith-cli/) (R), [CLI d
 | M16 | B1.5 | archive a feature | `flagsmith feature update NAME --archive` | write | Checked (R) | no | `--unarchive` restores. Return value not documented. |
 | M17 | B1.5 | unarchive | `flagsmith feature update NAME --unarchive` | write | Checked (R) | no | Candidate undo for M16 only after live test. |
 | M18 | B1.5 | delete a feature | `flagsmith feature delete NAME` | delete | Checked (R) | no (never promised) | No undo promised, ever. |
-| M19 | B1.1 | delete a flag state | `flagsmith flag delete NAME` | delete | Unverified | no (never promised) | Listed in the reference index and the README; syntax page not read. Not used by any workflow. |
+| M19 | B1.1 | delete a segment or identity override | `flagsmith flag delete NAME (--segment ID | --identifier ID)` | delete | Checked (installed CLI) | no (never promised) | The CLI cannot delete the environment default flag state with this command; it only deletes an override. Not used by any workflow. |
 | M20 | all | server too old? | GET `<api-url>/version` (unauthenticated) | read | Checked (package docs) | n/a | The CLI's source docs say it reads `/version`; the value may be a tag like `latest`, which means *unknown*, not old. |
 
 ## Questions the matrix had to settle

@@ -1,0 +1,62 @@
+﻿T0 checks after network access enabled, 2026-11-28
+Environment: Windows PowerShell; Python 3.11.9
+
+=== pytest --version ===
+pytest 9.2.0
+exit=0
+=== ruff --version ===
+ruff 0.17.6
+exit=0
+=== mypy --version ===
+mypy 2.4.1 (compiled: yes)
+exit=0
+
+=== pytest tests/unit tests/failure -q ===
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+............                                                             [100%]
+156 passed in 70.25s (0:01:10)
+exit=0
+
+=== ruff check . ===
+All checks passed!
+exit=0
+
+=== mypy --strict skill ===
+skill\flagsmith-operator\scripts\lib\context.py:88: error: Unused "type: ignore" comment  [unused-ignore]
+skill\flagsmith-operator\scripts\lib\context.py:88: error: Item "object" of "object | Any" has no attribute "__enter__"  [union-attr]
+skill\flagsmith-operator\scripts\lib\context.py:88: note: Error code "union-attr" not covered by "type: ignore[attr-defined]" comment
+skill\flagsmith-operator\scripts\lib\context.py:88: error: Item "object" of "object | Any" has no attribute "__exit__"  [union-attr]
+skill\flagsmith-operator\scripts\restore.py:49: error: Returning Any from function declared to return "bool"  [no-any-return]
+Found 4 errors in 2 files (checked 15 source files)
+exit=1
+
+=== python package_skill.py ===
+built=E:\hackathon\flagsmith-operator\dist\flagsmith-operator.zip
+files=24
+size_bytes=41312
+  flagsmith-operator/assets/report-template.md
+  flagsmith-operator/references/cli-quickref.md
+  flagsmith-operator/references/evaluation-debugging.md
+  flagsmith-operator/references/feature-management.md
+  flagsmith-operator/references/flag-maintenance.md
+  flagsmith-operator/references/incident-response.md
+  flagsmith-operator/references/release-workflow.md
+  flagsmith-operator/references/safety-rules.md
+  flagsmith-operator/scripts/find_flag_references.py
+  flagsmith-operator/scripts/generate_report.py
+  flagsmith-operator/scripts/lib/__init__.py
+  flagsmith-operator/scripts/lib/adapter.py
+  flagsmith-operator/scripts/lib/cli.py
+  flagsmith-operator/scripts/lib/context.py
+  flagsmith-operator/scripts/lib/guard.py
+  flagsmith-operator/scripts/lib/output.py
+  flagsmith-operator/scripts/lib/reader.py
+  flagsmith-operator/scripts/lib/redact.py
+  flagsmith-operator/scripts/lib/store.py
+  flagsmith-operator/scripts/preflight.py
+  flagsmith-operator/scripts/restore.py
+  flagsmith-operator/scripts/snapshot.py
+  flagsmith-operator/scripts/verify_change.py
+  flagsmith-operator/SKILL.md
+exit=0

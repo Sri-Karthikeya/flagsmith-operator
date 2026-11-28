@@ -1,0 +1,71 @@
+﻿T1 Flagsmith CLI installation and help capture, 2026-11-28
+Source installer: https://raw.githubusercontent.com/Flagsmith/flagsmith-cli/main/install.ps1
+Installer local SHA256: A4DEBC14071B920C7EAE2D3F82F4342B52EB905A01EC3E1CE5EC7BDAF0469038
+Installer reviewed before execution. Selected v2.0.0 and user-level bin directory.
+Installed CLI: C:\Users\USER\.local\bin\flagsmith.exe
+=== flagsmith --version ===
+flagsmith version v2.0.0
+exit=0
+=== flagsmith --help ===
+The Flagsmith command-line interface
+
+Usage:
+  flagsmith [command] [flags]
+
+Available Commands:
+  api          Call the Flagsmith API with the CLI's credentials
+  auth         Inspect and manage authentication
+  completion   Generate the autocompletion script for the specified shell
+  config       Show the resolved context and where each value comes from
+  environment  Manage environments in the current project
+  evaluate     Show the flags an SDK resolves for the current environment
+  feature      Manage features in the current project
+  flag         Inspect feature flags in the current environment
+  help         Help about any command
+  init         Bind this directory to a Flagsmith project (writes flagsmith.json)
+  login        Log in to Flagsmith in your browser
+  logout       Log out of an instance and revoke the stored session
+  organisation Manage organisations
+  project      Manage projects
+  segment      Manage segments in the current project
+
+Flags:
+      --api-url string        Flagsmith API base URL (env: FLAGSMITH_API_URL) (default "https://api.flagsmith.com")
+  -c, --config-path string    path to flagsmith.json (env: FLAGSMITH_CONFIG_PATH)
+  -e, --environment string    environment as its client-side SDK key (env: FLAGSMITH_ENVIRONMENT)
+  -h, --help                  help for flagsmith
+      --jq string             filter JSON output through a jq expression (implies --json)
+      --json                  output JSON instead of human-readable text (env: FLAGSMITH_JSON_OUTPUT)
+      --no-input              never prompt or open a browser; fail if required input is missing (env: FLAGSMITH_NO_INPUT)
+      --organisation string   organisation ID or name (env: FLAGSMITH_ORGANISATION)
+  -p, --project string        project ID or name (env: FLAGSMITH_PROJECT)
+      --sdk-api-url string    SDK API base URL for flag evaluation (env: FLAGSMITH_SDK_API_URL)
+  -v, --version               version for flagsmith
+      --yes                   answer confirmations affirmatively
+
+Use "flagsmith [command] --help" for more information about a command.
+exit=0
+=== captured help files ===
+CLI help capture, Flagsmith CLI v2.0.0, 2026-11-28
+root: exit 0, docs\samples\help\root.txt
+auth-group: exit 0, docs\samples\help\auth-group.txt
+auth-status: exit 0, docs\samples\help\auth-status.txt
+config: exit 0, docs\samples\help\config.txt
+flag-group: exit 0, docs\samples\help\flag-group.txt
+flag-list: exit 0, docs\samples\help\flag-list.txt
+flag-get: exit 0, docs\samples\help\flag-get.txt
+flag-enable: exit 0, docs\samples\help\flag-enable.txt
+flag-disable: exit 0, docs\samples\help\flag-disable.txt
+flag-update: exit 0, docs\samples\help\flag-update.txt
+flag-delete: exit 0, docs\samples\help\flag-delete.txt
+feature-group: exit 0, docs\samples\help\feature-group.txt
+feature-list: exit 0, docs\samples\help\feature-list.txt
+feature-get: exit 0, docs\samples\help\feature-get.txt
+feature-create: exit 0, docs\samples\help\feature-create.txt
+feature-update: exit 0, docs\samples\help\feature-update.txt
+feature-delete: exit 0, docs\samples\help\feature-delete.txt
+evaluate: exit 0, docs\samples\help\evaluate.txt
+segment-group: exit 0, docs\samples\help\segment-group.txt
+segment-create: exit 0, docs\samples\help\segment-create.txt
+segment-get: exit 0, docs\samples\help\segment-get.txt
+segment-delete: exit 0, docs\samples\help\segment-delete.txt

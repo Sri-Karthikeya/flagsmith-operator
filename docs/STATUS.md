@@ -97,9 +97,11 @@ Also unverified: the `--jq` filters in `references/` (they use the same guessed 
 
 - All required repository files listed in Part B section 4 are present.
 - Environment: Windows PowerShell, Python 3.11.9, Git available. The repository was on `main` at `90fe5e5` before the T0 checkpoint. `.venv` was created locally.
-- `pip install pytest ruff mypy` failed because network access is blocked (`WinError 10013`); none of the packages are available in `.venv`.
-- `pytest tests/unit tests/failure -q`, `ruff check .`, and `mypy --strict skill` could not run because their packages are unavailable. These are blocked, not passing.
-- `python package_skill.py` passed: 24 files, 41,312 bytes. No CLI or Flagsmith account was accessed; no live behavior is verified.
-- Evidence: `docs/evidence/2026-11-28_T0.txt`.
-- T1 check: `Get-Command flagsmith` found no installed CLI. Part B requires human approval before installing software. Installation and help capture are pending that approval; do not proceed to T2 until T1 is complete.
-- Latest checkpoint commit: `02da6b6` (`Record T0 baseline`).
+- The first `pip install pytest ruff mypy` attempt was blocked by network access (`WinError 10013`). After the user authorized the official CLI installation and network access was enabled, the packages installed in `.venv`.
+- `pytest tests/unit tests/failure -q`: 156 passed. `ruff check .`: passed. `mypy --strict skill`: failed with four errors (unused `type: ignore` and `object` context-manager typing in `scripts/lib/context.py:88`; `Any` return in `scripts/restore.py:49`).
+- `python package_skill.py` passed: 24 files, 41,312 bytes. No Flagsmith account was accessed; no live behavior is verified.
+- Evidence: [initial T0 attempt](evidence/2026-11-28_T0.txt) and [T0 rerun](evidence/2026-11-28_T0-network-enabled.txt).
+- T1 complete: installed official CLI v2.0.0 as a user-level install after reviewing the downloaded installer. `--version`, root `--help`, and all Batch 1 help captures succeeded. Help captures are in `docs/samples/help/`; the CLI help revealed and the matrix now records that feature description is optional and `flag delete` only removes segment/identity overrides.
+- T1 evidence: [CLI install and help capture](evidence/2026-11-28_T1.txt). Matrix updated for M01, M08, M10, and M19. No login/auth command was run during T1.
+- Next task: T2 (`flagsmith auth status`, then `preflight.py`). Stop after recording T2. No credentials have been displayed, logged, or stored.
+- Latest checkpoint commits: `02da6b6` (`Record T0 baseline`) and `bc7fe60` (`Record T1 CLI prerequisite`).
