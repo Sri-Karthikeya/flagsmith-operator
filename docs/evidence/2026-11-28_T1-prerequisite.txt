@@ -1,0 +1,4 @@
+T1 prerequisite check, 2026-11-28 (Windows PowerShell)
+Command: Get-Command flagsmith -ErrorAction SilentlyContinue
+Result: no command found; Flagsmith CLI is not installed.
+Action: installation not attempted; Part B section 1.7 requires asking the human first.

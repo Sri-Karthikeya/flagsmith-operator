@@ -101,4 +101,5 @@ Also unverified: the `--jq` filters in `references/` (they use the same guessed 
 - `pytest tests/unit tests/failure -q`, `ruff check .`, and `mypy --strict skill` could not run because their packages are unavailable. These are blocked, not passing.
 - `python package_skill.py` passed: 24 files, 41,312 bytes. No CLI or Flagsmith account was accessed; no live behavior is verified.
 - Evidence: `docs/evidence/2026-11-28_T0.txt`.
-- Next task: T1 (inspect/install the official Flagsmith CLI and capture help). Do not proceed to T2 until T1 is complete. Part B requires human approval before installing software; installation was not attempted.
+- T1 check: `Get-Command flagsmith` found no installed CLI. Part B requires human approval before installing software. Installation and help capture are pending that approval; do not proceed to T2 until T1 is complete.
+- Latest checkpoint commit: `02da6b6` (`Record T0 baseline`).
