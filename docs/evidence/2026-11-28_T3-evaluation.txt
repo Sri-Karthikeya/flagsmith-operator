@@ -1,0 +1,14 @@
+﻿T3 evaluation output supplied by human from authenticated PowerShell terminal, 2026-11-28
+Project/environment confirmed by T2: operator-sandbox / Development.
+
+flagsmith evaluate new_checkout
+Feature   new_checkout
+Enabled   off
+Value     -
+Reason    STATIC
+
+flagsmith evaluate new_checkout --identity user-123 --trait plan=premium
+Feature   new_checkout
+Enabled   on
+Value     -
+Reason    TARGETING_MATCH; segment=premium-users

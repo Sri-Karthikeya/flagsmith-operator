@@ -128,3 +128,6 @@ Also unverified: the `--jq` filters in `references/` (they use the same guessed 
 - T3 live writes must be run from the human's authenticated terminal unless the Codex process can access the existing CLI keychain without credentials being exposed. If the human runs the seed commands, capture their CLI output and do not include tokens or keys. Still needed in T3: `new_checkout` off, `banner_text` value `Welcome`, `old_banner` on, and a `plan=premium` segment/identity override for `user-123` (dashboard setup is acceptable).
 - Human terminal evidence confirms `new_checkout` (ID 308137) is off, `banner_text` (ID 308138) has value `Welcome` and is off, and `old_banner` (ID 308139) is on in Development. `feature list` and `flag list` show all three. T3 dashboard override remains pending.
 - Seed evidence: `docs/evidence/2026-11-28_T3-seed.txt` (provided by the human; no credentials included).
+
+- T3 complete from human-terminal evidence: the Development default evaluation for 
+ew_checkout is off (STATIC); user-123 with trait plan=premium evaluates on (TARGETING_MATCH; segment=premium-users). This confirms the segment override. No --persist was used. Evidence: docs/evidence/2026-11-28_T3-evaluation.txt. T3 seed and targeting setup are complete. T4 is next; Codex's process still cannot access the human's keychain-backed login.
