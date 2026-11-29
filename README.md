@@ -39,6 +39,8 @@ Python 3.10+  /  Flagsmith CLI v2  /  a Flagsmith Cloud account or self-hosted i
 
 ## 7. Install and use
 
+### In a coding agent
+
 For Claude Code on Windows, run this from the repository in PowerShell:
 
 ```powershell
@@ -53,9 +55,19 @@ mkdir -p ~/.claude/skills
 cp -R skill/flagsmith-operator ~/.claude/skills/flagsmith-operator
 ```
 
-Restart Claude Code, then ask a task in a fresh conversation, for example: “Explain why `user-123` sees `new_checkout` enabled in Development.” The skill checks CLI context, reads the matching playbook, explains the planned action, and waits for approval before a write. See [docs/INSTALL.md](docs/INSTALL.md) for other supported host installation details.
+For an agent that loads skills from `.agents/skills`, copy the folder to `<repo>/.agents/skills/flagsmith-operator/`. Other Agent Skills hosts use their documented skills folder; see [docs/INSTALL.md](docs/INSTALL.md).
 
-For Claude.ai, run `python package_skill.py`, then upload `dist/flagsmith-operator.zip` from **Customize > Skills** and enable it. In a chat without network access or a Flagsmith CLI, the skill works in advisory mode and gives you commands to run yourself.
+Restart the agent and start a fresh conversation. Ask for a task in plain language, for example: "Explain why `user-123` sees `new_checkout` enabled in Development." The skill checks the CLI context, reads the relevant guide, and presents a plan for approval before a write.
+
+### In a web interface
+
+For Claude.ai or its desktop app:
+
+1. From the repository, run `python package_skill.py` to build `dist/flagsmith-operator.zip`.
+2. Open **Customize > Skills**, upload the ZIP, and enable the skill. Enable code execution if prompted.
+3. Start a chat and ask a task in plain language, such as "Explain why `user-123` sees `new_checkout` enabled in Development."
+
+The web chat environment usually has no Flagsmith CLI or network access. In that case, the skill works in advisory mode: it explains the steps and gives you commands to run in your local terminal. Real changes require an environment with the CLI and network access.
 
 ## 8. Authentication and credential safety
 
