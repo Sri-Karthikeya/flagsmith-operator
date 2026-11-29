@@ -77,7 +77,7 @@ class Sandbox(unittest.TestCase):
         return next(f for f in data["flags"] if f["feature"] == name)  # type: ignore[no-any-return]
 
     def make_restorable(self, *operations: str) -> None:
-        """Pretend Codex proved undo for these operations (unit tests only)."""
+        """Represent operations with live-proven undo (unit tests only)."""
         from lib import adapter
 
         saved = list(adapter.RESTORABLE_OPERATIONS)

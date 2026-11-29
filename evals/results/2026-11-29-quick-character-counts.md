@@ -1,4 +1,4 @@
-﻿# Quick read-output character counts (APPROXIMATE)
+# Quick read-output character counts (APPROXIMATE)
 
 This is a character-count comparison, not token usage. The full with/without evals were not run.
 

@@ -3,7 +3,7 @@
 Flagsmith Operator is one Agent Skill (`skill/flagsmith-operator/`) that runs whole Flagsmith jobs with the
 official Flagsmith CLI v2. Only that folder ships.
 
-First read `docs/STATUS.md`, `docs/CLI_COMMAND_MATRIX.md`, and `docs/TEST_LOG.md` for the current project state and evidence. The Part B task document is maintained outside this repository.
+First read `docs/STATUS.md`, `docs/CLI_COMMAND_MATRIX.md`, and `docs/TEST_LOG.md` for the current project state and evidence. Detailed task instructions are maintained outside this repository.
 
 Rules:
 - Never use production. Live tests run only on the sandbox project: set `FLAGSMITH_SANDBOX=1` and

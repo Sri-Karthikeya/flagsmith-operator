@@ -1,4 +1,4 @@
-"""Whole-workflow live tests on the sandbox project. WRITTEN, NOT RUN in Part A.
+"""Whole-workflow live tests on the sandbox project. WRITTEN, NOT RUN in initial offline build.
 
 Covers B1.1 to B1.5 with the real CLI, plus approval-adjacent safety (production gate, wrong
 environment, archive ordering). Agent-level behaviour (does the agent wait for a yes?) is covered

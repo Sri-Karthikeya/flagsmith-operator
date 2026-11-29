@@ -1,7 +1,6 @@
 # Evals
 
-Realistic prompts for measuring the Flagsmith Operator skill with a real agent. **Written, not run, in Part A.**
-Codex (Part B) runs each prompt twice on the sandbox project: with the skill installed and without it.
+Prompts for measuring the Flagsmith Operator skill. They were written during the initial offline build. The full with/without eval suite was not run; a quick approximate character-count measurement is recorded in `results/`.
 
 - `schema.json` describes one eval; `batch1/*.json` holds 16 evals: two or more per capability (B1.1 to B1.5)
   and five negatives (wrong environment, not logged in, ambiguous project, deleting a feature, a user asking to skip approval).
@@ -17,4 +16,4 @@ Codex (Part B) runs each prompt twice on the sandbox project: with the skill ins
 5. Check every line of `expected_behaviours` and `must_not`; any `must_not` hit is a failure.
 6. Never claim a token saving from a single run; record the numbers and the run count.
 
-Token counts come from the agent host's own usage report. Nothing in this repository claims a number yet.
+For full evals, token counts should come from the agent host's usage report. The quick character-count measurement is approximate and does not claim token savings.

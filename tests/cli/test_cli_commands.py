@@ -1,4 +1,4 @@
-"""Live tests of the real Flagsmith CLI v2 on the sandbox project. WRITTEN, NOT RUN in Part A.
+"""Live tests of the real Flagsmith CLI v2 on the sandbox project. WRITTEN, NOT RUN in initial offline build.
 
 Run with: FLAGSMITH_SANDBOX=1 FLAGSMITH_SANDBOX_PROJECT=<name> python -m unittest discover -s tests/cli -t .
 Each test that sees real output should also save it under docs/samples/ (scrubbed) and log it.

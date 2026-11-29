@@ -1,9 +1,9 @@
 # CLI command matrix
 
 - CLI version installed: **v2.0.0** (`flagsmith --version`, captured in `docs/samples/help/version.txt`)
-- Flagsmith instance captured: **operator-sandbox / Development** (human-authenticated terminal captures; Codex process has no keychain login)
+- Flagsmith instance captured: **operator-sandbox / Development** (authenticated terminal captures; the local process has no keychain login)
 - Last checked: **2026-11-29**, installed CLI v2.0.0 help plus scrubbed T4/T5 live captures
-- Statuses: `Unverified` = not found in an official source; `Checked` = found in an official source; `Tested live` = run against the named sandbox with saved, sanitized evidence (including human-terminal runs supplied to Codex).
+- Statuses: `Unverified` = not found in an official source; `Checked` = found in an official source; `Tested live` = run against the named sandbox with saved, sanitized evidence (including authenticated terminal captures).
   "Undo tested" is `yes` only after the skill restores a state and the read-back matches.
 
 Sources: [CLI reference](https://flagsmith.github.io/flagsmith-cli/) (R), [CLI docs page](https://docs.flagsmith.com/integrating-with-flagsmith/CLI) (D), [CLI README](https://github.com/Flagsmith/flagsmith-cli/blob/main/README.md) (M).
@@ -35,15 +35,15 @@ Sources: [CLI reference](https://flagsmith.github.io/flagsmith-cli/) (R), [CLI d
 
 ## Questions the matrix had to settle
 
-| Question | Answer from sources | Still open for Codex |
+| Question | Answer from sources | Still open |
 |---|---|---|
 | `flag enable NAME` or `flag update NAME --enable`, or both? | Both. `enable` is documented as shorthand for `update --enable`; `disable` likewise. | Confirm identical results live. |
 | Exact JSON field names for feature and flag state, value and value type? | Captured in T4: flag name is `feature`, feature-definition name is `name`, observed values are null/string. | Integer/boolean remote values and an archived boolean remain unverified; see `adapter.ASSUMPTIONS`. |
 | How are project and environment chosen, and what if none is set? | Options `-p/--project`, `-e/--environment` (the environment is given as its **client-side SDK key**), env vars `FLAGSMITH_PROJECT` / `FLAGSMITH_ENVIRONMENT`, `flagsmith.json` from `flagsmith init`, or `-c` for its path. `flagsmith config` shows the resolved values and their source. `--no-input` makes missing input fail. | Exact message when nothing resolves. |
 | How does a percentage rollout work: variant weights or segment rules? | They are different. A real `rollout-10-percent` segment uses `$.identity.identifier`, `PERCENTAGE_SPLIT`, value string `10`; see sample `docs/samples/segment-rollout-10-percent.json`. B1.2 applied and read back an override targeting it. | The percentage of identities receiving the flag was not measured. Approval/rejection handling is agent behaviour covered only by eval prompts and the demo. |
 | Does `evaluate` accept a feature name, and what does it report about segments and overrides? | Yes. Captured output has `name`, `enabled`, `value`, `reason`; reason names `TARGETING_MATCH; segment=premium-users`. One all-flags envelope capture is saved. The unresolved-name retry and `flag get` fallback are unit/failure tested. | Unresolved-name branch not live-tested. No `variant` field appeared in captures. |
-| Does `--persist` store identity data? | Observed in the dashboard: evaluating with a transient trait and without --persist did not create an identity in the sandbox; with --persist it did create the identity and store the trait. One observation on one environment (Development), supplied by the human. | Repeatability across identities/environments is not established; never use `--persist` when debugging. |
-| What do archive and unarchive return? | Human's T4 capture says both returned `Updated feature`. Include-archived list returned the feature but no archive boolean in JSON. | Exact archive-state field remains unverified. |
+| Does `--persist` store identity data? | Observed in the dashboard: evaluating with a transient trait and without --persist did not create an identity in the sandbox; with --persist it did create the identity and store the trait. One observation on one environment (Development). | Repeatability across identities/environments is not established; never use `--persist` when debugging. |
+| What do archive and unarchive return? | T4 capture says both returned `Updated feature`. Include-archived list returned the feature but no archive boolean in JSON. | Exact archive-state field remains unverified. |
 | Minimum server version for flag changes, and how detected? | CLI README says **2.263.0**. Cloud's unauthenticated `/version` returned `image_tag=2.295.2`. | Self-hosted/latest response shapes and old-server rejection remain unverified. |
 | Change-request workflows? | The CLI source has a distinct error for an environment with change-request workflows enabled (flag update refused). | Exact message and exit code. |
 
@@ -54,7 +54,7 @@ Each block records syntax, required inputs, options, captured output shape where
 ### M05 `flag get`
 - Syntax: `flagsmith flag get <feature> [--segment ID] [--identifier ID]`; required: feature name.
 - Output shape: captured object uses `feature` (string), `enabled`, `value`; sample `docs/samples/flag-get-new-checkout.json`.
-- `--jq`: `'{enabled, value}'` (field paths match live sample; CLI invocation unavailable in Codex's unlogged-in context). Undo: n/a. [reference](https://flagsmith.github.io/flagsmith-cli/flag/get/)
+- `--jq`: `'{enabled, value}'` (field paths match live sample; CLI invocation not run in the local context without keychain login). Undo: n/a. [reference](https://flagsmith.github.io/flagsmith-cli/flag/get/)
 
 ### M04 `flag list`
 - Syntax: `flagsmith flag list [--feature NAME [--identities]] [--segment ID]`.
@@ -63,11 +63,11 @@ Each block records syntax, required inputs, options, captured output shape where
 
 ### M09/M10/M11/M12/M13 `flag enable | disable | update`
 - Syntax: `flagsmith flag enable <feature> [--segment ID | --identifier ID]`; `flagsmith flag update <feature> [--enable|--disable] [--value V] [--type T] [--segment ID] [--identifier ID] [--priority N] [--weight k=p]...`.
-- Write response details are in the T4 human-terminal evidence. No `--jq` needed.
+- Write response details are in the T4 authenticated terminal evidence. No `--jq` needed.
 - Verify: `scripts/verify_change.py --feature NAME --expect-enabled ... [--expect-value ...]`. Undo: `flag enable|disable` + `flag update --value` back to the snapshot (not tested). Requires server >= 2.263.0. [update](https://flagsmith.github.io/flagsmith-cli/flag/update/), [enable](https://flagsmith.github.io/flagsmith-cli/flag/enable/)
 
 ### M06/M07/M08 `feature list | get | create`
-- Syntax: see table. Captured list uses an array with `name`, `default_value`, `enabled`; sample `docs/samples/feature-list.json`. `--jq`: `'(.[] | .name)'` (field path matches sample; CLI invocation unavailable in Codex's unlogged-in context).
+- Syntax: see table. Captured list uses an array with `name`, `default_value`, `enabled`; sample `docs/samples/feature-list.json`. `--jq`: `'(.[] | .name)'` (field path matches sample; CLI invocation not run in the local context without keychain login).
 - Verify: `feature get NAME`, `flag get NAME`. Undo for create: `feature update NAME --archive` (not tested). [create](https://flagsmith.github.io/flagsmith-cli/feature/create/), [list](https://flagsmith.github.io/flagsmith-cli/feature/list/), [get](https://flagsmith.github.io/flagsmith-cli/feature/get/)
 
 ### M16/M17/M18 `feature update --archive | --unarchive`, `feature delete`

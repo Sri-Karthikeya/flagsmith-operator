@@ -1,4 +1,4 @@
-﻿# Flagsmith Operator
+# Flagsmith Operator
 
 **One installable Agent Skill that lets a coding agent finish a whole Flagsmith job (change a flag, roll it out, put out a fire, explain a value, clean up flag debt) with the official Flagsmith CLI v2, and never skip the plan, the approval, the snapshot or the read-back.**
 
@@ -31,11 +31,11 @@ Not included, on purpose: **not an MCP server, not a chatbot, not a dashboard, n
 
 Undo tested = yes only for `flag.enable`, `flag.disable`, and `flag.update` when changing a value. Undo for segment override changes, archive, and unarchive is not proven. The segment override cleanup removes the override; it does not restore it from a snapshot.
 
-Any [Agent Skills](https://agentskills.io/specification) host: **Claude Code** (folder copy), **Codex** (`.agents/skills`), **Claude.ai** (ZIP upload) and others. A skill does not give a host access to Flagsmith, so `SKILL.md` defines an **advisory mode**: if the CLI, Python, the scripts or the network are unavailable, the agent says so, changes nothing, and gives you the exact commands to run yourself. In the Claude.ai chat sandbox (normally no network) expect advisory mode.
+Any [Agent Skills](https://agentskills.io/specification) host: **Claude Code** (folder copy), **Claude.ai** (ZIP upload) and others. A skill does not give a host access to Flagsmith, so `SKILL.md` defines an **advisory mode**: if the CLI, Python, the scripts or the network are unavailable, the agent says so, changes nothing, and gives you the exact commands to run yourself. In the Claude.ai chat sandbox (normally no network) expect advisory mode.
 
 ## 6. Prerequisites
 
-Python 3.10+ Â· Flagsmith CLI v2 Â· a Flagsmith Cloud account or self-hosted instance (flag changes need server **2.263.0+**) Â· `gh` (optional, for cleanup PRs) Â· `git` (optional).
+Python 3.10+  /  Flagsmith CLI v2  /  a Flagsmith Cloud account or self-hosted instance (flag changes need server **2.263.0+**)  /  `gh` (optional, for cleanup PRs)  /  `git` (optional).
 
 ## 7. Install and use
 
@@ -53,7 +53,7 @@ mkdir -p ~/.claude/skills
 cp -R skill/flagsmith-operator ~/.claude/skills/flagsmith-operator
 ```
 
-Restart Claude Code, then ask a task in a fresh conversation, for example: “Explain why `user-123` sees `new_checkout` enabled in Development.” The skill checks CLI context, reads the matching playbook, explains the planned action, and waits for approval before a write. It can also be installed in Codex under `~/.agents/skills/flagsmith-operator`; see [docs/INSTALL.md](docs/INSTALL.md) for host-specific details.
+Restart Claude Code, then ask a task in a fresh conversation, for example: “Explain why `user-123` sees `new_checkout` enabled in Development.” The skill checks CLI context, reads the matching playbook, explains the planned action, and waits for approval before a write. See [docs/INSTALL.md](docs/INSTALL.md) for other supported host installation details.
 
 For Claude.ai, run `python package_skill.py`, then upload `dist/flagsmith-operator.zip` from **Customize > Skills** and enable it. In a chat without network access or a Flagsmith CLI, the skill works in advisory mode and gives you commands to run yourself.
 
@@ -65,7 +65,7 @@ Use the CLI's own login (`flagsmith login` or `flagsmith init`) or its documente
 
 | Capability | Prompt |
 |---|---|
-| B1.1 | "Turn on new-checkout in dev." Â· "Change the banner-text value to 'Black Friday'." |
+| B1.1 | "Turn on new-checkout in dev."  /  "Change the banner-text value to 'Black Friday'." |
 | B1.2 | "Prepare a 10 percent rollout of dark-mode in Development. Show the segment rule and plan; do not apply until I approve." |
 | B1.3 | "Checkout has been throwing errors since this morning. Find the flag behind it and switch it off." |
 | B1.4 | "Why does user-123 see max-items = 5 but my test account sees 10?" |
@@ -104,16 +104,19 @@ Quick read-output measurement, **APPROXIMATE character counts, not tokens**: lis
 ## 13. Repository layout
 
 ```
+.github/workflows/          CI workflows
+AGENTS.md                   repository instructions
 skill/flagsmith-operator/   THE PRODUCT (only this ships): SKILL.md, references/, scripts/, assets/
-tests/                      unit/ failure/ (offline) Â· cli/ e2e/ (live sandbox) Â· fakes/ fixtures/
+tests/                      unit/ failure/ (offline) - cli/ e2e/ (live sandbox) - fakes/ fixtures/
+scripts/                    PowerShell runners for live sandbox tests
 evals/                      schema.json, batch1/ prompts, results/
-docs/                       CLI_COMMAND_MATRIX.md, STATUS.md, TEST_LOG.md, TESTING.md, INSTALL.md, DEMO_SCRIPT.md, samples/, evidence/
+docs/                       CLI_COMMAND_MATRIX.md, STATUS.md, TEST_LOG.md, TESTING.md, INSTALL.md, DEMO_SCRIPT.md, samples/, evidence/, cleanup-checks/
 package_skill.py            builds dist/flagsmith-operator.zip
 ```
 
 ## 14. Where to find test results
 
-[docs/TEST_LOG.md](docs/TEST_LOG.md) (one row per run) and [docs/evidence/](docs/evidence/) (raw sanitized output). Offline checks and the B1.1–B1.5 sandbox runs are recorded there. The matrix identifies which individual commands are Tested live and which undo operations are proven.
+[docs/TEST_LOG.md](docs/TEST_LOG.md) (one row per run) and [docs/evidence/](docs/evidence/) (raw sanitized output). Final cleanup rerun output is in [docs/cleanup-checks/](docs/cleanup-checks/) because the existing evidence files were left untouched. Offline checks and the B1.1-B1.5 sandbox runs are recorded there.
 
 ## 15. How to run the tests and evals
 

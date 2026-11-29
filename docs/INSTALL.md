@@ -1,8 +1,6 @@
 # Install
 
-Checked on 2026-11-28 against: Claude's skills how-to (claude.com/docs/skills/how-to), OpenAI's Codex skills
-page (developers.openai.com/codex/skills) and the Agent Skills specification. Nothing below has been run on a
-real host by Claude web; Codex confirms in Part B.
+Installation guidance checked on 2026-11-28 against official skills documentation and the Agent Skills specification. The host-specific steps below are documented but have not been exercised on a real host.
 
 You need Python 3.10+, and for real changes the Flagsmith CLI v2 (`brew install Flagsmith/tap/flagsmith`, or
 `curl -fsSL https://get.flagsmith.com | sh`, or `npm install -g @flagsmith/cli`; see the CLI docs for Windows
@@ -30,20 +28,18 @@ For one repository only, copy to `.claude/skills/flagsmith-operator/` inside it.
 1. `python package_skill.py` creates `dist/flagsmith-operator.zip` (the `flagsmith-operator/` folder is at the ZIP root).
 2. In Claude.ai or the desktop app: **Customize > Skills**, upload the ZIP, turn the skill on.
 3. Needs code execution enabled. **Limit:** the chat code sandbox normally has no network and no Flagsmith CLI,
-   so there the skill runs in **advisory mode** (it explains and gives you the exact commands). Real changes
-   need Claude Code, Codex or another local agent.
+   so there the skill runs in **advisory mode** (it explains and gives you the exact commands). Real changes require a local agent with access to the CLI and network.
 
-## Codex
+## Hosts that load skills from `.agents/skills`
 
-Codex scans `.agents/skills` from the working directory up to the repo root, and `$HOME/.agents/skills` for the user.
+Place the skill in the user folder or in the repository folder:
 
 ```bash
 mkdir -p ~/.agents/skills
 cp -R skill/flagsmith-operator ~/.agents/skills/flagsmith-operator
 ```
 
-(or `<repo>/.agents/skills/flagsmith-operator` for one repository). Restart Codex, then mention Flagsmith in a
-prompt. Some older third-party guides say `.codex/skills`; the official page lists `.agents/skills`.
+For one repository only, use `<repo>/.agents/skills/flagsmith-operator`. Restart the host and ask it to list or use available skills. The current documented location is `.agents/skills`.
 
 ## Other Agent Skills hosts
 

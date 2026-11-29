@@ -18,7 +18,7 @@ ASSUMPTIONS: list[str] = [
     "Captured evaluate responses use name, enabled, value, and reason; no variant field was present, so variant parsing remains optional and unverified.",
 ]
 
-# Codex adds an operation here only after its matrix row says Undo tested = yes.
+# Add an operation here only after its matrix row says Undo tested = yes.
 RESTORABLE_OPERATIONS: list[str] = ["flag.enable", "flag.disable", "flag.update"]
 
 # Deleting is never restorable, whatever the list above says.
