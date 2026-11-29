@@ -94,7 +94,7 @@ Use the CLI's own login (`flagsmith login` or `flagsmith init`) or its documente
 
 ## 12. Token efficiency
 
-Method (no numbers claimed yet): `--json` with `--jq` so only needed fields reach the agent; scripts print compact `key=value` lines and parse CLI JSON locally; one project and one environment at a time; the agent loads one reference file per task; no whole-list dumps. **Measured numbers will be added here after Codex runs the evals with and without the skill** ([evals/README.md](evals/README.md)).
+Quick read-output measurement, **APPROXIMATE character counts, not tokens**: list flags 1,021 raw JSON characters to 173 filtered characters; get one flag 231 to 30; evaluate one identity 118 to 157 characters (the helper adds reason, segment, and evaluation path). The evaluation output was longer. These counts use three saved captures and do not establish general token savings. The full with/without evals were not run. Method and outputs: [quick character-count results](evals/results/2026-11-29-quick-character-counts.md).
 
 ## 13. Repository layout
 
