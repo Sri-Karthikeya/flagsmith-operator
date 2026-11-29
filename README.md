@@ -107,7 +107,7 @@ Quick read-output measurement, **APPROXIMATE character counts, not tokens**: lis
 skill/flagsmith-operator/   THE PRODUCT (only this ships): SKILL.md, references/, scripts/, assets/
 tests/                      unit/ failure/ (offline) Â· cli/ e2e/ (live sandbox) Â· fakes/ fixtures/
 evals/                      schema.json, batch1/ prompts, results/
-docs/                       CLI_COMMAND_MATRIX.md, STATUS.md, TEST_LOG.md, TESTING.md, INSTALL.md, DEMO_SCRIPT.md, samples/, evidence/, drafts/
+docs/                       CLI_COMMAND_MATRIX.md, STATUS.md, TEST_LOG.md, TESTING.md, INSTALL.md, DEMO_SCRIPT.md, samples/, evidence/
 package_skill.py            builds dist/flagsmith-operator.zip
 ```
 
