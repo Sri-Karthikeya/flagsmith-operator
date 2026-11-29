@@ -68,7 +68,9 @@ def run(args: argparse.Namespace) -> int:
         return EXIT_EXPECTED_FAILURE
 
     commands: list[list[str]] = [list(c) for c in record.get("restore_commands", [])]
-    restorable = bool(record.get("restorable")) and adapter.is_restorable(record["operation"])
+    restorable = bool(record.get("restorable")) and adapter.is_restorable(
+        record["operation"], project=ctx.project, environment=ctx.environment
+    )
     if not restorable:
         emit(
             [

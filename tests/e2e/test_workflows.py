@@ -7,6 +7,8 @@ by evals/, not here: scripts never prompt.
 
 import os
 import unittest
+from collections.abc import Iterator
+from contextlib import contextmanager
 
 from tests import support
 from lib import adapter, cli, context, store
@@ -17,6 +19,20 @@ DEMO = support.ROOT / "tests" / "fixtures" / "demo-app"
 class WorkflowTests(support.LiveCase):
     def flag(self) -> adapter.FlagState:
         return adapter.find_flag(cli.run_json(["flag", "get", self.feature]), self.feature)
+
+    @contextmanager
+    def restore_candidate(self, operation: str) -> Iterator[None]:
+        """Permit one unproven restore only inside the sandbox for this live test."""
+        variable = "FLAGSMITH_OPERATOR_TEST_RESTORE_CANDIDATE"
+        previous = os.environ.get(variable)
+        os.environ[variable] = operation
+        try:
+            yield
+        finally:
+            if previous is None:
+                os.environ.pop(variable, None)
+            else:
+                os.environ[variable] = previous
 
     def test_b11_change_with_snapshot_and_verify(self) -> None:
         self.assertEqual(self.script("preflight.py").returncode, 0)
@@ -44,6 +60,41 @@ class WorkflowTests(support.LiveCase):
         changed = self.flag()
         self.assertNotEqual(changed.enabled, original.enabled)
         restore = self.script("restore.py", "--snapshot", sid, "--apply")
+        self.assertEqual(restore.returncode, 0, restore.stdout)
+        self.assertIn("verified=true", restore.stdout)
+        restored = self.flag()
+        self.assertEqual(restored.enabled, original.enabled)
+        self.assertEqual(adapter.norm(restored.value), adapter.norm(original.value))
+
+    def test_undo_restore_disable_returns_enabled_flag(self) -> None:
+        self.write_cli("flag", "enable", self.feature)
+        original = self.flag()
+        self.assertTrue(original.enabled)
+        with self.restore_candidate("flag.disable"):
+            snap = self.parse(self.script("snapshot.py", "--feature", self.feature,
+                                          "--operation", "flag.disable").stdout)
+        self.assertEqual(snap["restorable"], "true")
+        self.write_cli("flag", "disable", self.feature)
+        self.assertFalse(self.flag().enabled)
+        with self.restore_candidate("flag.disable"):
+            restore = self.script("restore.py", "--snapshot", snap["snapshot_id"], "--apply")
+        self.assertEqual(restore.returncode, 0, restore.stdout)
+        self.assertIn("verified=true", restore.stdout)
+        restored = self.flag()
+        self.assertTrue(restored.enabled)
+        self.assertEqual(adapter.norm(restored.value), adapter.norm(original.value))
+
+    def test_undo_restore_value_returns_original_value(self) -> None:
+        self.write_cli("flag", "update", self.feature, "--value", "before-restore")
+        original = self.flag()
+        with self.restore_candidate("flag.update"):
+            snap = self.parse(self.script("snapshot.py", "--feature", self.feature,
+                                          "--operation", "flag.update").stdout)
+        self.assertEqual(snap["restorable"], "true")
+        self.write_cli("flag", "update", self.feature, "--value", "after-restore")
+        self.assertEqual(self.flag().value, "after-restore")
+        with self.restore_candidate("flag.update"):
+            restore = self.script("restore.py", "--snapshot", snap["snapshot_id"], "--apply")
         self.assertEqual(restore.returncode, 0, restore.stdout)
         self.assertIn("verified=true", restore.stdout)
         restored = self.flag()

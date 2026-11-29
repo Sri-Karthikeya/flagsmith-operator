@@ -6,6 +6,7 @@ the available live captures did not establish.
 
 from __future__ import annotations
 
+import os
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
@@ -281,6 +282,16 @@ def restore_feature_commands(feature: FeatureInfo) -> list[list[str]]:
     return [["feature", "update", feature.name, flag]]
 
 
-def is_restorable(operation: str) -> bool:
-    """True only for operations proven by a live undo test and never for deletes."""
-    return operation in RESTORABLE_OPERATIONS and operation not in NEVER_RESTORABLE
+def is_restorable(operation: str, *, project: str | None = None, environment: str | None = None) -> bool:
+    """Check proven operations, or one explicitly selected candidate in the guarded sandbox."""
+    if operation in RESTORABLE_OPERATIONS and operation not in NEVER_RESTORABLE:
+        return True
+    candidate = os.environ.get("FLAGSMITH_OPERATOR_TEST_RESTORE_CANDIDATE")
+    return (
+        candidate == operation
+        and operation not in NEVER_RESTORABLE
+        and os.environ.get("FLAGSMITH_SANDBOX") == "1"
+        and bool(project)
+        and project == os.environ.get("FLAGSMITH_SANDBOX_PROJECT")
+        and environment == "Development"
+    )

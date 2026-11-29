@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Save the current state of a flag or feature and build its restore plan.
 
-Prints ``snapshot_id``, ``path`` and ``restorable``. ``restorable=true`` only when the
-operation is on adapter.RESTORABLE_OPERATIONS (proven by a live undo test). Deleting is never
-restorable. With --change it also prints the standard approval plan block.
+Prints ``snapshot_id``, ``path`` and ``restorable``. Normally, ``restorable=true`` only when the
+operation is on adapter.RESTORABLE_OPERATIONS (proven by a live undo test). A one-operation
+candidate exception is allowed only in a context-verified Development sandbox live test. Deleting
+is never restorable. With --change it also prints the standard approval plan block.
 Exit codes: 0 saved; 1 refused or not found; 2 usage error; 3 prerequisite missing; 4 CLI error.
 """
 
@@ -63,7 +64,9 @@ def run(args: argparse.Namespace) -> int:
         commands = adapter.restore_feature_commands(feature)
     if operation in adapter.NEVER_RESTORABLE:
         commands = []
-    restorable = adapter.is_restorable(operation) and bool(commands)
+    restorable = adapter.is_restorable(
+        operation, project=ctx.project, environment=ctx.environment
+    ) and bool(commands)
 
     record: dict[str, Any] = {
         "created": store.now_iso(),

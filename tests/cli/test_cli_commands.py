@@ -87,6 +87,8 @@ class LiveCliTests(support.LiveCase):
             self.write_cli("feature", "update", extra, "--archive")
 
     def test_evaluate_with_traits_does_not_persist(self) -> None:
+        # The CLI only evaluates flags present in the environment's resolved set.
+        self.write_cli("flag", "enable", self.feature)
         raw = cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=premium"])
         (SAMPLES / "evaluate.json").write_text(json.dumps(raw, indent=2))
         self.assertEqual(adapter.parse_evaluation(raw)[0].name, self.feature)

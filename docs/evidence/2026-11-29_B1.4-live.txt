@@ -1,0 +1,21 @@
+﻿B1.4 live runner; sanitized terminal output only.
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_evaluate_with_traits_does_not_persist (exit 1) ---
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ LiveCliTests.[REDACTED] ___________
+tests\cli\test_cli_commands.py:90: in [REDACTED]
+    raw = cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=premium"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+skill\flagsmith-operator\scripts\lib\cli.py:113: in run_json
+    raise CliError(
+E   lib.cli.CliError: flagsmith evaluate fo-test-49d73c76 --identity fo-test-user --trait plan=premium exited 1: Error: no flag named "fo-test-49d73c76" was resolved
+E   Run `flagsmith eval` to see the flags this environment resolves to.
+=========================== short test summary info ===========================
+FAILED tests/cli/test_cli_commands.py::LiveCliTests::[REDACTED]
+1 failed in 4.44s
