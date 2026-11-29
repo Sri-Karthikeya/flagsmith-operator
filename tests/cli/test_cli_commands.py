@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 from tests import support
-from lib import adapter, cli
+from lib import adapter, cli, reader
 
 SAMPLES = support.ROOT / "docs" / "samples"
 HELP_COMMANDS = [
@@ -81,8 +81,12 @@ class LiveCliTests(support.LiveCase):
             visible = [f.name for f in adapter.parse_features(cli.run_json(["feature", "list"]))]
             with_archived = adapter.parse_features(cli.run_json(["feature", "list", "--include-archived"]))
             self.assertNotIn(extra, visible)
-            self.assertTrue(next(f for f in with_archived if f.name == extra).archived)
+            self.assertIn(extra, [feature.name for feature in with_archived])
+            self.assertTrue(reader.read_feature(extra).archived)
             self.write_cli("feature", "update", extra, "--unarchive")
+            visible_after_unarchive = [f.name for f in adapter.parse_features(cli.run_json(["feature", "list"]))]
+            self.assertIn(extra, visible_after_unarchive)
+            self.assertFalse(reader.read_feature(extra).archived)
         finally:
             self.write_cli("feature", "update", extra, "--archive")
 

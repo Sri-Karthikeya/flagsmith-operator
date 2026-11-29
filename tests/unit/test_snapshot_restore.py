@@ -12,8 +12,8 @@ class SnapshotRestoreTests(support.Sandbox):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         return self.parse(proc.stdout)
 
-    def test_snapshot_saves_state_and_is_not_restorable_by_default(self) -> None:
-        out = self.snap()
+    def test_snapshot_saves_state_for_unproven_feature_archive_operation(self) -> None:
+        out = self.snap("--operation", "feature.archive")
         self.assertEqual(out["restorable"], "false")
         self.assertIn("note", out)
         record = store.read_snapshot(out["snapshot_id"])
@@ -26,7 +26,8 @@ class SnapshotRestoreTests(support.Sandbox):
                            "--command", "flagsmith flag disable new-checkout")
         self.assertIn("=== PLAN: approval required ===", proc.stdout)
         self.assertIn("$ flagsmith flag disable new-checkout", proc.stdout)
-        self.assertIn("NOT guaranteed", proc.stdout)
+        self.assertIn("restorable=true", proc.stdout)
+        self.assertIn("undo:        python scripts/restore.py --snapshot", proc.stdout)
 
     def test_snapshot_flags_production_as_high_risk(self) -> None:
         self.set_env(FAKE_FLAGSMITH_ENV="Production")
@@ -57,14 +58,14 @@ class SnapshotRestoreTests(support.Sandbox):
         self.assertIn("error=", proc.stdout)
 
     def test_restore_dry_run_not_restorable_shows_unproven_commands(self) -> None:
-        sid = self.snap()["snapshot_id"]
+        sid = self.snap("--operation", "feature.archive")["snapshot_id"]
         proc = self.script("restore.py", "--snapshot", sid)
         self.assertEqual(proc.returncode, 1)
         self.assertIn("restorable=false", proc.stdout)
         self.assertIn("unproven_manual_commands", proc.stdout)
 
     def test_restore_apply_refused_when_not_restorable(self) -> None:
-        sid = self.snap()["snapshot_id"]
+        sid = self.snap("--operation", "feature.archive")["snapshot_id"]
         proc = self.script("restore.py", "--snapshot", sid, "--apply")
         self.assertEqual(proc.returncode, 1)
         self.assertNotIn("update", self.calls.read_text() if self.calls.exists() else "")

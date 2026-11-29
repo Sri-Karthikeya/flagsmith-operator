@@ -29,7 +29,8 @@ class ReportTests(support.Sandbox):
         self.assertLess(text.index("legacy-export"), text.index("new-checkout"))
 
     def test_operation_report_with_snapshot(self) -> None:
-        sid = self.parse(self.script("snapshot.py", "--feature", "new-checkout").stdout)["snapshot_id"]
+        sid = self.parse(self.script("snapshot.py", "--feature", "new-checkout",
+                                     "--operation", "feature.archive").stdout)["snapshot_id"]
         proc = self.script("generate_report.py", "--kind", "operation", "--snapshot", sid,
                            "--finding", "error spike at 10:02", "--assumption", "the flag caused it",
                            "--next", "fix the code")

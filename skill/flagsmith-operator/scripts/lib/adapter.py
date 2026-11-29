@@ -19,7 +19,7 @@ ASSUMPTIONS: list[str] = [
 ]
 
 # Codex adds an operation here only after its matrix row says Undo tested = yes.
-RESTORABLE_OPERATIONS: list[str] = ["flag.enable"]
+RESTORABLE_OPERATIONS: list[str] = ["flag.enable", "flag.disable", "flag.update"]
 
 # Deleting is never restorable, whatever the list above says.
 NEVER_RESTORABLE: tuple[str, ...] = ("feature.delete", "flag.delete")

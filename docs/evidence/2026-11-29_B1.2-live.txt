@@ -23,3 +23,25 @@ Runner context verified: operator-sandbox / Development.
 --- pytest tests/failure (exit 0) ---
 ....................                                                     [100%]
 20 passed in 56.32s
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+--- verify captured 10 percent segment (exit 0) ---
+{"name":"rollout-10-percent","rules":{"$schema":"https://raw.githubusercontent.com/Flagsmith/flagsmith/main/sdk/evaluation-context.json#/$defs/SegmentRule","rules":[{"conditions":[{"operator":"PERCENTAGE_SPLIT","property":"$.identity.identifier","value":"10"}],"type":"ANY"}],"type":"ALL"}}
+
+Runner context verified: operator-sandbox / Development.
+SKIP completed: tests/cli/test_cli_commands.py::LiveCliTests::test_flag_get_matches_adapter
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_b12_segment_rollout_step (exit 0) ---
+.                                                                        [100%]
+1 passed in 10.50s
+SKIP completed: tests/e2e/test_workflows.py::WorkflowTests::test_undo_roundtrip_only_for_operations_proven_restorable
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_undo_restore_disable_returns_enabled_flag (exit 0) ---
+.                                                                        [100%]
+1 passed in 13.96s
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_undo_restore_value_returns_original_value (exit 0) ---
+.                                                                        [100%]
+1 passed in 17.78s

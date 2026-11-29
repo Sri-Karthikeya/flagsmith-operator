@@ -1,0 +1,17 @@
+﻿B1.5 live runner; sanitized terminal output only.
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_archive_unarchive_and_include_archived (exit 1) ---
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ LiveCliTests.[REDACTED] ___________
+tests\cli\test_cli_commands.py:84: in [REDACTED]
+    self.assertTrue(next(f for f in with_archived if f.name == extra).archived)
+E   AssertionError: None is not true
+=========================== short test summary info ===========================
+FAILED tests/cli/test_cli_commands.py::LiveCliTests::[REDACTED]
+1 failed in 10.47s

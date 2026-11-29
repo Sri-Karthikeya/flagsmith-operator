@@ -131,24 +131,25 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(adapter.restore_feature_commands(adapter.FeatureInfo("f")), [])
 
     def test_only_live_proven_operations_are_restorable_and_delete_never_is(self) -> None:
-        self.assertEqual(adapter.RESTORABLE_OPERATIONS, ["flag.enable"])
-        self.assertFalse(adapter.is_restorable("flag.update"))
+        self.assertEqual(adapter.RESTORABLE_OPERATIONS, ["flag.enable", "flag.disable", "flag.update"])
+        self.assertTrue(adapter.is_restorable("flag.update"))
+        self.assertFalse(adapter.is_restorable("feature.archive"))
         saved = list(adapter.RESTORABLE_OPERATIONS)
         with patch.dict(os.environ, {
-            "FLAGSMITH_OPERATOR_TEST_RESTORE_CANDIDATE": "flag.disable",
+            "FLAGSMITH_OPERATOR_TEST_RESTORE_CANDIDATE": "feature.archive",
             "FLAGSMITH_SANDBOX": "1",
             "FLAGSMITH_SANDBOX_PROJECT": "operator-sandbox",
         }):
-            self.assertTrue(adapter.is_restorable("flag.disable", project="operator-sandbox",
+            self.assertTrue(adapter.is_restorable("feature.archive", project="operator-sandbox",
                                                    environment="Development"))
-            self.assertFalse(adapter.is_restorable("flag.disable", project="other-project",
+            self.assertFalse(adapter.is_restorable("feature.archive", project="other-project",
                                                     environment="Development"))
-            self.assertFalse(adapter.is_restorable("flag.disable", project="operator-sandbox",
+            self.assertFalse(adapter.is_restorable("feature.archive", project="operator-sandbox",
                                                     environment="Production"))
             # A proven operation remains restorable even while another candidate is selected.
             self.assertTrue(adapter.is_restorable("flag.enable", project="operator-sandbox",
                                                    environment="Development"))
-        adapter.RESTORABLE_OPERATIONS.extend(["flag.update", "feature.delete"])
+        adapter.RESTORABLE_OPERATIONS.extend(["feature.delete"])
         try:
             self.assertTrue(adapter.is_restorable("flag.update"))
             self.assertFalse(adapter.is_restorable("feature.delete"))
