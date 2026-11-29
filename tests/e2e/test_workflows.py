@@ -138,7 +138,12 @@ class WorkflowTests(support.LiveCase):
         evaluated = adapter.parse_evaluation(
             cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=free"])
         )[0]
-        self.assertEqual(evaluated.enabled, self.flag().enabled)
+        default = self.flag()
+        diagnostic = self.evaluation_diagnostic(self.feature, evaluated, default.enabled)
+        if evaluated.enabled != default.enabled:
+            # Pytest captures this before tearDownClass archives the temporary feature.
+            print(f"B1.4 e2e evaluation diagnostic: {diagnostic}", flush=True)
+        self.assertEqual(evaluated.enabled, default.enabled, msg=diagnostic)
 
     def test_b15_archive_after_verification(self) -> None:
         extra = f"{self.feature}-old"

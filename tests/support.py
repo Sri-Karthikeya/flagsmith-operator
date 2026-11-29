@@ -163,3 +163,28 @@ class LiveCase(unittest.TestCase):
     def parse(stdout: str) -> dict[str, str]:
         """Parse key=value lines (first occurrence wins)."""
         return Sandbox.parse(stdout)
+
+    @staticmethod
+    def evaluation_diagnostic(feature: str, evaluation: Any, default_enabled: bool) -> str:
+        """Format the evaluation and environment default without exposing known secrets."""
+        from lib.redact import redact_value
+
+        reason = evaluation.reason
+        segment_name = None
+        if reason:
+            for part in reason.split(";"):
+                key, separator, value = part.strip().partition("=")
+                if separator and key.strip().lower() == "segment":
+                    segment_name = value.strip()
+                    break
+        details = redact_value({
+            "feature": feature,
+            "evaluation": {
+                "enabled": evaluation.enabled,
+                "value": evaluation.value,
+                "reason": reason,
+                "segment_name": segment_name,
+            },
+            "environment_default": {"enabled": default_enabled},
+        })
+        return json.dumps(details, sort_keys=True)

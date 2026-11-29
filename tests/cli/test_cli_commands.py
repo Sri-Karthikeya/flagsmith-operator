@@ -91,7 +91,12 @@ class LiveCliTests(support.LiveCase):
         self.write_cli("flag", "enable", self.feature)
         raw = cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=premium"])
         (SAMPLES / "evaluate.json").write_text(json.dumps(raw, indent=2))
-        self.assertEqual(adapter.parse_evaluation(raw)[0].name, self.feature)
+        evaluated = adapter.parse_evaluation(raw)[0]
+        default = adapter.find_flag(cli.run_json(["flag", "get", self.feature]), self.feature)
+        diagnostic = self.evaluation_diagnostic(self.feature, evaluated, default.enabled)
+        if evaluated.name != self.feature:
+            print(f"B1.4 CLI evaluation diagnostic: {diagnostic}", flush=True)
+        self.assertEqual(evaluated.name, self.feature, msg=diagnostic)
 
     def test_unknown_feature_fails_cleanly(self) -> None:
         with self.assertRaises(cli.CliError) as ctx:
