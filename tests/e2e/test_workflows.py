@@ -134,16 +134,29 @@ class WorkflowTests(support.LiveCase):
         self.assertLess(report.stdout.index("## FINDINGS"), report.stdout.index("## ASSUMPTIONS"))
 
     def test_b14_evaluate_matches_environment_default_without_overrides(self) -> None:
-        self.write_cli("flag", "enable", self.feature)
-        evaluated = adapter.parse_evaluation(
-            cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=free"])
-        )[0]
-        default = self.flag()
-        diagnostic = self.evaluation_diagnostic(self.feature, evaluated, default.enabled)
-        if evaluated.enabled != default.enabled:
+        # A seeded, stable flag avoids evaluating a brand-new feature before the SDK sees it.
+        feature = "old_banner"
+        rows = cli.run_json(["flag", "list"])
+        row = next((item for item in rows if item.get("feature") == feature), None)
+        self.assertIsNotNone(row, f"Expected seeded sandbox feature {feature!r} in Development.")
+        default = adapter.find_flag(cli.run_json(["flag", "get", feature]), feature)
+        try:
+            evaluated = adapter.parse_evaluation(
+                cli.run_json(["evaluate", feature, "--identity", "fo-test-user", "--trait", "plan=free"])
+            )[0]
+        except cli.CliError as exc:
+            diagnostic = self.evaluation_diagnostic(feature, None, default.enabled, error=str(exc))
+            print(f"B1.4 e2e evaluation diagnostic: {diagnostic}", flush=True)
+            self.fail(diagnostic)
+
+        diagnostic = self.evaluation_diagnostic(feature, evaluated, default.enabled)
+        if evaluated.enabled != default.enabled or evaluated.reason != "STATIC":
             # Pytest captures this before tearDownClass archives the temporary feature.
             print(f"B1.4 e2e evaluation diagnostic: {diagnostic}", flush=True)
+        self.assertEqual(row.get("segment_overrides"), 0, msg=diagnostic)
+        self.assertEqual(row.get("identity_overrides"), 0, msg=diagnostic)
         self.assertEqual(evaluated.enabled, default.enabled, msg=diagnostic)
+        self.assertEqual(evaluated.reason, "STATIC", msg=diagnostic)
 
     def test_b15_archive_after_verification(self) -> None:
         extra = f"{self.feature}-old"

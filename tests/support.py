@@ -165,11 +165,16 @@ class LiveCase(unittest.TestCase):
         return Sandbox.parse(stdout)
 
     @staticmethod
-    def evaluation_diagnostic(feature: str, evaluation: Any, default_enabled: bool) -> str:
+    def evaluation_diagnostic(
+        feature: str,
+        evaluation: Any | None,
+        default_enabled: bool,
+        error: str | None = None,
+    ) -> str:
         """Format the evaluation and environment default without exposing known secrets."""
         from lib.redact import redact_value
 
-        reason = evaluation.reason
+        reason = None if evaluation is None else evaluation.reason
         segment_name = None
         if reason:
             for part in reason.split(";"):
@@ -180,11 +185,12 @@ class LiveCase(unittest.TestCase):
         details = redact_value({
             "feature": feature,
             "evaluation": {
-                "enabled": evaluation.enabled,
-                "value": evaluation.value,
+                "enabled": None if evaluation is None else evaluation.enabled,
+                "value": None if evaluation is None else evaluation.value,
                 "reason": reason,
                 "segment_name": segment_name,
             },
             "environment_default": {"enabled": default_enabled},
+            "evaluation_error": error,
         })
         return json.dumps(details, sort_keys=True)

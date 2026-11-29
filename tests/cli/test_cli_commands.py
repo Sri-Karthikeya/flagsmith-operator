@@ -89,10 +89,17 @@ class LiveCliTests(support.LiveCase):
     def test_evaluate_with_traits_does_not_persist(self) -> None:
         # The CLI only evaluates flags present in the environment's resolved set.
         self.write_cli("flag", "enable", self.feature)
-        raw = cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=premium"])
+        default = adapter.find_flag(cli.run_json(["flag", "get", self.feature]), self.feature)
+        try:
+            raw = cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=premium"])
+        except cli.CliError as exc:
+            diagnostic = self.evaluation_diagnostic(
+                self.feature, None, default.enabled, error=str(exc)
+            )
+            print(f"B1.4 CLI evaluation diagnostic: {diagnostic}", flush=True)
+            self.fail(diagnostic)
         (SAMPLES / "evaluate.json").write_text(json.dumps(raw, indent=2))
         evaluated = adapter.parse_evaluation(raw)[0]
-        default = adapter.find_flag(cli.run_json(["flag", "get", self.feature]), self.feature)
         diagnostic = self.evaluation_diagnostic(self.feature, evaluated, default.enabled)
         if evaluated.name != self.feature:
             print(f"B1.4 CLI evaluation diagnostic: {diagnostic}", flush=True)

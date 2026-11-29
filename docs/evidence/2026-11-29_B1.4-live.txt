@@ -64,3 +64,23 @@ E   AssertionError: False != True
 =========================== short test summary info ===========================
 FAILED tests/e2e/test_workflows.py::WorkflowTests::[REDACTED]
 1 failed in 7.13s
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+SKIP completed: tests/cli/test_cli_commands.py::LiveCliTests::test_evaluate_with_traits_does_not_persist
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_b14_evaluate_matches_environment_default_without_overrides (exit 1) ---
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ WorkflowTests.[REDACTED] _
+tests\e2e\test_workflows.py:139: in [REDACTED]
+    cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=free"])
+skill\flagsmith-operator\scripts\lib\cli.py:113: in run_json
+    raise CliError(
+E   lib.cli.CliError: flagsmith evaluate fo-test-fdd73d39 --identity fo-test-user --trait plan=free exited 1: Error: no flag named "fo-test-fdd73d39" was resolved
+E   Run `flagsmith eval` to see the flags this environment resolves to.
+=========================== short test summary info ===========================
+FAILED tests/e2e/test_workflows.py::WorkflowTests::[REDACTED]
+1 failed in 7.14s
