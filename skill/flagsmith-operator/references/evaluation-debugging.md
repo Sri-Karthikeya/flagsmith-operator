@@ -24,8 +24,11 @@ A user who is not identified in the SDK gets the environment default only (no se
    - segment overrides in priority order: `flagsmith flag list --feature NAME`
    - identities with overrides: `flagsmith flag list --feature NAME --identities`
 5. Explain in plain language, in this shape:
-   "In ENVIRONMENT, USER sees VALUE (enabled/disabled) for NAME. This comes from the
-   [identity override | segment override SEGMENT | environment default]. With trait X=Y it would be Z."
+   "In ENVIRONMENT, USER sees VALUE (enabled/disabled) for NAME. The CLI reason is REASON
+   [and it names segment SEGMENT]. With trait X=Y it would be Z."
+   Use the returned `reason` as evidence; when it contains `segment=...`, report that segment name.
+   Do not infer an override from `enabled` alone. If `reason=STATIC` but evaluation disagrees with
+   `flag get NAME`, report the mismatch and inspect the identity and segment overrides before explaining it.
    A disabled feature can return `enabled=false`, `value=null`, and `reason=STATIC`. Explain that it is off
    by the environment default and has no remote value, unless an override or matching segment explains it.
 6. Say what you did not check: SDK caching, local evaluation lag, other environments, the app code.

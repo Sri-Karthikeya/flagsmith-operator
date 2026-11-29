@@ -44,3 +44,23 @@ E   lib.adapter.AdapterError: Expected field 'feature' (looked at: feature) is m
 =========================== short test summary info ===========================
 FAILED tests/cli/test_cli_commands.py::LiveCliTests::[REDACTED]
 1 failed in 6.29s
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_evaluate_with_traits_does_not_persist (exit 0) ---
+.                                                                        [100%]
+1 passed in 5.99s
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_b14_evaluate_matches_environment_default_without_overrides (exit 1) ---
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ WorkflowTests.[REDACTED] _
+tests\e2e\test_workflows.py:133: in [REDACTED]
+    self.assertEqual(evaluated.enabled, self.flag().enabled)
+E   AssertionError: False != True
+=========================== short test summary info ===========================
+FAILED tests/e2e/test_workflows.py::WorkflowTests::[REDACTED]
+1 failed in 7.13s

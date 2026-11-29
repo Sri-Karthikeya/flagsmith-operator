@@ -1,6 +1,6 @@
 ﻿{
     "name":  "sample_feature",
-    "enabled":  true,
+    "enabled":  false,
     "value":  null,
     "reason":  "STATIC"
 }

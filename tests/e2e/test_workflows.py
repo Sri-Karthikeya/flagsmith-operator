@@ -105,10 +105,18 @@ class WorkflowTests(support.LiveCase):
         segment = os.environ.get("FLAGSMITH_SANDBOX_SEGMENT")
         if not segment:
             self.skipTest("Set FLAGSMITH_SANDBOX_SEGMENT to a sandbox segment id or name.")
-        self.write_cli("flag", "enable", self.feature, "--segment", segment)
-        verify = self.script("verify_change.py", "--feature", self.feature, "--segment", segment, "--expect-enabled", "true")
-        self.assertEqual(verify.returncode, 0, verify.stdout)
-        self.write_cli("flag", "disable", self.feature, "--segment", segment)
+        override_created = False
+        try:
+            self.write_cli("flag", "enable", self.feature, "--segment", segment)
+            override_created = True
+            verify = self.script(
+                "verify_change.py", "--feature", self.feature, "--segment", segment, "--expect-enabled", "true"
+            )
+            self.assertEqual(verify.returncode, 0, verify.stdout)
+        finally:
+            if override_created:
+                # Delete the temporary override; disabling it would leave a persistent off override.
+                self.write_cli("flag", "delete", self.feature, "--segment", segment)
 
     def test_b12_weights_need_a_multivariate_feature(self) -> None:
         result = cli.run(["flag", "update", self.feature, "--weight", "a=50", "--weight", "b=50", "--yes"])
