@@ -1,0 +1,49 @@
+[
+  {
+    "id": 308120,
+    "name": "show_demo_button",
+    "type": "multivariate",
+    "default_value": "control",
+    "enabled": false
+  },
+  {
+    "id": 308137,
+    "name": "new_checkout",
+    "description": "T3 sandbox seed",
+    "type": "standard",
+    "default_value": null,
+    "enabled": false
+  },
+  {
+    "id": 308138,
+    "name": "banner_text",
+    "description": "T3 sandbox seed",
+    "type": "standard",
+    "default_value": "Welcome",
+    "enabled": false
+  },
+  {
+    "id": 308139,
+    "name": "old_banner",
+    "description": "T3 sandbox seed",
+    "type": "standard",
+    "default_value": null,
+    "enabled": true
+  },
+  {
+    "id": 308879,
+    "name": "fo-test-67ee3401",
+    "description": "flagsmith-operator live test",
+    "type": "standard",
+    "default_value": null,
+    "enabled": false
+  },
+  {
+    "id": 308880,
+    "name": "fo-test-1c041aa9",
+    "description": "flagsmith-operator live test",
+    "type": "standard",
+    "default_value": null,
+    "enabled": false
+  }
+]

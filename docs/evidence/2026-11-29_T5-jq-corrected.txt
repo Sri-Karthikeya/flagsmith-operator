@@ -1,0 +1,10 @@
+T5 corrected flag-list jq filter; human terminal output supplied to Codex.
+
+Command: flagsmith flag list --jq 'map({feature: .feature, enabled: .enabled})'
+Result: exit 0; returned four objects with only `feature` and `enabled` fields:
+show_demo_button false
+new_checkout false
+banner_text false
+old_banner true
+
+The preceding raw `flagsmith config` output was intentionally not copied because it exposed the Development environment SDK key. The saved result contains no key or token.

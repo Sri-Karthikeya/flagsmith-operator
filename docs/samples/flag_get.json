@@ -1,0 +1,11 @@
+{
+  "feature": "fo-test-67ee3401",
+  "type": "standard",
+  "description": "flagsmith-operator live test",
+  "enabled": false,
+  "value": null,
+  "segment_overrides": 0,
+  "identity_overrides": 0,
+  "code_references": 0,
+  "lifecycle_stage": "new"
+}

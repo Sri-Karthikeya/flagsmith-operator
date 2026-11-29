@@ -2,7 +2,7 @@
 
 - CLI version installed: **v2.0.0** (`flagsmith --version`, captured in `docs/samples/help/version.txt`)
 - Flagsmith instance captured: **operator-sandbox / Development** (human-authenticated terminal captures; Codex process has no keychain login)
-- Last checked: **2026-11-29**, installed CLI v2.0.0 help plus scrubbed T4 live captures
+- Last checked: **2026-11-29**, installed CLI v2.0.0 help plus scrubbed T4/T5 live captures
 - Statuses: `Unverified` = not found in an official source; `Checked` = found in the official reference or README; `Tested live` = Codex only.
   **No row is Tested live yet.** "Undo tested" is `yes` only after Codex restores a state through the skill and the read-back matches.
 
@@ -15,7 +15,7 @@ Sources: [CLI reference](https://flagsmith.github.io/flagsmith-cli/) (R), [CLI d
 | M01 | all | "which version / is the CLI v2?" | `flagsmith --version` | read | Checked (installed CLI) | n/a | Saved output: `docs/samples/help/version.txt` (`flagsmith version v2.0.0`). |
 | M02 | all | "am I logged in?" | `flagsmith auth status` | read | Checked (R) | n/a | Shows identity, organisation, credential source. Exit code on logged-out is assumed non-zero (A10). |
 | M03 | all | "which project and environment?" | `flagsmith config --json` | read | Checked (R + live filtered capture) | n/a | Safe capture resolves `project.name=operator-sandbox`, `environment.name=Development`; raw config was not saved because it may include the environment key. API URL omitted; documented Cloud default is used. |
-| M04 | B1.1 | list flags in this environment | `flagsmith flag list` | read | Checked (R + live capture) | n/a | JSON is an array; rows use `feature` (string), `enabled` (boolean), `value` (null/string), `type`, and override counts. Sample: `docs/samples/flag-list.json`. |
+| M04 | B1.1 | list flags in this environment | `flagsmith flag list` | read | Checked (R + live capture) | n/a | JSON is an array; rows use `feature` (string), `enabled` (boolean), `value` (null/string), `type`, and override counts. PowerShell-safe jq projection live-tested: `map({feature: .feature, enabled: .enabled})`. Sample: `docs/samples/flag-list.json`. |
 | M05 | B1.1, B1.3 | one flag's state | `flagsmith flag get NAME` | read | Checked (R + live capture) | n/a | JSON object uses `feature`, `enabled`, `value`; sample: `docs/samples/flag-get-new-checkout.json`. `--segment ID` or `--identifier ID` shows an override. |
 | M06 | B1.1 | list features | `flagsmith feature list` | read | Checked (R + live capture) | n/a | JSON array uses `id`, `name`, `type`, optional `description`, `default_value`, `enabled`. Archive state is derived by comparing default and `--include-archived` lists; B1.5 will verify this live. Sample: `docs/samples/feature-list.json`. |
 | M07 | B1.1 | one feature and variants | `flagsmith feature get NAME` | read | Checked (R + live capture) | n/a | Live get returned `id`, `name`, `type`, optional `description`, `default_value`, `enabled`. Variant listing is a separate `feature variant list`. |
@@ -58,7 +58,7 @@ Each block records syntax, required inputs, options, captured output shape where
 
 ### M04 `flag list`
 - Syntax: `flagsmith flag list [--feature NAME [--identities]] [--segment ID]`.
-- Output shape: captured array rows use `feature`, `enabled`, `value`; sample `docs/samples/flag-list.json`. PowerShell-safe `--jq`: `'map({feature: .feature, enabled: .enabled})'` returns only the needed fields. The previous interpolation filter was split by PowerShell and failed; the corrected filter still needs a live rerun.
+- Output shape: captured array rows use `feature`, `enabled`, `value`; sample `docs/samples/flag-list.json`. PowerShell-safe `--jq`: `'map({feature: .feature, enabled: .enabled})'` returns only the needed fields and passed live in T5; evidence: `docs/evidence/2026-11-29_T5-jq-corrected.txt`. The previous interpolation filter was split by PowerShell and failed.
 - Verify: n/a. Undo: n/a. [reference](https://flagsmith.github.io/flagsmith-cli/flag/list/)
 
 ### M09/M10/M11/M12/M13 `flag enable | disable | update`

@@ -1,0 +1,25 @@
+﻿B1.1 live runner; sanitized terminal output only.
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_flag_get_matches_adapter (exit 0) ---
+.                                                                        [100%]
+1 passed in 3.47s
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_flag_list_and_feature_list_shapes (exit 0) ---
+.                                                                        [100%]
+1 passed in 4.43s
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_enable_disable_and_value_roundtrip (exit 1) ---
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________ LiveCliTests.test_enable_disable_and_value_roundtrip _____________
+tests\cli\test_cli_commands.py:63: in test_enable_disable_and_value_roundtrip
+    self.assertEqual(cli.run(["flag", command, self.feature]).returncode, 0)
+E   AssertionError: 2 != 0
+=========================== short test summary info ===========================
+FAILED tests/cli/test_cli_commands.py::LiveCliTests::test_enable_disable_and_value_roundtrip
+1 failed in 3.41s
