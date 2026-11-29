@@ -1,0 +1,31 @@
+T4 disposable multivariate feature setup supplied by human from authenticated PowerShell terminal, 2026-11-29
+Project/environment: operator-sandbox / Development (confirmed by T2).
+Commands:
+flagsmith feature create t4_cli_probe --description "Temporary T4 write check"
+flagsmith feature variant add t4_cli_probe --key t4_a --value A --weight 50
+flagsmith feature variant add t4_cli_probe --key t4_b --value B --weight 50
+flagsmith feature variant list t4_cli_probe --json
+
+✓ Created feature t4_cli_probe (308543)
+Feature         t4_cli_probe (308543)
+Description     Temporary T4 write check
+Type            standard
+Default value   -
+Enabled         false
+
+✓ Added variant A (38857) to t4_cli_probe
+✓ Added variant B (38858) to t4_cli_probe
+[
+  {
+    "id": 38858,
+    "value": "B",
+    "weight": 50,
+    "key": "t4_b"
+  },
+  {
+    "id": 38857,
+    "value": "A",
+    "weight": 50,
+    "key": "t4_a"
+  }
+]

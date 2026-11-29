@@ -1,0 +1,20 @@
+{
+  "id": 1207948,
+  "name": "premium-users",
+  "rules": {
+    "$schema": "https://raw.githubusercontent.com/Flagsmith/flagsmith/main/sdk/evaluation-context.json#/$defs/SegmentRule",
+    "type": "ALL",
+    "rules": [
+      {
+        "type": "ANY",
+        "conditions": [
+          {
+            "property": "plan",
+            "operator": "EQUAL",
+            "value": "premium"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+T4 multivariate evaluation JSON supplied by human from authenticated PowerShell terminal, 2026-11-28
+Project/environment: operator-sandbox / Development (confirmed by T2).
+Command: flagsmith evaluate show_demo_button --identity user-123 --json
+No --persist option was used.
+
+{
+  "name": "show_demo_button",
+  "enabled": false,
+  "value": "control",
+  "reason": "STATIC"
+}

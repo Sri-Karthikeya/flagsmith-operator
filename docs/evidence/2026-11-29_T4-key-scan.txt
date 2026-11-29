@@ -1,0 +1,16 @@
+T4 preliminary key-like-value scan, 2026-11-29
+Scope: readable working-tree files (excluding .git internals, .venv, __pycache__, node_modules) and added lines from all git history diffs.
+Method: scan for credential-assignment contexts, environment-parenthesized values, and mixed-case alphanumeric candidates 20-40 characters long. Candidate values were never printed or saved.
+
+Working tree contextual credential-pattern candidates:
+tests\unit\test_redact.py (1; test fixture)
+Working tree generic key-shaped candidates:
+flagsmith.json (1; local untracked configuration; value not inspected or printed)
+tests\unit\test_redact.py (2; test fixtures)
+
+Git history contextual credential-pattern candidates:
+tests/unit/test_redact.py (1; test fixture)
+Git history generic key-shaped candidates:
+tests/unit/test_redact.py (2; test fixtures)
+
+No key-shaped candidate was found in committed history outside the existing redaction test fixture. The scan is heuristic and does not establish whether the local configuration candidate is a credential. The local flagsmith.json was not opened or staged.

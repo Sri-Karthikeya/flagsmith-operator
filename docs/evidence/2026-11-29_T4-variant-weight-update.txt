@@ -1,0 +1,39 @@
+T4 disposable variant-weight update supplied by human from authenticated PowerShell terminal, 2026-11-29
+Project/environment: operator-sandbox / Development (confirmed by T2).
+The environment identifier/key shown by the CLI was redacted from this evidence.
+Commands:
+flagsmith flag update t4_cli_probe --weight t4_a=30 --weight t4_b=70
+flagsmith feature variant list t4_cli_probe --json
+
+✓ Set t4_cli_probe weights to t4_a=30, t4_b=70 in environment Development ([redacted])
+Feature              t4_cli_probe
+Description          Temporary T4 write check
+Type                 multivariate
+State                off
+Value                -
+Segment overrides    0
+Identity overrides   0
+Code references      0
+Lifecycle stage      new
+
+Variants
+  VALUE  WEIGHT  KEY   ID
+  B      70%     t4_b  38858
+  A      30%     t4_a  38857
+
+[
+  {
+    "id": 38858,
+    "value": "B",
+    "weight": 50,
+    "key": "t4_b"
+  },
+  {
+    "id": 38857,
+    "value": "A",
+    "weight": 50,
+    "key": "t4_a"
+  }
+]
+
+Result: update command reported 30/70 in Development, while the feature variant list JSON still reports 50/50. This is recorded as an unresolved read-back discrepancy; no claim is made that the JSON read-back matched the environment update.

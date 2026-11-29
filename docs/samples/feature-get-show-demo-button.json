@@ -1,0 +1,7 @@
+{
+  "id": 308120,
+  "name": "show_demo_button",
+  "type": "multivariate",
+  "default_value": "control",
+  "enabled": false
+}

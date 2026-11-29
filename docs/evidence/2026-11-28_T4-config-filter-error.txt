@@ -1,0 +1,6 @@
+T4 config JSON filter attempt supplied by human from authenticated PowerShell terminal, 2026-11-28
+Command: flagsmith config --jq '{project_name: .project.name, environment_name: .environment.name, api_host: (.api_url // .["api-url"] // .apiUrl // .host)}'
+
+Error: function not defined: url/0
+
+The jq-style filter failed before returning config fields. No configuration values or credentials were emitted.

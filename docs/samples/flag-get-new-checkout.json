@@ -1,0 +1,11 @@
+{
+  "feature": "new_checkout",
+  "type": "standard",
+  "description": "T3 sandbox seed",
+  "enabled": false,
+  "value": null,
+  "segment_overrides": 1,
+  "identity_overrides": 0,
+  "code_references": 0,
+  "lifecycle_stage": "new"
+}

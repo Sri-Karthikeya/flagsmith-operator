@@ -1,0 +1,11 @@
+T4 evaluation JSON supplied by human from authenticated PowerShell terminal, 2026-11-28
+Project/environment: operator-sandbox / Development (confirmed by T2).
+Command: flagsmith evaluate new_checkout --identity user-123 --trait plan=premium --json
+No --persist option was used.
+
+{
+  "name": "new_checkout",
+  "enabled": true,
+  "value": null,
+  "reason": "TARGETING_MATCH; segment=premium-users"
+}

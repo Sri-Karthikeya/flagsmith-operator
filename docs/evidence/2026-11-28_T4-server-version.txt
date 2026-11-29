@@ -1,0 +1,11 @@
+T4 unauthenticated server-version endpoint output supplied by human from authenticated PowerShell terminal, 2026-11-28
+Command: Invoke-RestMethod -Uri 'https://api.flagsmith.com/version'
+
+ci_commit_sha           : 5369ece3ff3aefbd021d2496f82a7ce0e9cd04d6
+image_tag               : 2.295.2
+has_email_provider      : True
+experimentation_enabled : True
+is_enterprise           : False
+is_saas                 : True
+self_hosted_data        :
+package_versions        : @{.=2.295.2}

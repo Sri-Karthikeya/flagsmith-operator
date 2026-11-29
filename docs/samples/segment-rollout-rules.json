@@ -1,0 +1,16 @@
+{
+    "$schema":  "https://raw.githubusercontent.com/Flagsmith/flagsmith/main/sdk/evaluation-context.json#/$defs/SegmentRule",
+    "type":  "ALL",
+    "rules":  [
+                  {
+                      "type":  "ANY",
+                      "conditions":  [
+                                         {
+                                             "property":  "$.identity.identifier",
+                                             "operator":  "PERCENTAGE_SPLIT",
+                                             "value":  "10"
+                                         }
+                                     ]
+                  }
+              ]
+}

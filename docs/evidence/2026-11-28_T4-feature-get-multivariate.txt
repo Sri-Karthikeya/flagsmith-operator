@@ -1,0 +1,11 @@
+T4 feature get JSON supplied by human from authenticated PowerShell terminal, 2026-11-28
+Project/environment: operator-sandbox / Development (confirmed by T2).
+Command: flagsmith feature get show_demo_button --json
+
+{
+  "id": 308120,
+  "name": "show_demo_button",
+  "type": "multivariate",
+  "default_value": "control",
+  "enabled": false
+}

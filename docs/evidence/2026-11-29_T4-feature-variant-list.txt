@@ -1,0 +1,5 @@
+T4 feature variant list JSON supplied by human from authenticated PowerShell terminal, 2026-11-29
+Project/environment: operator-sandbox / Development (confirmed by T2).
+Command: flagsmith feature variant list show_demo_button --json
+
+[]

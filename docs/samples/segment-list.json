@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1207948,
+    "name": "premium-users",
+    "rules": {
+      "$schema": "https://raw.githubusercontent.com/Flagsmith/flagsmith/main/sdk/evaluation-context.json#/$defs/SegmentRule",
+      "type": "ALL",
+      "rules": [
+        {
+          "type": "ANY",
+          "conditions": [
+            {
+              "property": "plan",
+              "operator": "EQUAL",
+              "value": "premium"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 1208005,
+    "name": "rollout-10-percent",
+    "rules": {
+      "$schema": "https://raw.githubusercontent.com/Flagsmith/flagsmith/main/sdk/evaluation-context.json#/$defs/SegmentRule",
+      "type": "ALL",
+      "rules": [
+        {
+          "type": "ANY",
+          "conditions": [
+            {
+              "property": "$.identity.identifier",
+              "operator": "PERCENTAGE_SPLIT",
+              "value": "10"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

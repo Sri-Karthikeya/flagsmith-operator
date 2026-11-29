@@ -1,0 +1,10 @@
+T4 default evaluation JSON supplied by human from authenticated PowerShell terminal, 2026-11-28
+Project/environment: operator-sandbox / Development (confirmed by T2).
+Command: flagsmith evaluate new_checkout --json
+
+{
+  "name": "new_checkout",
+  "enabled": false,
+  "value": null,
+  "reason": "STATIC"
+}

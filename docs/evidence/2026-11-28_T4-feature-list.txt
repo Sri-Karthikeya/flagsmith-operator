@@ -1,0 +1,37 @@
+T4 feature list JSON supplied by human from authenticated PowerShell terminal, 2026-11-28
+Project/environment: operator-sandbox / Development (confirmed by T2).
+Command: flagsmith feature list --json
+
+[
+  {
+    "id": 308120,
+    "name": "show_demo_button",
+    "type": "multivariate",
+    "default_value": "control",
+    "enabled": false
+  },
+  {
+    "id": 308137,
+    "name": "new_checkout",
+    "description": "T3 sandbox seed",
+    "type": "standard",
+    "default_value": null,
+    "enabled": false
+  },
+  {
+    "id": 308138,
+    "name": "banner_text",
+    "description": "T3 sandbox seed",
+    "type": "standard",
+    "default_value": "Welcome",
+    "enabled": false
+  },
+  {
+    "id": 308139,
+    "name": "old_banner",
+    "description": "T3 sandbox seed",
+    "type": "standard",
+    "default_value": null,
+    "enabled": true
+  }
+]

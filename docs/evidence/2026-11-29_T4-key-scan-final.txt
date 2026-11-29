@@ -1,0 +1,15 @@
+T4 final key-like scan, 2026-11-29
+Scope: all readable files in the working tree, including ignored .venv and local configuration; all reachable git commit diffs. Binary files were skipped. No candidate values were printed or saved.
+
+Credential-context pattern results:
+- Working tree matches were in installed .venv dependency source and existing test fixtures.
+- Git history matches were confined to existing redaction/security test fixtures.
+- No parenthesized Development environment value was found in repository files or reachable history.
+
+Broader mixed-case alphanumeric heuristic results:
+- Candidate strings appeared in installed .venv dependency files, existing test fixtures, docs/evidence/2026-11-28_T0.txt, and local untracked flagsmith.json.
+- The heuristic also finds ordinary identifiers, opaque output and test data; it does not establish that a candidate is a credential.
+- The local flagsmith.json candidate was not opened, printed, staged or committed. It remains outside the T4 commit.
+- No candidate was found in the new T4 evidence or the T4 helper script.
+
+The previously exposed environment key was not reproduced in this scan report. The T4 evidence records were checked for key-shaped parenthesized output and are redacted.

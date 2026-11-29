@@ -1,0 +1,6 @@
+T4 helper script first attempt, human terminal output supplied to Codex, 2026-11-29
+Command: .\scripts\t4_remaining_writes.ps1
+
+The initial read of t4_cli_probe in Development showed environment-level variant weights 30/70. The feature-level `feature variant list --json` capture still showed 50/50. This indicates the two commands read different scopes; do not treat feature-level weights as the Development rollout state.
+
+The CLI successfully enabled t4_cli_probe in Development. The script stopped because Windows PowerShell treated the CLI's success message on stderr as NativeCommandError while ErrorActionPreference was Stop. The message included an environment key; its value is intentionally omitted from this evidence. The script had not yet recorded completion of the enable step.

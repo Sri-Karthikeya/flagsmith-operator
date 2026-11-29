@@ -1,0 +1,24 @@
+T4 initial percentage-segment capture supplied by human from authenticated PowerShell terminal, 2026-11-28
+Project/environment: operator-sandbox / Development (confirmed by T2).
+Command: flagsmith segment get rollout-10-percent --json
+
+{
+  "id": 1208005,
+  "name": "rollout-10-percent",
+  "rules": {
+    "$schema": "https://raw.githubusercontent.com/Flagsmith/flagsmith/main/sdk/evaluation-context.json#/$defs/SegmentRule",
+    "type": "ALL",
+    "rules": [
+      {
+        "type": "ANY",
+        "conditions": [
+          {
+            "property": "rollout-10-percent",
+            "operator": "PERCENTAGE_SPLIT",
+            "value": "10"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+T4 safe config context supplied by human from authenticated PowerShell terminal, 2026-11-28
+Command: flagsmith config --jq '{project_name: .project.name, environment_name: .environment.name}'
+
+{"environment_name":"Development","project_name":"operator-sandbox"}

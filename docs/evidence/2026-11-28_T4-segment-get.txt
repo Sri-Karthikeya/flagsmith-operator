@@ -1,0 +1,24 @@
+T4 segment rule capture supplied by human from authenticated PowerShell terminal, 2026-11-28
+Project/environment: operator-sandbox / Development (confirmed by T2).
+Command: flagsmith segment get premium-users --json
+
+{
+  "id": 1207948,
+  "name": "premium-users",
+  "rules": {
+    "$schema": "https://raw.githubusercontent.com/Flagsmith/flagsmith/main/sdk/evaluation-context.json#/$defs/SegmentRule",
+    "type": "ALL",
+    "rules": [
+      {
+        "type": "ANY",
+        "conditions": [
+          {
+            "property": "plan",
+            "operator": "EQUAL",
+            "value": "premium"
+          }
+        ]
+      }
+    ]
+  }
+}

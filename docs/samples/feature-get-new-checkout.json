@@ -1,0 +1,8 @@
+{
+  "id": 308137,
+  "name": "new_checkout",
+  "description": "T3 sandbox seed",
+  "type": "standard",
+  "default_value": null,
+  "enabled": false
+}

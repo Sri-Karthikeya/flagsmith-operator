@@ -1,0 +1,15 @@
+T4 flag get JSON supplied by human from authenticated PowerShell terminal, 2026-11-28
+Project/environment: operator-sandbox / Development (confirmed by T2).
+Command: flagsmith flag get new_checkout --json
+
+{
+  "feature": "new_checkout",
+  "type": "standard",
+  "description": "T3 sandbox seed",
+  "enabled": false,
+  "value": null,
+  "segment_overrides": 1,
+  "identity_overrides": 0,
+  "code_references": 0,
+  "lifecycle_stage": "new"
+}

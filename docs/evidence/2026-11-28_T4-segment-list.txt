@@ -1,0 +1,8 @@
+T4 partial capture from human's authenticated PowerShell terminal, 2026-11-28
+Project/environment: operator-sandbox / Development (confirmed by T2).
+
+flagsmith segment list
+NAME            ID        CONDITIONS   DESCRIPTION
+premium-users   1207948   1
+
+1 segment

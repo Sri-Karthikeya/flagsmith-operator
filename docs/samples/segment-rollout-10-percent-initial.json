@@ -1,0 +1,20 @@
+{
+  "id": 1208005,
+  "name": "rollout-10-percent",
+  "rules": {
+    "$schema": "https://raw.githubusercontent.com/Flagsmith/flagsmith/main/sdk/evaluation-context.json#/$defs/SegmentRule",
+    "type": "ALL",
+    "rules": [
+      {
+        "type": "ANY",
+        "conditions": [
+          {
+            "property": "rollout-10-percent",
+            "operator": "PERCENTAGE_SPLIT",
+            "value": "10"
+          }
+        ]
+      }
+    ]
+  }
+}
