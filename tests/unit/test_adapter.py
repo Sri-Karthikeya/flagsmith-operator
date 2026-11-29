@@ -112,8 +112,8 @@ class AdapterTests(unittest.TestCase):
                          [["feature", "update", "f", "--archive"]])
         self.assertEqual(adapter.restore_feature_commands(adapter.FeatureInfo("f")), [])
 
-    def test_restorable_list_starts_empty_and_delete_never_restorable(self) -> None:
-        self.assertEqual(adapter.RESTORABLE_OPERATIONS, [])
+    def test_only_live_proven_operations_are_restorable_and_delete_never_is(self) -> None:
+        self.assertEqual(adapter.RESTORABLE_OPERATIONS, ["flag.enable"])
         self.assertFalse(adapter.is_restorable("flag.update"))
         adapter.RESTORABLE_OPERATIONS.extend(["flag.update", "feature.delete"])
         try:

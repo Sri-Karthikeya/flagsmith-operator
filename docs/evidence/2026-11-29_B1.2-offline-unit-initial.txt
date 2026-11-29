@@ -1,0 +1,12 @@
+pytest tests/unit -q
+
+Initial offline unit run before updating the stale restorable-operation assertion:
+
+================================== FAILURES ===================================
+_ AdapterTests.test_restorable_list_starts_empty_and_delete_never_restorable _
+tests\unit\test_adapter.py:116: in test_restorable_list_starts_empty_and_delete_never_restorable
+    self.assertEqual(adapter.RESTORABLE_OPERATIONS, [])
+E   AssertionError: Lists differ: ['flag.enable', 'flag.disable'] != []
+E   The unit assertion expected an empty list after the live B1.2 restore test had proven flag.enable.
+1 failed, 136 passed
+exit_code=1

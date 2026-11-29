@@ -1,0 +1,25 @@
+﻿B1.2 live runner; sanitized terminal output only.
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+--- verify captured 10 percent segment (exit 0) ---
+{"name":"rollout-10-percent","rules":{"$schema":"https://raw.githubusercontent.com/Flagsmith/flagsmith/main/sdk/evaluation-context.json#/$defs/SegmentRule","rules":[{"conditions":[{"operator":"PERCENTAGE_SPLIT","property":"$.identity.identifier","value":"10"}],"type":"ANY"}],"type":"ALL"}}
+
+Runner context verified: operator-sandbox / Development.
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_flag_get_matches_adapter (exit 0) ---
+.                                                                        [100%]
+1 passed in 3.69s
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_b12_segment_rollout_step (exit 0) ---
+.                                                                        [100%]
+1 passed in 13.86s
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_undo_roundtrip_only_for_operations_proven_restorable (exit 0) ---
+.                                                                        [100%]
+1 passed in 15.00s
+
+--- pytest tests/failure (exit 0) ---
+....................                                                     [100%]
+20 passed in 56.32s
