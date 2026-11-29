@@ -20,7 +20,7 @@ Not included, on purpose: **not an MCP server, not a chatbot, not a dashboard, n
 
 | ID | Capability | Status |
 |---|---|---|
-| B1.1 | Feature flags and remote values: list, inspect, enable/disable, change a value | Live tests passed for list/get and state/value changes. Feature creation was used in setup and checked against CLI help; the matrix keeps it Checked. |
+| B1.1 | Feature flags and remote values: list, inspect, enable/disable, change a value | Live tests passed for flag list/get and state/value changes. Feature-get and create remain Checked; creation was used in setup and checked against CLI help. |
 | B1.2 | Release and rollout: staged steps, overrides, percentage-split segments from captured rule JSON | Live checks passed for applying and reading back an override using the captured 10% identity-split rule. The share of identities that receives the flag was not measured. Segment override cleanup deletes the override; Undo tested remains no for that operation. Approval and rejection are agent behaviours that scripts cannot test; they are covered only by eval prompts and the demo. |
 | B1.3 | Incident response: find the flag behind a failure, disable it, leave a trail | Live checks passed |
 | B1.4 | Evaluation and debugging: explain why a user sees a value (read only) | Named/default evaluation paths passed live; all-flags shape was captured once. Unresolved-feature fallback is unit/failure tested, not live-tested. The persistence observation was one check in Development. |
@@ -66,7 +66,7 @@ Use the CLI's own login (`flagsmith login` or `flagsmith init`) or its documente
 | Capability | Prompt |
 |---|---|
 | B1.1 | "Turn on new-checkout in dev." Â· "Change the banner-text value to 'Black Friday'." |
-| B1.2 | "Release dark-mode to 10 percent in production, then we will go higher." |
+| B1.2 | "Prepare a 10 percent rollout of dark-mode in Development. Show the segment rule and plan; do not apply until I approve." |
 | B1.3 | "Checkout has been throwing errors since this morning. Find the flag behind it and switch it off." |
 | B1.4 | "Why does user-123 see max-items = 5 but my test account sees 10?" |
 | B1.5 | "Which flags look stale? Prepare the cleanup PR for legacy-export." |

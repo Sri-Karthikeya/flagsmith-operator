@@ -1,9 +1,10 @@
 ﻿# STATUS (handover from Claude web, Part A, to Codex, Part B)
 
-Written 2026-11-28. Nothing in this repository has been run against a live Flagsmith account.
-Do not call the project complete or verified.
+**Current state (2026-11-29):** Part B work through T12 is recorded below. Live testing is closed; the final freeze and T12 completion records are authoritative. Earlier baseline, pending-status, and task-list notes are historical checkpoints and are superseded by the final record.
 
 ## 1. Environment
+
+The following Part A environment entries describe the initial handoff only; Codex's final Windows environment and T12 results appear in section 7.
 
 Build sandbox (Claude web, code execution on):
 
@@ -19,28 +20,27 @@ Build sandbox (Claude web, code execution on):
 Initial Part A consequence: commands were at most **Checked**. T6 live results are recorded below; the CLI matrix now marks only the rows supported by those results.
 Tests are `unittest.TestCase` classes, run here with `python -m unittest`; they are also valid pytest tests.
 
-## 2. Capability table
+## 2. Capability table (final status: 2026-11-29)
 
-| ID | Built | Offline tests passing | Live tests pending |
+| ID | Built | Offline tests passing | Final live status |
 |---|---|---|---|
-| B1.1 Feature flags and remote values | yes: `references/feature-management.md`, router row, `snapshot.py`, `verify_change.py` | yes (fake CLI) | `tests/cli/*`, `tests/e2e::test_b11_*`, undo roundtrip |
-| B1.2 Release and rollout | yes: `references/release-workflow.md` (weights, overrides, split-segment caveat) | yes (override targeting via fake CLI) | `test_b12_*`; needs a sandbox segment; rule JSON capture |
-| B1.3 Incident response | yes: `references/incident-response.md`, `find_flag_references.py` | yes | `test_b13_incident_flow` |
-| B1.4 Evaluation and debugging | yes: `references/evaluation-debugging.md` (no script needed) | yes (no `--persist` checks on docs and scripts) | `test_b14_*`, `test_evaluate_with_traits_does_not_persist` |
-| B1.5 Maintenance and flag debt | yes: `references/flag-maintenance.md`, `generate_report.py` | yes | `test_b15_archive_after_verification`, gh PR step by hand |
+| B1.1 Feature flags and remote values | yes: `references/feature-management.md`, router row, `snapshot.py`, `verify_change.py` | yes | Live list/get and state/value checks passed; M07 feature-get and M08 create remain Checked. |
+| B1.2 Release and rollout | yes: `references/release-workflow.md` | yes | Live segment override apply/read-back and cleanup passed; identity share not measured. Enable, disable, and value restore passed. |
+| B1.3 Incident response | yes: `references/incident-response.md`, `find_flag_references.py` | yes | Live incident scan/disable path passed. |
+| B1.4 Evaluation and debugging | yes: `references/evaluation-debugging.md`, `evaluate.py` | yes | Named/default evaluation passed live; unresolved-name fallback unit/failure-tested, not live-tested. |
+| B1.5 Maintenance and flag debt | yes: `references/flag-maintenance.md`, `generate_report.py` | yes | Live stale scan and archive/unarchive checks passed; GitHub PR creation not tested. |
 
 Shared parts built: context resolver (`lib/context.py`, `preflight.py`), snapshot manager (`snapshot.py`, `restore.py`, `lib/store.py`),
 approval plan block (`lib/output.py`), verification (`verify_change.py`), audit log (`lib/store.py`), redaction (`lib/redact.py`).
 Packaging: `package_skill.py` builds `dist/flagsmith-operator.zip`. 16 evals written, none run.
 
-Offline results (see `docs/TEST_LOG.md`): unit 136 passed; failure 20 passed; live suites skipped without the sandbox variable
-and refuse on a mismatched project.
+Final offline results (see `docs/TEST_LOG.md`): unit 143 passed; failure 21 passed; Ruff and strict mypy passed. Live suites refuse on a mismatched project.
 
-## 3. Remaining adapter assumptions after T5
+## 3. Adapter assumptions recorded after T5 (historical checkpoint)
 
 `adapter.ASSUMPTIONS` contains only these three items; all other captured shapes were narrowed to live output:
 
-- Archive state: the captured feature JSON did not include an archived boolean, so `reader.read_feature` derives it from whether the feature appears in default `feature list` versus `feature list --include-archived`; this list behavior still needs the B1.5 live read-back.
+- Archive state: the captured feature JSON did not include an archived boolean, so `reader.read_feature` derives it from whether the feature appears in default `feature list` versus `feature list --include-archived`; B1.5 later verified this read-back live.
 - Config API host: only a safe projection of `project.name` and `environment.name` was saved because raw config may include the environment key. Adapter falls back to the documented Cloud API host.
 - Remote feature values: T4 showed null and string values, not integer or boolean values; the adapter's primitive type inference for those types is not live-confirmed.
 - Evaluation variant: captures use `name`, `enabled`, `value`, and `reason`; no `variant` field was captured, so parsing remains optional and unverified.
@@ -53,7 +53,7 @@ Resolved by captured evidence: CLI v2.0.0; field shapes for flag list/get, featu
 
 Still unverified: error text when no context resolves; raw config API-host field; archive boolean in JSON; old-server and change-request workflow errors; combined enable+value update; and logged-out/API-key-only auth behavior. Dashboard persistence behavior has one human-reported observation in Development; it is not a repeated or cross-environment test. See `docs/CLI_COMMAND_MATRIX.md` for per-command notes.
 
-## 5. What Claude could not do, and why
+## 5. What Claude could not do at the initial Part A handoff
 
 - Run the real CLI, capture real JSON or `--help` text: no network in the sandbox, no live account (by design).
 - Run `ruff`, `mypy --strict` and `pytest`: not installable offline. Substituted: `compileall` and a small AST check
@@ -63,18 +63,12 @@ Still unverified: error text when no context resolves; raw config API-host field
 - Verify the skill triggers in a real host, or that Claude.ai/Codex install steps work as written (checked against docs only).
 - Test the `gh` PR step in B1.5 (`gh` absent; the playbook text only).
 
-## 6. Next steps for Codex
+## 6. Remaining manual steps
 
-1. Put the Part B document at `docs/PART_B_CODEX.md`. Create a sandbox Flagsmith project; never use production.
-2. Install CLI v2. Save every `--help` text to `docs/samples/help/` (`tests/cli::test_00_save_help_texts` does it).
-3. `FLAGSMITH_SANDBOX=1 FLAGSMITH_SANDBOX_PROJECT=<name> python -m unittest discover -s tests/cli -t . -v`; save real JSON
-   to `docs/samples/`; fix `adapter.py` ASSUMPTIONS; replace `*.example.json` fixtures with scrubbed real captures and rerun the offline suites.
-4. Run `tests/e2e`. For each write command, run a failure case too; then flip matrix rows to **Tested live** and set **Undo tested**.
-5. Only for operations whose undo test passed, add them to `adapter.RESTORABLE_OPERATIONS` (and add tests that they now report `restorable=true`).
-6. Install `ruff` and `mypy`; run `ruff check .` and `mypy --strict skill`; fix findings (expect some).
-7. Install the skill in Claude Code and Codex; run the 16 evals with and without the skill; record steps and tokens; fill the README token section.
-8. Run the demo (`docs/DEMO_SCRIPT.md`), record, link the video in the README.
-9. Log every run in `docs/TEST_LOG.md` with evidence under `docs/evidence/`; add section 7 "Done by Codex" here.
+- Review the final capability limits and record the demo video using `docs/DEMO_SCRIPT.md`.
+- Approve public GitHub repository creation and push separately; no remote repository was created or pushed by Codex.
+- Run the full with/without eval suite in a supported skill host if desired; this was not run. The quick approximate character measurement is documented in `evals/results/`.
+- Complete the human submission steps in Part B section 8. No live Flagsmith testing remains in this task.
 
 ## 7. Done by Codex
 
@@ -198,4 +192,13 @@ Limits: approval and rejection are agent behaviours that scripts cannot test; th
 
 Packaging: `python package_skill.py` built `dist/flagsmith-operator.zip` with 25 files. ZIP inspection confirmed `flagsmith-operator/SKILL.md` at the root, no tests/docs/evals, `.env`, PowerShell scripts, or `flagsmith.json`, matching `name`, and a 548-character description. The official `skills-ref` validator install was blocked because github.com:443 was unreachable; no validator result is claimed. Evidence: `docs/evidence/2026-11-29_PACKAGE-build.txt`, `PACKAGE-archive-check.txt`, and `PACKAGE-skills-ref.txt`.
 
-The README contains the verified capability table, these limits, install/use instructions, safety model, test commands, and evidence locations. A quick APPROXIMATE character-count comparison is recorded at `evals/results/2026-11-29-quick-character-counts.md`; full with/without evals were not run. Packaging, final secret scan, and final offline checks are recorded in the following steps.
+The README contains the verified capability table, these limits, install/use instructions, safety model, test commands, and evidence locations. A quick APPROXIMATE character-count comparison is recorded at `evals/results/2026-11-29-quick-character-counts.md`; full with/without evals were not run.
+
+### T12 final completion (2026-11-29)
+
+- Final offline verification: unit 143 passed; failure 21 passed; Ruff passed; strict mypy passed (16 source files); packaging passed.
+- Final ZIP inspection: 25 entries, only `flagsmith-operator/` at the root; `flagsmith-operator/SKILL.md` present; no tests, docs, evals, `.env`, PowerShell scripts, or `flagsmith.json`; skill name matches folder; description is 548 characters.
+- `skills-ref validate` was not run because installing the validator was blocked by unavailable network access to github.com:443; see `docs/evidence/2026-11-29_PACKAGE-skills-ref.txt`.
+- The safety scan found no known token-format or named credential-assignment match in scanned working files or Git history. It reported only a generic key-shape candidate in the redaction test fixture. Local `flagsmith.json` content was not read or scanned, per the no-touch instruction; `.gitignore` confirms it is ignored. `.flagsmith-operator/` is ignored and was scanned. Details: `docs/evidence/2026-11-29_T12-safety-scan.txt`.
+- Final run outputs are in `docs/evidence/2026-11-29_T12-*.txt`; each run is listed in `docs/TEST_LOG.md`. No live tests were rerun in T12.
+- Still for the human: approve GitHub creation/push, record and submit the demo, and complete any host-specific Claude.ai upload check. No repository was created or pushed.

@@ -1,0 +1,10 @@
+T12 safety scan summary
+Date: 2026-11-29
+
+Git history: inspected 692 unique Git objects reachable from local refs. No known token-format or named credential-assignment match was found. One generic mixed alphanumeric key-shape candidate was in tests/unit/test_redact.py, a redaction test fixture; no candidate value was printed or saved.
+
+Working tree: scanned text files and ZIP members, including .flagsmith-operator/; excluded generated .venv/cache directories. No known token-format or named credential-assignment match was found. Generic-shape matches in generated mypy cache databases were treated as binary-cache false positives.
+
+The local flagsmith.json was not read or scanned, per the instruction not to touch it. `git check-ignore -v flagsmith.json` confirmed it is ignored. `.flagsmith-operator/` is also ignored; its files were included in the non-secret pattern scan and produced no candidate.
+
+No candidate values are included in this report.

@@ -126,3 +126,10 @@ One row per test run by anyone. Evidence files are raw output in `docs/evidence/
 | 2026-11-29 | Codex | T5 post-adapter `ruff check .` | passed | [verified T5 Ruff](evidence/2026-11-29_T5-ruff-verified.txt) | |
 | 2026-11-29 | Codex | T5 post-adapter `mypy --strict skill` | passed, 15 source files | [verified T5 mypy](evidence/2026-11-29_T5-mypy-verified.txt) | |
 | 2026-11-29 | Codex | T5 post-adapter `python package_skill.py` | passed | [verified T5 package](evidence/2026-11-29_T5-package-verified.txt) | |
+| 2026-11-29 | Codex | Final T12 `pytest tests/unit -q` | 143 passed, 0 failed | [T12 unit](evidence/2026-11-29_T12-unit.txt) | Offline only; no live Flagsmith tests rerun. |
+| 2026-11-29 | Codex | Final T12 `pytest tests/failure -q` | 21 passed, 0 failed | [T12 failure](evidence/2026-11-29_T12-failure.txt) | Offline only. |
+| 2026-11-29 | Codex | Final T12 `ruff check .` | passed | [T12 Ruff](evidence/2026-11-29_T12-ruff.txt) | |
+| 2026-11-29 | Codex | Final T12 `mypy --strict skill` | passed, 16 source files | [T12 mypy](evidence/2026-11-29_T12-mypy.txt) | |
+| 2026-11-29 | Codex | Final T12 `python package_skill.py` | passed; built 25-file ZIP, 43,972 bytes | [T12 package build](evidence/2026-11-29_T12-package.txt) | Output at `dist/flagsmith-operator.zip`. |
+| 2026-11-29 | Codex | Final T12 ZIP and metadata inspection | passed; `flagsmith-operator/SKILL.md` at root, name matches folder, description 548 characters, no forbidden entries | [T12 package inspection](evidence/2026-11-29_T12-package-inspection.txt) | ZIP contains 25 entries under `flagsmith-operator/` only. |
+| 2026-11-29 | Codex | Final T12 working-tree and Git-history key-shape scan | no known token-format or named credential-assignment match; one generic candidate in redaction test fixture | [T12 safety scan](evidence/2026-11-29_T12-safety-scan.txt) | Local `flagsmith.json` was not read or scanned; `.gitignore` confirms it and `.flagsmith-operator/` are ignored. |
