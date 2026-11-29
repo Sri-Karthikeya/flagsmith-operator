@@ -15,3 +15,45 @@ E   AssertionError: None is not true
 =========================== short test summary info ===========================
 FAILED tests/cli/test_cli_commands.py::LiveCliTests::[REDACTED]
 1 failed in 10.47s
+
+--- human-supplied failed-only retry: B1.5 (sanitized) ---
+Runner guard: operator-sandbox / Development.
+RUN: tests/cli/test_cli_commands.py::LiveCliTests::test_archive_unarchive_and_include_archived
+.                                                                        [100%]
+1 passed in 13.03s
+RUN: tests/e2e/test_workflows.py::WorkflowTests::test_b15_archive_after_verification
+.                                                                        [100%]
+1 passed in 8.68s
+.....................                                                    [100%]
+21 passed in 17.19s
+Capability B1.5 runner completed.
+
+--- human-supplied full runner after completion (sanitized) ---
+Runner guard: operator-sandbox / Development.
+SKIP completed: tests/cli/test_cli_commands.py::LiveCliTests::test_archive_unarchive_and_include_archived
+SKIP completed: tests/e2e/test_workflows.py::WorkflowTests::test_b15_archive_after_verification
+Capability B1.5 runner completed.
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_archive_unarchive_and_include_archived (exit 0) ---
+.                                                                        [100%]
+1 passed in 13.03s
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_b15_archive_after_verification (exit 0) ---
+.                                                                        [100%]
+1 passed in 8.68s
+
+--- pytest tests/failure (exit 0) ---
+.....................                                                    [100%]
+21 passed in 17.19s
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+SKIP completed: tests/cli/test_cli_commands.py::LiveCliTests::test_archive_unarchive_and_include_archived
+SKIP completed: tests/e2e/test_workflows.py::WorkflowTests::test_b15_archive_after_verification

@@ -183,3 +183,17 @@ Still unverified: error text when no context resolves; raw config API-host field
 - **B1.5 first attempt failed (2026-11-29):** `test_archive_unarchive_and_include_archived` asserted that `parse_features()` returned an archive boolean from `feature list --include-archived`, but the live CLI JSON has no such field, so it correctly returned `None`. The existing `reader.read_feature()` derives archive state by comparing regular and include-archived lists. The live test bypassed that read path. The temporary feature was left archived by its `finally` cleanup. Evidence: `docs/evidence/2026-11-29_B1.5-live.txt`.
 - Corrected the B1.5 live test to use `reader.read_feature()` for inferred archive state, assert the archived feature is absent from the normal list, then unarchive it and verify both active-list visibility and `archived=False`. Added unit coverage for archive-state inference from the two CLI lists. The B1.5 live selector has not yet been rerun; use `run_live_B1_5.ps1 -FailedOnly`, then run the full runner to complete its e2e and failure suites.
 - Offline checks after recording B1.2 restore proof and fixing archive inference: unit 143 passed; failure 21 passed; Ruff passed; strict mypy passed (16 source files). An initial unit run surfaced stale expectations that `flag.update` was unproven; those tests now use an unproven archive operation for negative cases and assert the proven update is restorable. Evidence is logged in `docs/TEST_LOG.md`.
+
+## Final freeze (2026-11-29)
+
+Live testing is closed. The final live capability evidence is:
+
+- B1.1: live tests passed for flag list/get and state/value changes. Feature creation was used during sandbox setup and checked against the CLI, but the matrix leaves M08 as Checked.
+- B1.2: the captured 10 percent identity-split rule was applied as an override and read back; cleanup deleted that temporary override and passed. The share of identities that receives the flag was not measured. The disable and value snapshot/restore checks passed. Undo tested = yes for `flag.enable`, `flag.disable`, and `flag.update` when changing a value; no for segment override changes, archive, or unarchive.
+- B1.3: the incident scan/disable path passed its live test.
+- B1.4: named/default evaluation paths passed live. The all-flags JSON shape was captured once. The unresolved-name fallback is unit/failure tested but was not exercised live. The dashboard persistence observation was one check in Development.
+- B1.5: the demo-app scan, archive/unarchive CLI test, and archive-after-verification e2e check passed live. GitHub PR creation was not tested.
+
+Limits: approval and rejection are agent behaviours that scripts cannot test; they are covered only by eval prompts and the demo. The all-flags shape capture and identity persistence observation each happened once. The 10 percent identity share was not measured. No capability claim extends beyond the matrix and linked evidence.
+
+The README contains the verified capability table, these limits, install/use instructions, safety model, test commands, and evidence locations. Packaging, approximate character-count measurements, final secret scan, and final offline checks are recorded in the sections below as they are completed.

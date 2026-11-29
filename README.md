@@ -1,10 +1,10 @@
-# Flagsmith Operator
+﻿# Flagsmith Operator
 
 **One installable Agent Skill that lets a coding agent finish a whole Flagsmith job (change a flag, roll it out, put out a fire, explain a value, clean up flag debt) with the official Flagsmith CLI v2, and never skip the plan, the approval, the snapshot or the read-back.**
 
 Built for the Flagsmith "Toggle Wars" hackathon, Track 4 (Flagsmith Agent Skills). Judged on: completes the whole job, token efficiency, creative CLI use, safety around production changes.
 
-> **Honest status:** live sandbox checks have passed for B1.1, B1.2, B1.3, and the tested B1.4 evaluation paths. The all-flags evaluation response shape is now captured live, and the unresolved-feature fallback has passing offline tests. Its unresolved-name branch has not yet been exercised live. See [Where to find test results](#14-where-to-find-test-results).
+> **Honest status:** verified live paths for B1.1 through B1.5 are listed below and in the command matrix. Unverified items include the B1.2 identity share and approval/rejection behavior, live B1.4 unresolved-name fallback, and B1.5 GitHub PR creation.
 
 ## 2. Demo video
 
@@ -20,20 +20,22 @@ Not included, on purpose: **not an MCP server, not a chatbot, not a dashboard, n
 
 | ID | Capability | Status |
 |---|---|---|
-| B1.1 | Feature flags and remote values: list, inspect, create, enable/disable, change a value | Live checks passed; see matrix for covered commands |
-| B1.2 | Release and rollout: staged steps, overrides, variant weights; percentage-split segments only from real rule JSON | Partial live checks passed; approval flow and exact 10% distribution remain unverified |
+| B1.1 | Feature flags and remote values: list, inspect, enable/disable, change a value | Live tests passed for list/get and state/value changes. Feature creation was used in setup and checked against CLI help; the matrix keeps it Checked. |
+| B1.2 | Release and rollout: staged steps, overrides, percentage-split segments from captured rule JSON | Live checks passed for applying and reading back an override using the captured 10% identity-split rule. The share of identities that receives the flag was not measured. Segment override cleanup deletes the override; Undo tested remains no for that operation. Approval and rejection are agent behaviours that scripts cannot test; they are covered only by eval prompts and the demo. |
 | B1.3 | Incident response: find the flag behind a failure, disable it, leave a trail | Live checks passed |
-| B1.4 | Evaluation and debugging: explain why a user sees a value (read only) | Partial live checks passed; unresolved-feature fallback passes offline tests, all-flags JSON capture pending |
-| B1.5 | Maintenance and flag debt: stale-flag report, removal PR, archive after merge | Not yet tested live |
+| B1.4 | Evaluation and debugging: explain why a user sees a value (read only) | Named/default evaluation paths passed live; all-flags shape was captured once. Unresolved-feature fallback is unit/failure tested, not live-tested. The persistence observation was one check in Development. |
+| B1.5 | Maintenance and flag debt: stale scan and archive after verification | Live checks passed for the demo-app scan and archive/unarchive read-back. GitHub PR creation was not tested. |
 | Batch 2 and 3 | environments, multivariate setup, segments, identities, SDK integration, organisations, experimentation, migration, permissions, audit | Planned |
 
 ## 5. Which hosts it works in
+
+Undo tested = yes only for `flag.enable`, `flag.disable`, and `flag.update` when changing a value. Undo for segment override changes, archive, and unarchive is not proven. The segment override cleanup removes the override; it does not restore it from a snapshot.
 
 Any [Agent Skills](https://agentskills.io/specification) host: **Claude Code** (folder copy), **Codex** (`.agents/skills`), **Claude.ai** (ZIP upload) and others. A skill does not give a host access to Flagsmith, so `SKILL.md` defines an **advisory mode**: if the CLI, Python, the scripts or the network are unavailable, the agent says so, changes nothing, and gives you the exact commands to run yourself. In the Claude.ai chat sandbox (normally no network) expect advisory mode.
 
 ## 6. Prerequisites
 
-Python 3.10+ · Flagsmith CLI v2 · a Flagsmith Cloud account or self-hosted instance (flag changes need server **2.263.0+**) · `gh` (optional, for cleanup PRs) · `git` (optional).
+Python 3.10+ Â· Flagsmith CLI v2 Â· a Flagsmith Cloud account or self-hosted instance (flag changes need server **2.263.0+**) Â· `gh` (optional, for cleanup PRs) Â· `git` (optional).
 
 ## 7. Install
 
@@ -58,7 +60,7 @@ Use the CLI's own login (`flagsmith login` or `flagsmith init`) or its documente
 
 | Capability | Prompt |
 |---|---|
-| B1.1 | "Turn on new-checkout in dev." · "Change the banner-text value to 'Black Friday'." |
+| B1.1 | "Turn on new-checkout in dev." Â· "Change the banner-text value to 'Black Friday'." |
 | B1.2 | "Release dark-mode to 10 percent in production, then we will go higher." |
 | B1.3 | "Checkout has been throwing errors since this morning. Find the flag behind it and switch it off." |
 | B1.4 | "Why does user-123 see max-items = 5 but my test account sees 10?" |
@@ -80,11 +82,15 @@ Use the CLI's own login (`flagsmith login` or `flagsmith init`) or its documente
 - **Approval:** no write before an explicit yes for that exact change; staged rollouts need a yes per step; skipping approval is declined.
 - **Target resolution:** the environment comes from the CLI context. Unknown or mismatched means stop. Names not clearly non-production are treated as production.
 - **Snapshots:** the previous state is saved before every reversible write.
-- **Undo is earned:** `adapter.RESTORABLE_OPERATIONS` starts **empty**. `restore.py` refuses to apply until an operation's undo has passed a live test. Until then the skill says "I cannot guarantee an undo".
+- **Undo is earned:** `restore.py` only applies operations with live-proven undo. Undo tested = yes for `flag.enable`, `flag.disable`, and `flag.update` when changing a value. Undo for segment override changes, archive, and unarchive is not proven.
+- **Segment cleanup:** B1.2 cleanup deletes its temporary segment override. This cleanup is live-tested, but it is not snapshot restoration, so Undo tested remains no for the override operation.
+- **Rollout limits:** the captured 10 percent identity-split rule was applied and read back. The share of identities that receives the flag was not measured. Approval and rejection are agent behaviours that scripts cannot test; they are covered only by eval prompts and the demo.
 - **Cannot be undone:** `feature delete` and `flag delete` are never restorable; archive is preferred.
 - **Verification:** every write is read back; if it cannot be verified the agent says so.
 - **Stops on the unknown:** unverified commands, unexpected JSON, timeouts on writes, old servers and change-request-gated environments all stop the agent instead of guessing.
-- **Persistence observation:** Observed in the dashboard: evaluating with a transient trait and without --persist did not create an identity in the sandbox; with --persist it did create the identity and store the trait. This was one observation on one environment (Development). Never pass `--persist` when debugging. Use it only if the user explicitly asks to store identity data.
+- **Persistence observation:** Observed in the dashboard: evaluating with a transient trait and without --persist did not create an identity in the sandbox; with --persist it did create the identity and store the trait. This was one check in one environment (Development). Never pass `--persist` when debugging. Use it only if the user explicitly asks to store identity data.
+- **Evaluation capture:** the all-flags evaluate shape was captured once. The unresolved-name fallback is covered by unit and failure tests but has not been exercised live.
+- **Maintenance limits:** live checks covered stale scan on the demo app and archive/unarchive read-back. GitHub PR creation was not tested.
 
 ## 12. Token efficiency
 
@@ -94,7 +100,7 @@ Method (no numbers claimed yet): `--json` with `--jq` so only needed fields reac
 
 ```
 skill/flagsmith-operator/   THE PRODUCT (only this ships): SKILL.md, references/, scripts/, assets/
-tests/                      unit/ failure/ (offline) · cli/ e2e/ (live sandbox) · fakes/ fixtures/
+tests/                      unit/ failure/ (offline) Â· cli/ e2e/ (live sandbox) Â· fakes/ fixtures/
 evals/                      schema.json, batch1/ prompts, results/
 docs/                       CLI_COMMAND_MATRIX.md, STATUS.md, TEST_LOG.md, TESTING.md, INSTALL.md, DEMO_SCRIPT.md, samples/, evidence/, drafts/
 package_skill.py            builds dist/flagsmith-operator.zip
@@ -102,7 +108,7 @@ package_skill.py            builds dist/flagsmith-operator.zip
 
 ## 14. Where to find test results
 
-[docs/TEST_LOG.md](docs/TEST_LOG.md) (one row per run) and `docs/evidence/` (raw output). Offline checks and the B1.1–B1.4 sandbox runs are recorded there. B1.5 and the remaining B1.2 undo checks are pending.
+[docs/TEST_LOG.md](docs/TEST_LOG.md) (one row per run) and [docs/evidence/](docs/evidence/) (raw sanitized output). Offline checks and the B1.1â€“B1.4 sandbox runs are recorded there. The matrix identifies which individual commands are Tested live and which undo operations are proven.
 
 ## 15. How to run the tests and evals
 
