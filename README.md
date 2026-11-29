@@ -4,7 +4,7 @@
 
 Built for the Flagsmith "Toggle Wars" hackathon, Track 4 (Flagsmith Agent Skills). Judged on: completes the whole job, token efficiency, creative CLI use, safety around production changes.
 
-> **Honest status:** live sandbox checks have passed for B1.1, B1.2, B1.3, and the tested B1.4 evaluation paths. B1.4 does not verify whether evaluation stores identity traits; `--persist` behavior remains unverified. See [Where to find test results](#14-where-to-find-test-results).
+> **Honest status:** live sandbox checks have passed for B1.1, B1.2, B1.3, and the tested B1.4 evaluation paths. The unresolved-feature fallback is implemented but not tested. See [Where to find test results](#14-where-to-find-test-results).
 
 ## 2. Demo video
 
@@ -12,7 +12,7 @@ Link: _placeholder, to be added after recording._ Script: [docs/DEMO_SCRIPT.md](
 
 ## 3. What is included, and what is not
 
-Included: a `skill/flagsmith-operator/` folder (`SKILL.md`, 7 references, 6 helper scripts, a report template), a repo around it (tests, fake CLI, evals, docs, packaging script, CI).
+Included: a `skill/flagsmith-operator/` folder (`SKILL.md`, 7 references, 7 helper scripts, a report template), a repo around it (tests, fake CLI, evals, docs, packaging script, CI).
 
 Not included, on purpose: **not an MCP server, not a chatbot, not a dashboard, not a new Flagsmith server.** It is an operating manual plus small, tested Python helpers (standard library only) on top of the Flagsmith CLI.
 
@@ -23,7 +23,7 @@ Not included, on purpose: **not an MCP server, not a chatbot, not a dashboard, n
 | B1.1 | Feature flags and remote values: list, inspect, create, enable/disable, change a value | Live checks passed; see matrix for covered commands |
 | B1.2 | Release and rollout: staged steps, overrides, variant weights; percentage-split segments only from real rule JSON | Partial live checks passed; approval flow and exact 10% distribution remain unverified |
 | B1.3 | Incident response: find the flag behind a failure, disable it, leave a trail | Live checks passed |
-| B1.4 | Evaluation and debugging: explain why a user sees a value (read only) | Partial live checks passed; stored identity traits and `--persist` remain unverified |
+| B1.4 | Evaluation and debugging: explain why a user sees a value (read only) | Partial live checks passed; unresolved-feature fallback is implemented but not tested |
 | B1.5 | Maintenance and flag debt: stale-flag report, removal PR, archive after merge | Not yet tested live |
 | Batch 2 and 3 | environments, multivariate setup, segments, identities, SDK integration, organisations, experimentation, migration, permissions, audit | Planned |
 
@@ -84,7 +84,7 @@ Use the CLI's own login (`flagsmith login` or `flagsmith init`) or its documente
 - **Cannot be undone:** `feature delete` and `flag delete` are never restorable; archive is preferred.
 - **Verification:** every write is read back; if it cannot be verified the agent says so.
 - **Stops on the unknown:** unverified commands, unexpected JSON, timeouts on writes, old servers and change-request-gated environments all stop the agent instead of guessing.
-- **No `--persist`:** the B1.4 live checks did not pass `--persist` or inspect stored identity traits, so persistence behavior remains unverified.
+- **Persistence observation:** Observed in the dashboard: evaluating with a transient trait and without --persist did not create an identity in the sandbox; with --persist it did create the identity and store the trait. This was one observation on one environment (Development). Never pass `--persist` when debugging. Use it only if the user explicitly asks to store identity data.
 
 ## 12. Token efficiency
 

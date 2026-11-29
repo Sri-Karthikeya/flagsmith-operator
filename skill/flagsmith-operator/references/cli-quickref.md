@@ -53,6 +53,10 @@ Do not print or ask for their values.
 
 `flagsmith evaluate [feature] [--identity ID] [--trait k=v ...] [--test] [--js]` (alias `eval`).
 The `--persist` option stores the identity and its traits: never use it for debugging.
+For evaluation, use `python scripts/evaluate.py --feature NAME --identity ID [--trait k=v]`.
+If the named lookup reports that the feature was not resolved, the helper retries the all-flags form
+and selects the exact name locally. It reports unresolved if that result also lacks the feature.
+Never pass `--persist` when debugging. Use it only if the user explicitly asks to store identity data.
 
 ## Narrow reads (jq filters)
 

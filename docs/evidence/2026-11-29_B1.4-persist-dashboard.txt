@@ -1,0 +1,8 @@
+Manual dashboard check supplied by the human; Flagsmith Cloud, operator-sandbox / Development.
+
+Observed in the dashboard: evaluating with a transient trait and without --persist did not create an identity in the sandbox; with --persist it did create the identity and store the trait.
+
+Transient check: `flagsmith evaluate old_banner --identity persist-check-83309053 --trait plan=premium --json` (no `--persist`); the Identities page showed no identities.
+Control: the same evaluation for `persist-control-1` with `--persist`; the identity appeared with stored trait `plan=premium`.
+
+This is one observation on one environment, not a repeated test or a guarantee for other environments.

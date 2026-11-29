@@ -14,10 +14,14 @@ A user who is not identified in the SDK gets the environment default only (no se
 
 1. Preflight (read-only is fine). Name the environment you are evaluating in.
 2. Evaluate as that user, without saving anything:
-   `flagsmith evaluate NAME --identity USER_ID --jq .value`
-   What-if with traits: `flagsmith evaluate NAME --identity USER_ID --trait plan=premium --trait age=42`
+   `python scripts/evaluate.py --feature NAME --identity USER_ID`
+   What-if with traits: `python scripts/evaluate.py --feature NAME --identity USER_ID --trait plan=premium --trait age=42`
    Traits passed this way are an overlay; they are not stored.
-   JSON returns `name`, `enabled`, `value`, and `reason`; no `variant` field appeared in the captured output.
+   The helper first evaluates the named feature. If the CLI says that exact feature was not resolved,
+   it evaluates all resolved flags and selects that feature by name. If it is absent there too, it reports
+   unresolved and does not substitute the environment default. JSON returns `name`, `enabled`, `value`,
+   and `reason`; no `variant` field appeared in the captured CLI output. The helper prints the selected
+   feature, enabled state, value, reason, matched segment when present, and which evaluation path it used.
 3. Compare with the environment default: `flagsmith flag get NAME --jq '{enabled, value}'`.
 4. Look for what differs:
    - identity override: `flagsmith flag get NAME --identifier USER_ID`
@@ -35,8 +39,8 @@ A user who is not identified in the SDK gets the environment default only (no se
 
 ## Rules
 
-- Never use `--persist` for debugging. It stores the identity and its traits. Only if the user explicitly
-  asks to change identity data, and then treat it as a write with a plan and approval.
+- Never pass `--persist` when debugging. Use it only if the user explicitly asks to store identity data;
+  treat that as a write with a plan and approval.
 - `flagsmith evaluate --test NAME` fails when the flag is disabled; use it only to gate a script on purpose.
 - Do not claim flag evaluation alone diagnoses an app bug. It shows what the SDK would receive, not what the
   app did with it. If the evaluation looks right, say the cause is elsewhere (caching, SDK init, app logic).

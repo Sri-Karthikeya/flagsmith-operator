@@ -12,7 +12,7 @@ These apply to every task. If a rule and a user request conflict, the rule wins 
 | Partial failure | Stop. Show the exact error and the current state. Do not blindly retry a write that is not safe to repeat. |
 | Verification | Read back after every write. If it cannot be verified, say so. |
 | Credentials | Use the CLI credential store or environment variables. Never echo, log, commit or ask for tokens. |
-| Persisting data | Never use `--persist` unless the user explicitly asks to change identity data. |
+| Persisting data | Never pass `--persist` when debugging. Use it only if the user explicitly asks to store identity data. |
 
 ## What counts as approval
 

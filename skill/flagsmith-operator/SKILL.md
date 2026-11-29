@@ -59,6 +59,7 @@ CRUD, organisations, migration), say it is not covered yet and stop.
 | `snapshot.py` | save previous state before a write, print the plan block |
 | `restore.py` | show a restore plan (dry run); `--apply` only after approval |
 | `verify_change.py` | read back and compare expected with actual state |
+| `evaluate.py` | evaluate a feature, falling back to selecting it from all resolved flags if its named lookup fails |
 | `find_flag_references.py` | find flag names in a repo with confidence per hit |
 | `generate_report.py` | operation trail or stale-flag candidate report |
 
@@ -70,7 +71,7 @@ Runtime data lives in `.flagsmith-operator/` in the working folder (or `FLAGSMIT
 
 - Use `--json` with `--jq` so only the needed fields reach you. One project, one environment at a time.
 - Never print tokens, keys or secrets. Never ask the user to paste credentials into the chat.
-- Never use `--persist` on `evaluate` unless the user explicitly asks to change identity data.
+- Never pass `--persist` when debugging. Use it only if the user explicitly asks to store identity data.
 - Do not claim an undo works unless `restore.py` said `restorable=true`. Do not claim token savings.
 
 ## Advisory mode
