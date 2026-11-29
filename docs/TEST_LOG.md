@@ -4,11 +4,11 @@ One row per recorded test run. Each row links to its raw output.
 
 | Date | What was run | Result | Evidence | Notes |
 | --- | --- | --- | --- | --- |
-| 2026-11-29 | `python -m pytest tests/unit -q` | passed; 143 tests | [2026-11-29-cleanup-unit.txt](cleanup-checks/2026-11-29-cleanup-unit.txt) | Output saved outside `docs/evidence/` because existing raw evidence files were left untouched. |
-| 2026-11-29 | `python -m pytest tests/failure -q` | passed; 21 tests | [2026-11-29-cleanup-failure.txt](cleanup-checks/2026-11-29-cleanup-failure.txt) | Output saved outside `docs/evidence/` because existing raw evidence files were left untouched. |
-| 2026-11-29 | `ruff check .` | passed | [2026-11-29-cleanup-ruff.txt](cleanup-checks/2026-11-29-cleanup-ruff.txt) | Output saved outside `docs/evidence/` because existing raw evidence files were left untouched. |
-| 2026-11-29 | `mypy --strict skill` | passed; 16 source files | [2026-11-29-cleanup-mypy.txt](cleanup-checks/2026-11-29-cleanup-mypy.txt) | Output saved outside `docs/evidence/` because existing raw evidence files were left untouched. |
-| 2026-11-29 | `python package_skill.py` | passed; 25 files, 43,965 bytes | [2026-11-29-cleanup-package.txt](cleanup-checks/2026-11-29-cleanup-package.txt) | Output saved outside `docs/evidence/` because existing raw evidence files were left untouched. |
+| 2026-11-29 | `python -m pytest tests/unit -q` | passed; 143 tests | [2026-11-29-cleanup-unit.txt](evidence/2026-11-29-cleanup-unit.txt) | Raw output retained under `docs/evidence/`. |
+| 2026-11-29 | `python -m pytest tests/failure -q` | passed; 21 tests | [2026-11-29-cleanup-failure.txt](evidence/2026-11-29-cleanup-failure.txt) | Raw output retained under `docs/evidence/`. |
+| 2026-11-29 | `ruff check .` | passed | [2026-11-29-cleanup-ruff.txt](evidence/2026-11-29-cleanup-ruff.txt) | Raw output retained under `docs/evidence/`. |
+| 2026-11-29 | `mypy --strict skill` | passed; 16 source files | [2026-11-29-cleanup-mypy.txt](evidence/2026-11-29-cleanup-mypy.txt) | Raw output retained under `docs/evidence/`. |
+| 2026-11-29 | `python package_skill.py` | passed; 25 files, 43,965 bytes | [2026-11-29-cleanup-package.txt](evidence/2026-11-29-cleanup-package.txt) | Raw output retained under `docs/evidence/`. |
 | 2026-11-29 | `python package_skill.py` | passed; built 25-file ZIP, 43,972 bytes | [2026-11-29_PACKAGE-build.txt](evidence/2026-11-29_PACKAGE-build.txt) | ZIP path is `dist/flagsmith-operator.zip`; contents listed in the build output. |
 | 2026-11-29 | ZIP archive and skill metadata inspection | passed; root `flagsmith-operator/SKILL.md`, zero forbidden entries, name matches folder, description 548 characters | [2026-11-29_PACKAGE-archive-check.txt](evidence/2026-11-29_PACKAGE-archive-check.txt) | No tests, docs, evals, `.env`, `scripts/*.ps1`, or `flagsmith.json` in the ZIP. |
 | 2026-11-29 | Install official `skills-ref` validator from Agentskills repository | unavailable; network connection to github.com:443 failed before installation | [2026-11-29_PACKAGE-skills-ref.txt](evidence/2026-11-29_PACKAGE-skills-ref.txt) | No external validator run. |

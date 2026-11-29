@@ -109,13 +109,13 @@ skill/flagsmith-operator/   THE PRODUCT (only this ships): SKILL.md, references/
 tests/                      unit/ failure/ (offline) - cli/ e2e/ (live sandbox) - fakes/ fixtures/
 scripts/                    PowerShell runners for live sandbox tests
 evals/                      schema.json, batch1/ prompts, results/
-docs/                       CLI_COMMAND_MATRIX.md, TEST_LOG.md, TESTING.md, INSTALL.md, samples/, evidence/, cleanup-checks/
+docs/                       CLI_COMMAND_MATRIX.md, TEST_LOG.md, TESTING.md, INSTALL.md, samples/, evidence/
 package_skill.py            builds dist/flagsmith-operator.zip
 ```
 
 ## 14. Where to find test results
 
-[docs/TEST_LOG.md](docs/TEST_LOG.md) (one row per run) and [docs/evidence/](docs/evidence/) (raw sanitized output). Final cleanup rerun output is in [docs/cleanup-checks/](docs/cleanup-checks/) because the existing evidence files were left untouched. The last recorded full offline verification passed 143 unit tests and 21 failure tests; Ruff, strict mypy and packaging passed. The ZIP contained 25 files under `flagsmith-operator/`; the external `skills-ref` validator was not run because installation was blocked by unavailable GitHub access. Offline checks and the B1.1-B1.5 sandbox runs are recorded there.
+[docs/TEST_LOG.md](docs/TEST_LOG.md) (one row per run) and [docs/evidence/](docs/evidence/) (raw sanitized output). Final cleanup rerun output is in [docs/evidence/](docs/evidence/). The last recorded full offline verification passed 143 unit tests and 21 failure tests; Ruff, strict mypy and packaging passed. The ZIP contained 25 files under `flagsmith-operator/`; the external `skills-ref` validator was not run because installation was blocked by unavailable GitHub access. Offline checks and the B1.1-B1.5 sandbox runs are recorded there.
 
 ## 15. How to run the tests and evals
 
