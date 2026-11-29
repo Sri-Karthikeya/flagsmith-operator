@@ -23,3 +23,37 @@ E   AssertionError: 2 != 0
 =========================== short test summary info ===========================
 FAILED tests/cli/test_cli_commands.py::LiveCliTests::test_enable_disable_and_value_roundtrip
 1 failed in 3.41s
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+Failed-only retry requested; previously passed and not-yet-run selectors are skipped.
+
+Runner context verified: operator-sandbox / Development.
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_enable_disable_and_value_roundtrip (exit 0) ---
+.                                                                        [100%]
+1 passed in 15.03s
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+SKIP completed: tests/cli/test_cli_commands.py::LiveCliTests::test_flag_get_matches_adapter
+SKIP completed: tests/cli/test_cli_commands.py::LiveCliTests::test_flag_list_and_feature_list_shapes
+SKIP completed: tests/cli/test_cli_commands.py::LiveCliTests::test_enable_disable_and_value_roundtrip
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_enable_equals_update_enable (exit 0) ---
+.                                                                        [100%]
+1 passed in 7.17s
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_unknown_feature_fails_cleanly (exit 0) ---
+.                                                                        [100%]
+1 passed in 3.00s
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_b11_change_with_snapshot_and_verify (exit 0) ---
+.                                                                        [100%]
+1 passed in 9.74s
+
+--- pytest tests/failure (exit 0) ---
+....................                                                     [100%]
+20 passed in 16.08s
