@@ -84,3 +84,24 @@ E   Run `flagsmith eval` to see the flags this environment resolves to.
 =========================== short test summary info ===========================
 FAILED tests/e2e/test_workflows.py::WorkflowTests::[REDACTED]
 1 failed in 7.14s
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+SKIP completed: tests/cli/test_cli_commands.py::LiveCliTests::test_evaluate_with_traits_does_not_persist
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_b14_evaluate_matches_environment_default_without_overrides (exit 0) ---
+.                                                                        [100%]
+1 passed in 5.94s
+
+--- pytest tests/failure (exit 0) ---
+....................                                                     [100%]
+20 passed in 16.12s
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+SKIP completed: tests/cli/test_cli_commands.py::LiveCliTests::test_evaluate_with_traits_does_not_persist
+SKIP completed: tests/e2e/test_workflows.py::WorkflowTests::test_b14_evaluate_matches_environment_default_without_overrides

@@ -4,7 +4,7 @@
 
 Built for the Flagsmith "Toggle Wars" hackathon, Track 4 (Flagsmith Agent Skills). Judged on: completes the whole job, token efficiency, creative CLI use, safety around production changes.
 
-> **Honest status:** everything here was built and tested **offline against a fake CLI**. Nothing has been run against a live Flagsmith account yet, so no capability is marked "Tested live". See [Where to find test results](#14-where-to-find-test-results).
+> **Honest status:** live sandbox checks have passed for B1.1, B1.2, B1.3, and the tested B1.4 evaluation paths. B1.4 does not verify whether evaluation stores identity traits; `--persist` behavior remains unverified. See [Where to find test results](#14-where-to-find-test-results).
 
 ## 2. Demo video
 
@@ -20,11 +20,11 @@ Not included, on purpose: **not an MCP server, not a chatbot, not a dashboard, n
 
 | ID | Capability | Status |
 |---|---|---|
-| B1.1 | Feature flags and remote values: list, inspect, create, enable/disable, change a value | Built but not yet tested live |
-| B1.2 | Release and rollout: staged steps, overrides, variant weights; percentage-split segments only from real rule JSON | Built but not yet tested live |
-| B1.3 | Incident response: find the flag behind a failure, disable it, leave a trail | Built but not yet tested live |
-| B1.4 | Evaluation and debugging: explain why a user sees a value (read only) | Built but not yet tested live |
-| B1.5 | Maintenance and flag debt: stale-flag report, removal PR, archive after merge | Built but not yet tested live |
+| B1.1 | Feature flags and remote values: list, inspect, create, enable/disable, change a value | Live checks passed; see matrix for covered commands |
+| B1.2 | Release and rollout: staged steps, overrides, variant weights; percentage-split segments only from real rule JSON | Partial live checks passed; approval flow and exact 10% distribution remain unverified |
+| B1.3 | Incident response: find the flag behind a failure, disable it, leave a trail | Live checks passed |
+| B1.4 | Evaluation and debugging: explain why a user sees a value (read only) | Partial live checks passed; stored identity traits and `--persist` remain unverified |
+| B1.5 | Maintenance and flag debt: stale-flag report, removal PR, archive after merge | Not yet tested live |
 | Batch 2 and 3 | environments, multivariate setup, segments, identities, SDK integration, organisations, experimentation, migration, permissions, audit | Planned |
 
 ## 5. Which hosts it works in
@@ -84,7 +84,7 @@ Use the CLI's own login (`flagsmith login` or `flagsmith init`) or its documente
 - **Cannot be undone:** `feature delete` and `flag delete` are never restorable; archive is preferred.
 - **Verification:** every write is read back; if it cannot be verified the agent says so.
 - **Stops on the unknown:** unverified commands, unexpected JSON, timeouts on writes, old servers and change-request-gated environments all stop the agent instead of guessing.
-- **No `--persist`:** debugging uses transient evaluation only.
+- **No `--persist`:** the B1.4 live checks did not pass `--persist` or inspect stored identity traits, so persistence behavior remains unverified.
 
 ## 12. Token efficiency
 
@@ -102,7 +102,7 @@ package_skill.py            builds dist/flagsmith-operator.zip
 
 ## 14. Where to find test results
 
-[docs/TEST_LOG.md](docs/TEST_LOG.md) (one row per run) and `docs/evidence/` (raw output). Claude web ran the offline suites and packaging checks. The live suites (`tests/cli`, `tests/e2e`) are written but **not run**.
+[docs/TEST_LOG.md](docs/TEST_LOG.md) (one row per run) and `docs/evidence/` (raw output). Offline checks and the B1.1–B1.4 sandbox runs are recorded there. B1.5 and the remaining B1.2 undo checks are pending.
 
 ## 15. How to run the tests and evals
 
