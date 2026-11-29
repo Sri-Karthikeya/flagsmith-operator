@@ -1,0 +1,8 @@
+Validator availability check:
+skills-ref executable: not installed
+skills_ref Python module: not installed
+
+Install attempt (official repository, repository-local .venv):
+python -m pip install "git+https://github.com/agentskills/agentskills.git#subdirectory=skills-ref"
+
+Result: failed before installation because the environment could not connect to github.com:443. The git clone exited 128. No validator was available to run. Temp build path omitted.

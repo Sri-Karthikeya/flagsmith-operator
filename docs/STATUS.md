@@ -196,4 +196,6 @@ Live testing is closed. The final live capability evidence is:
 
 Limits: approval and rejection are agent behaviours that scripts cannot test; they are covered only by eval prompts and the demo. The all-flags shape capture and identity persistence observation each happened once. The 10 percent identity share was not measured. No capability claim extends beyond the matrix and linked evidence.
 
+Packaging: `python package_skill.py` built `dist/flagsmith-operator.zip` with 25 files. ZIP inspection confirmed `flagsmith-operator/SKILL.md` at the root, no tests/docs/evals, `.env`, PowerShell scripts, or `flagsmith.json`, matching `name`, and a 548-character description. The official `skills-ref` validator install was blocked because github.com:443 was unreachable; no validator result is claimed. Evidence: `docs/evidence/2026-11-29_PACKAGE-build.txt`, `PACKAGE-archive-check.txt`, and `PACKAGE-skills-ref.txt`.
+
 The README contains the verified capability table, these limits, install/use instructions, safety model, test commands, and evidence locations. A quick APPROXIMATE character-count comparison is recorded at `evals/results/2026-11-29-quick-character-counts.md`; full with/without evals were not run. Packaging, final secret scan, and final offline checks are recorded in the following steps.
