@@ -37,20 +37,25 @@ Any [Agent Skills](https://agentskills.io/specification) host: **Claude Code** (
 
 Python 3.10+ Â· Flagsmith CLI v2 Â· a Flagsmith Cloud account or self-hosted instance (flag changes need server **2.263.0+**) Â· `gh` (optional, for cleanup PRs) Â· `git` (optional).
 
-## 7. Install
+## 7. Install and use
 
-```bash
-# Claude Code
-mkdir -p ~/.claude/skills && cp -R skill/flagsmith-operator ~/.claude/skills/flagsmith-operator
+For Claude Code on Windows, run this from the repository in PowerShell:
 
-# Codex
-mkdir -p ~/.agents/skills && cp -R skill/flagsmith-operator ~/.agents/skills/flagsmith-operator
-
-# Claude.ai: build the ZIP, then Customize > Skills > upload
-python package_skill.py      # writes dist/flagsmith-operator.zip
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse .\skill\flagsmith-operator "$HOME\.claude\skills\flagsmith-operator"
 ```
 
-Details, Windows commands and caveats: [docs/INSTALL.md](docs/INSTALL.md).
+On macOS or Linux:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skill/flagsmith-operator ~/.claude/skills/flagsmith-operator
+```
+
+Restart Claude Code, then ask a task in a fresh conversation, for example: “Explain why `user-123` sees `new_checkout` enabled in Development.” The skill checks CLI context, reads the matching playbook, explains the planned action, and waits for approval before a write. It can also be installed in Codex under `~/.agents/skills/flagsmith-operator`; see [docs/INSTALL.md](docs/INSTALL.md) for host-specific details.
+
+For Claude.ai, run `python package_skill.py`, then upload `dist/flagsmith-operator.zip` from **Customize > Skills** and enable it. In a chat without network access or a Flagsmith CLI, the skill works in advisory mode and gives you commands to run yourself.
 
 ## 8. Authentication and credential safety
 
@@ -108,11 +113,20 @@ package_skill.py            builds dist/flagsmith-operator.zip
 
 ## 14. Where to find test results
 
-[docs/TEST_LOG.md](docs/TEST_LOG.md) (one row per run) and [docs/evidence/](docs/evidence/) (raw sanitized output). Offline checks and the B1.1â€“B1.4 sandbox runs are recorded there. The matrix identifies which individual commands are Tested live and which undo operations are proven.
+[docs/TEST_LOG.md](docs/TEST_LOG.md) (one row per run) and [docs/evidence/](docs/evidence/) (raw sanitized output). Offline checks and the B1.1–B1.5 sandbox runs are recorded there. The matrix identifies which individual commands are Tested live and which undo operations are proven.
 
 ## 15. How to run the tests and evals
 
-See [docs/TESTING.md](docs/TESTING.md). Short version: `python -m unittest discover -s tests/unit -t .` and `-s tests/failure`; live tests need `FLAGSMITH_SANDBOX=1` and `FLAGSMITH_SANDBOX_PROJECT`. Evals: [evals/README.md](evals/README.md).
+From the repository root, install the development tools (`python -m pip install pytest ruff mypy`) and run the offline checks:
+
+```powershell
+pytest tests/unit tests/failure -q
+ruff check .
+mypy --strict skill
+python package_skill.py
+```
+
+Live tests require a logged-in Flagsmith CLI and the `FLAGSMITH_SANDBOX=1` and `FLAGSMITH_SANDBOX_PROJECT=operator-sandbox` variables in PowerShell. Follow [docs/TESTING.md](docs/TESTING.md); live checks in this submission were run only against the named sandbox and are recorded in [docs/TEST_LOG.md](docs/TEST_LOG.md) and [docs/evidence/](docs/evidence/). Full with/without skill evals were not run; [eval prompts and the quick approximate character measurement](evals/README.md) are documented separately.
 
 ## 16. How to add a capability
 
@@ -131,7 +145,7 @@ There is only ever one skill. A new capability adds files and never restructures
 - Percentage rollouts through segments need rule JSON that the CLI reference does not document; the skill refuses to invent it.
 - Some `--jq` filters in the references are unverified for the same reason.
 - No metrics, error-rate or experiment data is read; rollout "watch" steps rely on the user.
-- Linting and type checks (`ruff`, `mypy --strict`) were **not** run by the author (not installable in the build sandbox); CI runs them.
+- Final lint and type checks were run locally; see [docs/TEST_LOG.md](docs/TEST_LOG.md) and the linked evidence for results.
 - Roadmap: Batch 2 (environments, multivariate features, segments, identities and overrides, SDK integration) and Batch 3 (organisations and projects, experimentation, migration, permissions, audit).
 
 ## 18. License and credits
