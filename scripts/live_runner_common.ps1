@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$Capability,
-    [Parameter(Mandatory = $true)][string[]]$TestSelectors
+    [Parameter(Mandatory = $true)][string[]]$TestSelectors,
+    [switch]$FailedOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -113,6 +114,11 @@ if (Test-Path -LiteralPath $script:ProgressPath) {
     try { $completed = ConvertTo-Hashtable (Get-Content -LiteralPath $script:ProgressPath -Raw | ConvertFrom-Json) }
     catch { throw "Invalid progress file at $script:ProgressPath; no tests were run." }
 }
+if ($FailedOnly) {
+    $TestSelectors = @($TestSelectors | Where-Object { $completed.ContainsKey("reason_$_") })
+    if ($TestSelectors.Count -eq 0) { throw 'No previously failed test selector is recorded for this capability.' }
+    Add-Content -LiteralPath $script:EvidencePath -Encoding UTF8 -Value 'Failed-only retry requested; previously passed and not-yet-run selectors are skipped.'
+}
 Add-Content -LiteralPath $script:EvidencePath -Encoding UTF8 -Value "`nRunner context verified: operator-sandbox / Development."
 
 foreach ($selector in $TestSelectors) {
@@ -129,11 +135,13 @@ foreach ($selector in $TestSelectors) {
         throw "Stopped on first failure in $selector (exit $($result.ExitCode)). You may fix the cause and rerun; successful steps will be skipped."
     }
     $completed[$selector] = $true
+    $completed.Remove("reason_$selector")
+    $completed.Remove("failures_$selector")
     $completed | ConvertTo-Json | Set-Content -LiteralPath $progressPath -Encoding UTF8
 }
 
 $failureSelector = 'tests/failure'
-if (-not ($completed.ContainsKey($failureSelector) -and $completed[$failureSelector] -eq $true)) {
+if (-not $FailedOnly -and -not ($completed.ContainsKey($failureSelector) -and $completed[$failureSelector] -eq $true)) {
     $result = Invoke-Captured 'pytest tests/failure' @($python, '-m', 'pytest', '-q', '--tb=short', 'tests/failure')
     if ($result.ExitCode -ne 0) {
         $failures = Save-Failure 'tests/failure' $result.Text $completed
