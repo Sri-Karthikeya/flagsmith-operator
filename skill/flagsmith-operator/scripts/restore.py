@@ -113,7 +113,8 @@ def run(args: argparse.Namespace) -> int:
     scope = {"project": args.project, "environment": args.environment}
     store.append_audit({"type": "restore-start", "snapshot": args.snapshot, "environment": ctx.environment})
     for index, cmd in enumerate(commands, start=1):
-        result = cli.run(cmd, scope=scope)
+        # --apply is the user's explicit approval of the displayed restore plan.
+        result = cli.run([*cmd, "--yes"], scope=scope)
         if result.returncode != 0:
             store.append_audit(
                 {"type": "restore-failed", "snapshot": args.snapshot, "step": index, "stderr": result.stderr[:300]}

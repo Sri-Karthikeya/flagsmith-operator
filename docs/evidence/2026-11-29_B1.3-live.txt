@@ -1,0 +1,18 @@
+﻿B1.3 live runner; sanitized terminal output only.
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_unknown_feature_fails_cleanly (exit 0) ---
+.                                                                        [100%]
+1 passed in 3.09s
+
+--- pytest tests/e2e/test_workflows.py::WorkflowTests::test_b13_incident_flow (exit 0) ---
+.                                                                        [100%]
+1 passed in 8.91s
+
+--- pytest tests/failure (exit 0) ---
+....................                                                     [100%]
+20 passed in 15.05s

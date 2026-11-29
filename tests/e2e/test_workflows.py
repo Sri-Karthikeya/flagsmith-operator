@@ -30,17 +30,25 @@ class WorkflowTests(support.LiveCase):
         self.assertTrue(any(e["type"] == "verify" for e in store.read_audit()))
 
     def test_undo_roundtrip_only_for_operations_proven_restorable(self) -> None:
-        op = "flag.disable"
-        if op not in adapter.RESTORABLE_OPERATIONS:
-            self.skipTest(f"{op} is not on RESTORABLE_OPERATIONS yet; add it only after this test passes.")
-        self.write_cli("flag", "enable", self.feature)
-        sid = self.parse(self.script("snapshot.py", "--feature", self.feature, "--operation", op).stdout)["snapshot_id"]
-        self.write_cli("flag", "disable", self.feature)
-        env = context.resolve()
-        extra = [] if env.production == "no" else ["--confirm-production"]
-        restore = self.script("restore.py", "--snapshot", sid, "--apply", *extra)
+        original = self.flag()
+        change = "disable" if original.enabled else "enable"
+        operation = f"flag.{change}"
+        if operation not in adapter.RESTORABLE_OPERATIONS:
+            self.skipTest(f"{operation} is not on RESTORABLE_OPERATIONS yet; add it only after this test passes.")
+        snap = self.parse(
+            self.script("snapshot.py", "--feature", self.feature, "--operation", operation,
+                        "--change", f"flag {change}", "--command", f"flagsmith flag {change}").stdout
+        )
+        sid = snap["snapshot_id"]
+        self.write_cli("flag", change, self.feature)
+        changed = self.flag()
+        self.assertNotEqual(changed.enabled, original.enabled)
+        restore = self.script("restore.py", "--snapshot", sid, "--apply")
         self.assertEqual(restore.returncode, 0, restore.stdout)
-        self.assertTrue(self.flag().enabled)
+        self.assertIn("verified=true", restore.stdout)
+        restored = self.flag()
+        self.assertEqual(restored.enabled, original.enabled)
+        self.assertEqual(adapter.norm(restored.value), adapter.norm(original.value))
 
     def test_b12_segment_rollout_step(self) -> None:
         segment = os.environ.get("FLAGSMITH_SANDBOX_SEGMENT")
