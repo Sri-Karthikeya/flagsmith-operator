@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Flagsmith/flagsmith/main/sdk/evaluation-result.json",
+  "flags": {
+    "banner_text": {
+      "name": "banner_text",
+      "enabled": false,
+      "value": "Welcome",
+      "reason": "STATIC"
+    },
+    "new_checkout": {
+      "name": "new_checkout",
+      "enabled": true,
+      "value": null,
+      "reason": "TARGETING_MATCH; segment=premium-users"
+    },
+    "old_banner": {
+      "name": "old_banner",
+      "enabled": true,
+      "value": null,
+      "reason": "STATIC"
+    },
+    "show_demo_button": {
+      "name": "show_demo_button",
+      "enabled": false,
+      "value": "control",
+      "reason": "STATIC"
+    }
+  }
+}

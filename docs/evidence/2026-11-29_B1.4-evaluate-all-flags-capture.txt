@@ -1,0 +1,4 @@
+Human-supplied read-only terminal capture, sanitized representative recorded in docs/samples/evaluate-all-flags.json.
+Command: flagsmith evaluate --identity eval-shape-check --trait plan=premium --json
+Result: confirmed JSON envelope with top-level "$schema" and "flags"; "flags" is an object keyed by feature name. Each entry has name, enabled, value, and reason.
+Scrubbing: removed unrelated temporary fo-test-* feature entries from the sample; retained four seeded features to preserve the observed shape and representative values. No credentials or environment keys appeared in the supplied output.

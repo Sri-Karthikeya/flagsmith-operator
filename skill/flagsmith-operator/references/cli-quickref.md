@@ -56,8 +56,9 @@ The `--persist` option stores the identity and its traits: never use it for debu
 For evaluation, use `python scripts/evaluate.py --feature NAME --identity ID [--trait k=v]`.
 If the named lookup reports that the feature was not resolved, the helper retries the all-flags form
 and selects the exact name locally. If absent there too, it runs `flagsmith flag get NAME --json` and
-reports enabled/value as environment state, clearly labeled not resolved by evaluate. The all-flags
-JSON shape has not yet been captured live.
+ reports enabled/value as environment state, clearly labeled not resolved by evaluate. The captured
+ all-flags JSON shape is an object with `$schema` and `flags`; `flags` maps feature names to objects
+ containing `name`, `enabled`, `value`, and `reason`. A scrubbed sample is included with the repository evidence.
 Never pass `--persist` when debugging. Use it only if the user explicitly asks to store identity data.
 
 ## Narrow reads (jq filters)

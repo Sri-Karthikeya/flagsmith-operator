@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import unittest
 from argparse import Namespace
 from unittest.mock import call, patch
 
+from tests import support
 from lib import cli
 import evaluate
 
@@ -27,10 +29,12 @@ class EvaluateFallbackTests(unittest.TestCase):
         )
 
     def test_captured_unresolved_error_retries_and_selects_exact_feature(self) -> None:
-        all_flags = [
-            {"name": "other-feature", "enabled": True, "value": "other", "reason": "STATIC"},
-            {"name": self.feature, "enabled": False, "value": None, "reason": "STATIC"},
-        ]
+        all_flags = json.loads(
+            (support.ROOT / "tests" / "fixtures" / "cli_output" / "evaluate_all_flags.json").read_text()
+        )
+        all_flags["flags"][self.feature] = {
+            "name": self.feature, "enabled": False, "value": None, "reason": "STATIC"
+        }
         with patch.object(
             evaluate.cli,
             "run_json",
@@ -58,12 +62,15 @@ class EvaluateFallbackTests(unittest.TestCase):
         self.assertIn("evaluation_source=all-flags-fallback", output.getvalue())
 
     def test_absent_from_all_flags_reads_and_reports_environment_state(self) -> None:
+        all_flags = json.loads(
+            (support.ROOT / "tests" / "fixtures" / "cli_output" / "evaluate_all_flags.json").read_text()
+        )
         with patch.object(
             evaluate.cli,
             "run_json",
             side_effect=[
                 cli.CliError("failed", self.unresolved_error, stderr=self.unresolved_error),
-                [{"name": "another-feature", "enabled": True, "value": "x", "reason": "STATIC"}],
+                all_flags,
                 {"feature": self.feature, "enabled": False, "value": "waiting"},
             ],
         ) as run_json:

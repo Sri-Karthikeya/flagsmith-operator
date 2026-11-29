@@ -4,7 +4,7 @@
 
 Built for the Flagsmith "Toggle Wars" hackathon, Track 4 (Flagsmith Agent Skills). Judged on: completes the whole job, token efficiency, creative CLI use, safety around production changes.
 
-> **Honest status:** live sandbox checks have passed for B1.1, B1.2, B1.3, and the tested B1.4 evaluation paths. The unresolved-feature fallback has passing offline tests; its all-flags JSON shape still needs a live capture. See [Where to find test results](#14-where-to-find-test-results).
+> **Honest status:** live sandbox checks have passed for B1.1, B1.2, B1.3, and the tested B1.4 evaluation paths. The all-flags evaluation response shape is now captured live, and the unresolved-feature fallback has passing offline tests. Its unresolved-name branch has not yet been exercised live. See [Where to find test results](#14-where-to-find-test-results).
 
 ## 2. Demo video
 

@@ -92,6 +92,15 @@ class AdapterTests(unittest.TestCase):
         with self.assertRaises(adapter.AdapterError):
             adapter.parse_evaluation({"name": "broken", "enabled": "yes"})
 
+    def test_parse_live_all_flags_evaluation_envelope(self) -> None:
+        results = adapter.parse_evaluation(fixture("evaluate_all_flags.json"))
+        by_name = {result.name: result for result in results}
+        self.assertEqual(set(by_name), {"banner_text", "new_checkout", "old_banner", "show_demo_button"})
+        self.assertEqual(by_name["new_checkout"].reason, "TARGETING_MATCH; segment=premium-users")
+        self.assertTrue(by_name["new_checkout"].enabled)
+        self.assertEqual(by_name["banner_text"].value, "Welcome")
+        self.assertEqual(by_name["show_demo_button"].value, "control")
+
     def test_parse_version(self) -> None:
         self.assertEqual(adapter.parse_version("flagsmith version 2.0.0"), (2, 0, 0))
         self.assertEqual(adapter.parse_version("flagsmith-cli/0.2.1 linux"), (0, 2, 1))

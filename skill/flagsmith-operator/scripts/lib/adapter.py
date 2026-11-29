@@ -188,8 +188,13 @@ def parse_config(data: Any) -> ContextInfo:
 
 def parse_evaluation(data: Any) -> list[Evaluation]:
     """Parse named-feature and all-flags ``flagsmith evaluate`` JSON output."""
-    is_collection = isinstance(data, list)
-    items = as_list(data) if is_collection else [data]
+    if isinstance(data, Mapping) and isinstance(data.get("flags"), Mapping):
+        # The CLI all-flags form wraps a feature-name keyed object in a schema envelope.
+        items = list(data["flags"].values())
+    elif isinstance(data, list):
+        items = data
+    else:
+        items = [data]
     out: list[Evaluation] = []
     for item in items:
         name = _first(item, [("name",)], "name")
