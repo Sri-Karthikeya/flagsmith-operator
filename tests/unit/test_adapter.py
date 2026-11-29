@@ -78,12 +78,19 @@ class AdapterTests(unittest.TestCase):
             adapter.parse_config([])
 
     def test_parse_evaluation(self) -> None:
-        many = adapter.parse_evaluation(
-            [{"feature": "a", "enabled": True, "value": 1, "reason": "DEFAULT", "variant": "v1"}]
-        )
-        self.assertEqual((many[0].reason, many[0].variant), ("DEFAULT", "v1"))
-        one = adapter.parse_evaluation({"feature": "a", "enabled": False})
-        self.assertEqual((one[0].reason, one[0].variant), (None, None))
+        captured = fixture("evaluate_single.json")
+        one = adapter.parse_evaluation(captured)
+        self.assertEqual(len(one), 1)
+        self.assertEqual((one[0].name, one[0].enabled, one[0].value, one[0].reason),
+                         ("sample_feature", True, None, "STATIC"))
+        many = adapter.parse_evaluation([captured, {
+            "name": "second_feature", "enabled": False, "value": None, "reason": "STATIC"
+        }])
+        self.assertEqual([(result.name, result.enabled) for result in many],
+                         [("sample_feature", True), ("second_feature", False)])
+        self.assertEqual((many[1].value, many[1].reason, many[1].variant), (None, "STATIC", None))
+        with self.assertRaises(adapter.AdapterError):
+            adapter.parse_evaluation({"name": "broken", "enabled": "yes"})
 
     def test_parse_version(self) -> None:
         self.assertEqual(adapter.parse_version("flagsmith version 2.0.0"), (2, 0, 0))
@@ -129,8 +136,9 @@ class AdapterTests(unittest.TestCase):
                                                     environment="Development"))
             self.assertFalse(adapter.is_restorable("flag.disable", project="operator-sandbox",
                                                     environment="Production"))
-            self.assertFalse(adapter.is_restorable("flag.enable", project="operator-sandbox",
-                                                    environment="Development"))
+            # A proven operation remains restorable even while another candidate is selected.
+            self.assertTrue(adapter.is_restorable("flag.enable", project="operator-sandbox",
+                                                   environment="Development"))
         adapter.RESTORABLE_OPERATIONS.extend(["flag.update", "feature.delete"])
         try:
             self.assertTrue(adapter.is_restorable("flag.update"))

@@ -17,8 +17,7 @@ A user who is not identified in the SDK gets the environment default only (no se
    `flagsmith evaluate NAME --identity USER_ID --jq .value`
    What-if with traits: `flagsmith evaluate NAME --identity USER_ID --trait plan=premium --trait age=42`
    Traits passed this way are an overlay; they are not stored.
-   For the reason and variant, run once with `--json` (the v2.0.0 release notes say `reason` and `variant` were
-   added; the exact field names are unverified, so read them from the real output).
+   JSON returns `name`, `enabled`, `value`, and `reason`; no `variant` field appeared in the captured output.
 3. Compare with the environment default: `flagsmith flag get NAME --jq '{enabled, value}'`.
 4. Look for what differs:
    - identity override: `flagsmith flag get NAME --identifier USER_ID`
@@ -27,6 +26,8 @@ A user who is not identified in the SDK gets the environment default only (no se
 5. Explain in plain language, in this shape:
    "In ENVIRONMENT, USER sees VALUE (enabled/disabled) for NAME. This comes from the
    [identity override | segment override SEGMENT | environment default]. With trait X=Y it would be Z."
+   A disabled feature can return `enabled=false`, `value=null`, and `reason=STATIC`. Explain that it is off
+   by the environment default and has no remote value, unless an override or matching segment explains it.
 6. Say what you did not check: SDK caching, local evaluation lag, other environments, the app code.
 
 ## Rules

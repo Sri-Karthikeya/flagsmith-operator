@@ -19,3 +19,28 @@ E   Run `flagsmith eval` to see the flags this environment resolves to.
 =========================== short test summary info ===========================
 FAILED tests/cli/test_cli_commands.py::LiveCliTests::[REDACTED]
 1 failed in 4.44s
+
+--- sandbox context whitelist (exit 0) ---
+{"environment_name":"Development","project_name":"operator-sandbox"}
+
+Runner context verified: operator-sandbox / Development.
+
+--- pytest tests/cli/test_cli_commands.py::LiveCliTests::test_evaluate_with_traits_does_not_persist (exit 1) ---
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ LiveCliTests.[REDACTED] ___________
+tests\cli\test_cli_commands.py:94: in [REDACTED]
+    self.assertEqual(adapter.parse_evaluation(raw)[0].name, self.feature)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+skill\flagsmith-operator\scripts\lib\adapter.py:195: in parse_evaluation
+    flag = parse_flag(item)
+           ^^^^^^^^^^^^^^^^
+skill\flagsmith-operator\scripts\lib\adapter.py:136: in parse_flag
+    name = _first(obj, [("feature",)], "feature")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+skill\flagsmith-operator\scripts\lib\adapter.py:93: in _first
+    raise AdapterError(f"Expected field '{label}' (looked at: {tried}) is missing in CLI output.")
+E   lib.adapter.AdapterError: Expected field 'feature' (looked at: feature) is missing in CLI output.
+=========================== short test summary info ===========================
+FAILED tests/cli/test_cli_commands.py::LiveCliTests::[REDACTED]
+1 failed in 6.29s

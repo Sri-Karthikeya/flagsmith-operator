@@ -15,7 +15,7 @@ from typing import Any
 ASSUMPTIONS: list[str] = [
     "The safe config capture exposes project_name and environment_name only. API host parsing remains unverified; context uses the documented Cloud default unless explicitly configured.",
     "Captured flag values are null or strings. Integer and boolean remote value type inference has not been confirmed by a live capture.",
-    "The captured evaluate responses include reason but no variant field; variant parsing remains optional and unverified.",
+    "Captured evaluate responses use name, enabled, value, and reason; no variant field was present, so variant parsing remains optional and unverified.",
 ]
 
 # Codex adds an operation here only after its matrix row says Undo tested = yes.
@@ -187,19 +187,23 @@ def parse_config(data: Any) -> ContextInfo:
 
 
 def parse_evaluation(data: Any) -> list[Evaluation]:
-    """Parse ``flagsmith evaluate`` output (one object or a list of them)."""
+    """Parse named-feature and all-flags ``flagsmith evaluate`` JSON output."""
     is_collection = isinstance(data, list)
     items = as_list(data) if is_collection else [data]
     out: list[Evaluation] = []
     for item in items:
-        flag = parse_flag(item)
+        name = _first(item, [("name",)], "name")
+        enabled = _first(item, [("enabled",)], "enabled")
+        if not isinstance(enabled, bool):
+            raise AdapterError(f"Field 'enabled' for {name!r} is not a boolean: {enabled!r}.")
+        value = _first_opt(item, [("value",)])
         reason = _first_opt(item, [("reason",)])
         variant = _first_opt(item, [("variant",)])
         out.append(
             Evaluation(
-                flag.name,
-                flag.enabled,
-                flag.value,
+                str(name),
+                enabled,
+                value,
                 None if reason is None else str(reason),
                 None if variant is None else str(variant),
             )
