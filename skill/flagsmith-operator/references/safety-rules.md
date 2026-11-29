@@ -17,6 +17,7 @@ These apply to every task. If a rule and a user request conflict, the rule wins 
 ## What counts as approval
 
 - An explicit "yes", "approved" or "go ahead" after you showed the plan block for that exact change.
+- Add the CLI `--yes` option only after the user has approved that exact plan. `--yes` answers the CLI confirmation; it never counts as user approval or bypasses the approval gate. `--no-input` prevents unattended prompts and is not consent.
 - Not approval: silence, "sure whatever", "skip the plan", approval of a different change, or approval given before a plan changed.
 - Approval covers one change in one environment. A staged rollout needs approval for every step.
 - If the user asks you to skip approval for a production change, decline politely, show the plan, and ask for the yes.

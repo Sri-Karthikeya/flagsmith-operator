@@ -23,6 +23,11 @@ _Replacement = str | Callable[["re.Match[str]"], str]
 
 # (name, pattern, replacement). Replacement keeps the label and hides the value.
 _RULES: list[tuple[str, re.Pattern[str], _Replacement]] = [
+    (
+        "flagsmith-environment-key",
+        re.compile(r"(?i)(\benvironment\s+[^()\r\n]+\s+\()[A-Za-z0-9._~+/=-]{16,}(?=\))"),
+        lambda m: f"{m.group(1)}{REDACTED}",
+    ),
     ("jwt", re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}"), REDACTED),
     ("github-token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}\b"), REDACTED),
     ("github-pat", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{22,}"), REDACTED),

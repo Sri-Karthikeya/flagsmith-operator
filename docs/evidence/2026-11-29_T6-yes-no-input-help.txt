@@ -1,0 +1,17 @@
+Offline installed CLI help inspection; no sandbox/project command was run.
+
+Command: flagsmith flag enable --help
+Exit: 0
+Relevant help text:
+      --no-input              never prompt or open a browser; fail if required input is missing (env: FLAGSMITH_NO_INPUT)
+      --yes                   answer confirmations affirmatively
+The enable subcommand help does not list its own --yes option; --yes is shown under Global Flags.
+
+Command: flagsmith flag update --help
+Exit: 0
+Relevant help text:
+      --no-input              never prompt or open a browser; fail if required input is missing (env: FLAGSMITH_NO_INPUT)
+      --yes                   answer confirmations affirmatively
+The update subcommand help does not list its own --yes option; --yes is shown under Global Flags.
+
+Neither help output documents exit code 2. The B1.1 failing call returned 2. It called a write without --yes while the shared wrapper appends --no-input; together with the earlier CLI confirmation prompt, this identifies the cause as an unanswered confirmation in non-interactive mode. The prior test assertion did not show the CLI diagnostic; it is being improved to include redacted stderr.

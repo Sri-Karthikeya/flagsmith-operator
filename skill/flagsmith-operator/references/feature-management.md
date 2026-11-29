@@ -23,7 +23,7 @@ Filters are Unverified (see cli-quickref.md). Say which environment you read fro
 1. Run preflight. Confirm the project.
 2. Check the name is free: `feature list --include-archived` (archived names still exist).
 3. Plan (approval needed; creating is low impact but still a write):
-   `flagsmith feature create NAME --description "..." [--value "..."] [--enabled]`
+   `flagsmith feature create NAME --description "..." [--value "..."] [--enabled] --yes`
    Default is off. Do not pass `--enabled` unless the user asked.
 4. Verify: `feature get NAME`, then `flag get NAME` in the target environment.
 5. Report. Undo: archive with `feature update NAME --archive` (the CLI documents it; undo is not live-tested).
@@ -33,12 +33,12 @@ Filters are Unverified (see cli-quickref.md). Say which environment you read fro
 1. Preflight, with `--expect-environment` if the user named one.
 2. Read the current state: `flag get NAME`.
 3. Snapshot and plan in one step:
-   `python scripts/snapshot.py --feature NAME --operation flag.disable --change "disable NAME" --command "flagsmith flag disable NAME"`
+   `python scripts/snapshot.py --feature NAME --operation flag.disable --change "disable NAME" --command "flagsmith flag disable NAME --yes"`
 4. Show the plan block. Wait for the explicit yes.
 5. Apply exactly one command:
-   - `flagsmith flag enable NAME` or `flagsmith flag disable NAME`
-   - `flagsmith flag update NAME --value "text"` (type is inferred)
-   - `flagsmith flag update NAME --value 10 --type integer` (force `string`, `integer` or `boolean`)
+   - `flagsmith flag enable NAME --yes` or `flagsmith flag disable NAME --yes`
+   - `flagsmith flag update NAME --value "text" --yes` (type is inferred)
+   - `flagsmith flag update NAME --value 10 --type integer --yes` (force `string`, `integer` or `boolean`)
 6. Verify: `python scripts/verify_change.py --feature NAME --expect-enabled false --audit-request "..." --audit-change "..." --audit-approval "explicit yes"`
    For a value use `--expect-value 10`.
 7. Report using the format in SKILL.md.
@@ -46,7 +46,8 @@ Filters are Unverified (see cli-quickref.md). Say which environment you read fro
 ## Overrides
 
 Add `--segment ID` or `--identifier ID` to target an override instead of the environment default
-(`flag enable|disable|update|get`). Pass the same option to `snapshot.py` and `verify_change.py`.
+(`flag enable|disable|update|get`). Add CLI `--yes` only after approval; pass the same target option
+to `snapshot.py` and `verify_change.py`.
 List a feature's overrides with `flag list --feature NAME` (segment overrides in priority order)
 or `flag list --feature NAME --identities`. Identity overrides win over segment overrides, which win over the
 environment default.

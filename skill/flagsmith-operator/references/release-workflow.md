@@ -34,15 +34,15 @@ with weights if the user already has one). Ask which they have if unclear.
 4. For step N only:
    - `python scripts/snapshot.py --feature NAME --operation flag.update --segment ID --change "..." --command "..."`
    - show the plan block, wait for the yes
-   - apply the one command (for a segment override: `flagsmith flag enable NAME --segment ID`)
+   - after approval, apply the one command (for a segment override: `flagsmith flag enable NAME --segment ID --yes`)
    - `python scripts/verify_change.py --feature NAME --segment ID --expect-enabled true ...`
 5. Stop and report. Ask before the next step; the previous approval does not carry over.
-6. Rollback is always one command away: `flagsmith flag disable NAME` for the same target. Say whether
+6. After the user approves rollback, run `flagsmith flag disable NAME --yes` for the same target. Say whether
    `restore.py` can do it (`restorable=true`) or whether it is a manual command.
 
 ## Re-weight variants (multivariate only)
 
-`flagsmith flag update NAME --weight hero=25 --weight sub=75` (by key or id; percentages should total 100).
+After approval: `flagsmith flag update NAME --weight hero=25 --weight sub=75 --yes` (by key or id; percentages should total 100).
 Read the current weights first with `feature get NAME`. Add `--segment ID` to weight one segment's override.
 
 ## Segment priority

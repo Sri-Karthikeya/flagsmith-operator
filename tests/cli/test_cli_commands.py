@@ -60,31 +60,31 @@ class LiveCliTests(support.LiveCase):
 
     def test_enable_disable_and_value_roundtrip(self) -> None:
         for command, expected in (("enable", True), ("disable", False)):
-            self.assertEqual(cli.run(["flag", command, self.feature]).returncode, 0)
+            self.write_cli("flag", command, self.feature)
             self.assertEqual(adapter.find_flag(cli.run_json(["flag", "get", self.feature]), self.feature).enabled, expected)
-        self.assertEqual(cli.run(["flag", "update", self.feature, "--value", "hello"]).returncode, 0)
+        self.write_cli("flag", "update", self.feature, "--value", "hello")
         self.assertEqual(adapter.find_flag(cli.run_json(["flag", "get", self.feature]), self.feature).value, "hello")
-        self.assertEqual(cli.run(["flag", "update", self.feature, "--value", "7", "--type", "integer"]).returncode, 0)
+        self.write_cli("flag", "update", self.feature, "--value", "7", "--type", "integer")
         self.assertEqual(adapter.norm(adapter.find_flag(cli.run_json(["flag", "get", self.feature]), self.feature).value), "7")
 
     def test_enable_equals_update_enable(self) -> None:
-        cli.run(["flag", "update", self.feature, "--enable"])
+        self.write_cli("flag", "update", self.feature, "--enable")
         a = adapter.find_flag(cli.run_json(["flag", "get", self.feature]), self.feature).enabled
-        cli.run(["flag", "update", self.feature, "--disable"])
+        self.write_cli("flag", "update", self.feature, "--disable")
         self.assertTrue(a)
 
     def test_archive_unarchive_and_include_archived(self) -> None:
         extra = f"{self.feature}-arch"
-        cli.run(["feature", "create", extra])
+        self.write_cli("feature", "create", extra)
         try:
-            self.assertEqual(cli.run(["feature", "update", extra, "--archive"]).returncode, 0)
+            self.write_cli("feature", "update", extra, "--archive")
             visible = [f.name for f in adapter.parse_features(cli.run_json(["feature", "list"]))]
             with_archived = adapter.parse_features(cli.run_json(["feature", "list", "--include-archived"]))
             self.assertNotIn(extra, visible)
             self.assertTrue(next(f for f in with_archived if f.name == extra).archived)
-            self.assertEqual(cli.run(["feature", "update", extra, "--unarchive"]).returncode, 0)
+            self.write_cli("feature", "update", extra, "--unarchive")
         finally:
-            cli.run(["feature", "update", extra, "--archive"])
+            self.write_cli("feature", "update", extra, "--archive")
 
     def test_evaluate_with_traits_does_not_persist(self) -> None:
         raw = cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=premium"])

@@ -12,7 +12,7 @@ Checked against that reference, not yet tested live (see the repository command 
 | `--json` | machine-readable output |
 | `--jq <expr>` | filter the JSON output (implies `--json`) |
 | `--no-input` | never prompt or open a browser; fail if input is missing |
-| `--yes` | answer confirmations affirmatively; never add it without approval |
+| `--yes` | answer confirmations affirmatively; add only after the user approves the exact displayed plan |
 | `--api-url` | self-hosted API base URL (env `FLAGSMITH_API_URL`) |
 
 Static credentials come from `FLAGSMITH_API_KEY` (Management API) or `FLAGSMITH_ENVIRONMENT_KEY` (SDK).
@@ -32,9 +32,9 @@ Do not print or ask for their values.
 |---|---|
 | `feature list [--include-archived]` | list features |
 | `feature get <name>` | one feature and its variants |
-| `feature create <name> [--description] [--value] [--enabled] [--variants]` | create |
-| `feature update <name> [--description] [--archive\|--unarchive]` | edit or archive |
-| `feature delete <name>` | delete (cannot be undone) |
+| `feature create <name> [--description] [--value] [--enabled] [--variants] [--yes]` | create |
+| `feature update <name> [--description] [--archive\|--unarchive] [--yes]` | edit or archive |
+| `feature delete <name> [--yes]` | delete (cannot be undone) |
 
 ## Flags (state and value, per environment)
 
@@ -42,10 +42,10 @@ Do not print or ask for their values.
 |---|---|
 | `flag list [--feature NAME [--identities]] [--segment ID]` | flags; with `--feature`, its overrides in priority order |
 | `flag get <name> [--segment ID] [--identifier ID]` | one flag or one override |
-| `flag enable <name>` / `flag disable <name>` | shorthand for `flag update --enable` / `--disable` |
-| `flag update <name> [--enable\|--disable] [--value V] [--type string\|integer\|boolean]` | change state or value |
-| `flag update <name> --weight key=percent ...` | re-weight multivariate variants |
-| `flag update <name> --priority N --segment ID` | move a segment override (0 is evaluated first) |
+| `flag enable <name> [--yes]` / `flag disable <name> [--yes]` | shorthand for `flag update --enable` / `--disable` |
+| `flag update <name> [--enable\|--disable] [--value V] [--type string\|integer\|boolean] [--yes]` | change state or value |
+| `flag update <name> --weight key=percent ... [--yes]` | re-weight multivariate variants |
+| `flag update <name> --priority N --segment ID [--yes]` | move a segment override (0 is evaluated first) |
 
 `--segment ID` or `--identifier ID` on enable, disable, update and get targets an override instead of the environment default.
 
@@ -59,8 +59,8 @@ The `--persist` option stores the identity and its traits: never use it for debu
 Documented: `flagsmith eval NAME --identity ID --jq .value`.
 
 T4 captures show that `flag list` entries use `feature` for the name, while feature
-entries use `name`. The CLI jq expressions could not be run from this process because the human's
-keychain login is not available here.
+entries use `name`. The flag-list projection was run live from the human's authenticated terminal;
+it returned only `feature` and `enabled`.
 
 ```
 flagsmith flag list --jq 'map({feature: .feature, enabled: .enabled})'

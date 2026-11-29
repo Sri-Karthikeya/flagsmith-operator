@@ -17,9 +17,9 @@ approval and verification still apply. A matching flag name is a lead, not proof
    off, or was never on, is unlikely to be the cause.
 5. **Rank** by evidence: code path match + enabled in this environment + recent change. Say how sure you are.
 6. **Prepare the mitigation**: disable the one most likely flag.
-   `python scripts/snapshot.py --feature NAME --operation flag.disable --change "kill switch: ..." --command "flagsmith flag disable NAME"`
+   `python scripts/snapshot.py --feature NAME --operation flag.disable --change "kill switch: ..." --command "flagsmith flag disable NAME --yes"`
 7. **Show the plan block and wait for the yes.** Production incidents still need it; one clear yes is enough.
-8. **Disable** with `flagsmith flag disable NAME` (one command), then verify:
+8. **After approval, disable** with `flagsmith flag disable NAME --yes` (one command), then verify:
    `python scripts/verify_change.py --feature NAME --expect-enabled false --audit-request "..." --audit-change "disabled NAME" --audit-approval "explicit yes"`
 9. **Check the symptom** with the user. If it persists, the flag was not the cause: say so, offer to
    re-enable (manual command unless `restorable=true`), and go back to step 3 with the next candidate.

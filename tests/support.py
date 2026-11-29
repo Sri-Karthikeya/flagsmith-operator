@@ -126,14 +126,16 @@ class LiveCase(unittest.TestCase):
         os.environ["FLAGSMITH_OPERATOR_HOME"] = str(cls.home)
         from lib import cli
 
-        cli.run(["feature", "create", cls.feature, "--description", "flagsmith-operator live test"])
+        result = cli.run(["feature", "create", cls.feature, "--description", "flagsmith-operator live test", "--yes"])
+        if result.returncode != 0:
+            raise RuntimeError(f"Could not create live test feature; stderr: {result.stderr or '<empty>'}")
 
     @classmethod
     def tearDownClass(cls) -> None:
         from lib import cli
 
         if cls.feature:
-            cli.run(["feature", "update", cls.feature, "--archive"])  # archive, never delete
+            cli.run(["feature", "update", cls.feature, "--archive", "--yes"])  # archive, never delete
         cls._tmp.cleanup()
 
     def script(self, name: str, *args: str) -> subprocess.CompletedProcess[str]:
@@ -143,6 +145,19 @@ class LiveCase(unittest.TestCase):
             capture_output=True, text=True, timeout=120, check=False,
             env={**os.environ, "FLAGSMITH_OPERATOR_HOME": str(self.home)},
         )
+
+    def write_cli(self, *args: str) -> Any:
+        """Run an already-approved write non-interactively and preserve redacted CLI diagnostics."""
+        from lib import cli
+
+        result = cli.run([*args, "--yes"])
+        self.assertEqual(
+            result.returncode,
+            0,
+            f"flagsmith {' '.join(args)} failed with exit {result.returncode}; stderr: "
+            f"{result.stderr.strip() or '<empty>'}",
+        )
+        return result
 
     @staticmethod
     def parse(stdout: str) -> dict[str, str]:

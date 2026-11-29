@@ -29,6 +29,10 @@ class RedactTests(unittest.TestCase):
     def test_flagsmith_server_key_prefix(self) -> None:
         self.assertNotIn("abcdefghijklmnopqrstuv", redact.redact("key ser.abcdefghijklmnopqrstuv"))
 
+    def test_flagsmith_environment_key_in_confirmation_context(self) -> None:
+        output = redact.redact("Enabled checkout in environment Development (0123456789abcdef01234567)")
+        self.assertEqual(output, f"Enabled checkout in environment Development ({redact.REDACTED})")
+
     def test_env_assignment_keeps_name_hides_value(self) -> None:
         out = redact.redact("FLAGSMITH_API_KEY=supersecretvalue123")
         self.assertEqual(out, f"FLAGSMITH_API_KEY={redact.REDACTED}")

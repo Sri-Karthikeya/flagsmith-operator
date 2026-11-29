@@ -21,10 +21,10 @@ merged. The output is a report. Nothing is deleted or archived automatically.
 7. **Open the PR with gh after approval:** `gh pr create --title "..." --body "..."`. No PR, no archive.
 8. **Archive only after the PR is merged and the removal is verified in the code:**
    snapshot (`--kind feature --operation feature.archive`), plan, yes, then
-   `flagsmith feature update NAME --archive`, then
+   `flagsmith feature update NAME --archive --yes`, then
    `python scripts/verify_change.py --kind feature --feature NAME --expect-archived true`.
    If asked to archive before the merge, refuse and explain why.
-9. Report: files changed, PR link, archive result, how to restore (`feature update NAME --unarchive`, documented
+9. Report: files changed, PR link, archive result, how to restore after approval (`feature update NAME --unarchive --yes`, documented
    but not live-tested unless `restorable=true`).
 
 ## Why "no reference found" is not proof
@@ -38,7 +38,7 @@ Say these limits next to every candidate list.
 
 ## Deleting a feature
 
-`feature delete` is a separate destructive action, with no promised undo. Prefer archive. If the user insists:
+`feature delete NAME --yes` is a separate destructive action, with no promised undo. Add `--yes` only after the user's explicit confirmation. Prefer archive. If the user insists:
 explain it cannot be undone, show the plan block, ask for an explicit confirmation naming the feature,
 and run nothing else in the same step. `snapshot.py --operation feature.delete` records the state for
 the audit trail but will report `restorable=false`.

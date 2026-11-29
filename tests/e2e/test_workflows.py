@@ -23,7 +23,7 @@ class WorkflowTests(support.LiveCase):
         snap = self.parse(self.script("snapshot.py", "--feature", self.feature, "--operation", "flag.enable",
                                       "--change", "enable", "--command", "flagsmith flag enable").stdout)
         self.assertIn(snap["restorable"], {"true", "false"})
-        self.assertEqual(cli.run(["flag", "enable", self.feature]).returncode, 0)
+        self.write_cli("flag", "enable", self.feature)
         verify = self.script("verify_change.py", "--feature", self.feature, "--expect-enabled", "true",
                              "--audit-request", "e2e", "--audit-approval", "test harness")
         self.assertEqual(verify.returncode, 0, verify.stdout)
@@ -33,9 +33,9 @@ class WorkflowTests(support.LiveCase):
         op = "flag.disable"
         if op not in adapter.RESTORABLE_OPERATIONS:
             self.skipTest(f"{op} is not on RESTORABLE_OPERATIONS yet; add it only after this test passes.")
-        cli.run(["flag", "enable", self.feature])
+        self.write_cli("flag", "enable", self.feature)
         sid = self.parse(self.script("snapshot.py", "--feature", self.feature, "--operation", op).stdout)["snapshot_id"]
-        cli.run(["flag", "disable", self.feature])
+        self.write_cli("flag", "disable", self.feature)
         env = context.resolve()
         extra = [] if env.production == "no" else ["--confirm-production"]
         restore = self.script("restore.py", "--snapshot", sid, "--apply", *extra)
@@ -46,28 +46,28 @@ class WorkflowTests(support.LiveCase):
         segment = os.environ.get("FLAGSMITH_SANDBOX_SEGMENT")
         if not segment:
             self.skipTest("Set FLAGSMITH_SANDBOX_SEGMENT to a sandbox segment id or name.")
-        self.assertEqual(cli.run(["flag", "enable", self.feature, "--segment", segment]).returncode, 0)
+        self.write_cli("flag", "enable", self.feature, "--segment", segment)
         verify = self.script("verify_change.py", "--feature", self.feature, "--segment", segment, "--expect-enabled", "true")
         self.assertEqual(verify.returncode, 0, verify.stdout)
-        cli.run(["flag", "disable", self.feature, "--segment", segment])
+        self.write_cli("flag", "disable", self.feature, "--segment", segment)
 
     def test_b12_weights_need_a_multivariate_feature(self) -> None:
-        result = cli.run(["flag", "update", self.feature, "--weight", "a=50", "--weight", "b=50"])
+        result = cli.run(["flag", "update", self.feature, "--weight", "a=50", "--weight", "b=50", "--yes"])
         self.assertNotEqual(result.returncode, 0)  # plain feature has no variants: must fail, not guess
 
     def test_b13_incident_flow(self) -> None:
-        cli.run(["flag", "enable", self.feature])
+        self.write_cli("flag", "enable", self.feature)
         scan = self.script("find_flag_references.py", "--root", str(DEMO), "--flag", self.feature, "--json")
         self.assertEqual(scan.returncode, 0)
         sid = self.parse(self.script("snapshot.py", "--feature", self.feature, "--operation", "flag.disable").stdout)["snapshot_id"]
-        cli.run(["flag", "disable", self.feature])
+        self.write_cli("flag", "disable", self.feature)
         self.assertEqual(self.script("verify_change.py", "--feature", self.feature, "--expect-enabled", "false").returncode, 0)
         report = self.script("generate_report.py", "--kind", "operation", "--snapshot", sid,
                              "--finding", "disabled in sandbox", "--assumption", "flag was the cause")
         self.assertLess(report.stdout.index("## FINDINGS"), report.stdout.index("## ASSUMPTIONS"))
 
     def test_b14_evaluate_matches_environment_default_without_overrides(self) -> None:
-        cli.run(["flag", "enable", self.feature])
+        self.write_cli("flag", "enable", self.feature)
         evaluated = adapter.parse_evaluation(
             cli.run_json(["evaluate", self.feature, "--identity", "fo-test-user", "--trait", "plan=free"])
         )[0]
@@ -75,18 +75,18 @@ class WorkflowTests(support.LiveCase):
 
     def test_b15_archive_after_verification(self) -> None:
         extra = f"{self.feature}-old"
-        cli.run(["feature", "create", extra])
+        self.write_cli("feature", "create", extra)
         try:
             scan = self.script("find_flag_references.py", "--root", str(DEMO), "--flag", extra)
             self.assertIn("status=unreferenced-in-repo", scan.stdout)
             snap = self.parse(self.script("snapshot.py", "--kind", "feature", "--feature", extra,
                                           "--operation", "feature.archive").stdout)
-            self.assertEqual(cli.run(["feature", "update", extra, "--archive"]).returncode, 0)
+            self.write_cli("feature", "update", extra, "--archive")
             verify = self.script("verify_change.py", "--kind", "feature", "--feature", extra, "--expect-archived", "true")
             self.assertEqual(verify.returncode, 0, verify.stdout)
             self.assertIn("snapshot_id", snap)
         finally:
-            cli.run(["feature", "update", extra, "--archive"])
+            self.write_cli("feature", "update", extra, "--archive")
 
     def test_delete_snapshot_is_never_restorable(self) -> None:
         out = self.parse(self.script("snapshot.py", "--kind", "feature", "--feature", self.feature,
