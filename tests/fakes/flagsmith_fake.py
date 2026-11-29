@@ -205,10 +205,14 @@ def main() -> None:
         if "--persist" in opts:
             state["persisted"].append((opts.get("--identity") or ["?"])[0])
             save_state(state)
+        if len(cmd) > 1 and mode in {"eval_unresolved", "eval_unresolved_missing"}:
+            fail(f'Error: no flag named "{cmd[1]}" was resolved')
         traits = dict(t.split("=", 1) for t in opts.get("--trait", []))
         out = []
         for flag in state["flags"]:
             name = flag["feature"]
+            if mode == "eval_unresolved_missing" and len(cmd) == 1 and name == "new-checkout":
+                continue
             hit = name == "new-checkout" and traits.get("plan") == "premium"
             out.append({"name": name, "enabled": True if hit else flag["enabled"], "value": flag["value"],
                         "reason": "TARGETING_MATCH" if hit else "DEFAULT", "variant": None})

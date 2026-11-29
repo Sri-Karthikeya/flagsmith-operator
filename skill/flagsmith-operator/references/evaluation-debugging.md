@@ -18,8 +18,11 @@ A user who is not identified in the SDK gets the environment default only (no se
    What-if with traits: `python scripts/evaluate.py --feature NAME --identity USER_ID --trait plan=premium --trait age=42`
    Traits passed this way are an overlay; they are not stored.
    The helper first evaluates the named feature. If the CLI says that exact feature was not resolved,
-   it evaluates all resolved flags and selects that feature by name. If it is absent there too, it reports
-   unresolved and does not substitute the environment default. JSON returns `name`, `enabled`, `value`,
+   it evaluates all resolved flags and selects that feature by name. If it is absent there too, run the
+   read-only `flagsmith flag get NAME --json` fallback. Report its `enabled` state and `value` as the
+   environment state, and say evaluation did not resolve the feature. Do not present `flag get` as an
+   evaluation result or guess that the feature is new. If `flag get` fails, report that without guessing.
+   JSON returns `name`, `enabled`, `value`,
    and `reason`; no `variant` field appeared in the captured CLI output. The helper prints the selected
    feature, enabled state, value, reason, matched segment when present, and which evaluation path it used.
 3. Compare with the environment default: `flagsmith flag get NAME --jq '{enabled, value}'`.

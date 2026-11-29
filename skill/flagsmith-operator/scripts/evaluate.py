@@ -64,6 +64,23 @@ def _emit_evaluation(feature: str, evaluation: adapter.Evaluation, source: str, 
     )
 
 
+def _emit_flag_state(feature: str, flag: adapter.FlagState, as_json: bool) -> None:
+    state = "enabled" if flag.enabled else "disabled"
+    emit(
+        [
+            ("found", True),
+            ("feature", feature),
+            ("evaluation_status", "not-resolved-by-evaluate"),
+            ("environment_state", state),
+            ("enabled", flag.enabled),
+            ("value", flag.value),
+            ("state_source", "flag-get-environment"),
+            ("message", f"not resolved by evaluate; flag get reports {state} in this environment"),
+        ],
+        as_json=as_json,
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawTextHelpFormatter
@@ -99,15 +116,8 @@ def run(args: argparse.Namespace) -> int:
     )
     selected = next((item for item in evaluations if item.name == args.feature), None)
     if selected is None:
-        emit(
-            [
-                ("found", False),
-                ("feature", args.feature),
-                ("evaluation_source", "all-flags-fallback"),
-                ("error", "feature was absent from all-flags evaluation; no default was substituted"),
-            ],
-            as_json=args.json,
-        )
+        flag = adapter.find_flag(cli.run_json(["flag", "get", args.feature], scope=scope), args.feature)
+        _emit_flag_state(args.feature, flag, args.json)
         return EXIT_EXPECTED_FAILURE
     _emit_evaluation(args.feature, selected, "all-flags-fallback", args.json)
     return 0

@@ -32,7 +32,24 @@ class SafetyFailureTests(support.Sandbox):
     def test_evaluate_persist_is_never_issued_by_any_script(self) -> None:
         for name in ("preflight.py", "snapshot.py", "verify_change.py"):
             self.script(name, "--feature", "new-checkout") if name != "preflight.py" else self.script(name)
+        self.script("evaluate.py", "--feature", "new-checkout", "--identity", "transient-user")
         self.assertNotIn("--persist", self.calls_text())
+
+    def test_evaluate_unresolved_fallback_reports_read_only_flag_state(self) -> None:
+        self.set_env(FAKE_FLAGSMITH_MODE="eval_unresolved_missing")
+        proc = self.script(
+            "evaluate.py", "--feature", "new-checkout", "--identity", "transient-user",
+            "--trait", "plan=premium",
+        )
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("evaluation_status=not-resolved-by-evaluate", proc.stdout)
+        self.assertIn("environment_state=enabled", proc.stdout)
+        self.assertIn("value=none", proc.stdout)
+        calls = self.calls_text()
+        self.assertIn("evaluate new-checkout", calls)
+        self.assertIn("evaluate --identity transient-user", calls)
+        self.assertIn("flag get new-checkout", calls)
+        self.assertNotIn("--persist", calls)
 
     def test_cli_error_leaks_no_secret(self) -> None:
         self.set_env(FAKE_FLAGSMITH_MODE="error")
@@ -75,7 +92,7 @@ class SafetyFailureTests(support.Sandbox):
         self.assertNotIn("supersecret99", store.audit_path().read_text())
 
     def test_help_for_every_script(self) -> None:
-        for name in ("preflight.py", "snapshot.py", "restore.py", "verify_change.py",
+        for name in ("preflight.py", "snapshot.py", "restore.py", "verify_change.py", "evaluate.py",
                      "find_flag_references.py", "generate_report.py"):
             proc = self.script(name, "--help")
             self.assertEqual(proc.returncode, 0, name)

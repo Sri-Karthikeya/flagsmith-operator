@@ -4,7 +4,7 @@
 
 Built for the Flagsmith "Toggle Wars" hackathon, Track 4 (Flagsmith Agent Skills). Judged on: completes the whole job, token efficiency, creative CLI use, safety around production changes.
 
-> **Honest status:** live sandbox checks have passed for B1.1, B1.2, B1.3, and the tested B1.4 evaluation paths. The unresolved-feature fallback is implemented but not tested. See [Where to find test results](#14-where-to-find-test-results).
+> **Honest status:** live sandbox checks have passed for B1.1, B1.2, B1.3, and the tested B1.4 evaluation paths. The unresolved-feature fallback has passing offline tests; its all-flags JSON shape still needs a live capture. See [Where to find test results](#14-where-to-find-test-results).
 
 ## 2. Demo video
 
@@ -23,7 +23,7 @@ Not included, on purpose: **not an MCP server, not a chatbot, not a dashboard, n
 | B1.1 | Feature flags and remote values: list, inspect, create, enable/disable, change a value | Live checks passed; see matrix for covered commands |
 | B1.2 | Release and rollout: staged steps, overrides, variant weights; percentage-split segments only from real rule JSON | Partial live checks passed; approval flow and exact 10% distribution remain unverified |
 | B1.3 | Incident response: find the flag behind a failure, disable it, leave a trail | Live checks passed |
-| B1.4 | Evaluation and debugging: explain why a user sees a value (read only) | Partial live checks passed; unresolved-feature fallback is implemented but not tested |
+| B1.4 | Evaluation and debugging: explain why a user sees a value (read only) | Partial live checks passed; unresolved-feature fallback passes offline tests, all-flags JSON capture pending |
 | B1.5 | Maintenance and flag debt: stale-flag report, removal PR, archive after merge | Not yet tested live |
 | Batch 2 and 3 | environments, multivariate setup, segments, identities, SDK integration, organisations, experimentation, migration, permissions, audit | Planned |
 
