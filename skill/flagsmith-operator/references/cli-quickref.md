@@ -58,14 +58,14 @@ The `--persist` option stores the identity and its traits: never use it for debu
 
 Documented: `flagsmith eval NAME --identity ID --jq .value`.
 
-The JSON field names of other commands are not in the official reference, so these filters are
-**Unverified**. If one prints `null` or an error, run the same command once with `--json`, read the real
-shape, tell the user, and do not guess again.
+T4 captures show that `flag list` entries use `feature` for the name, while feature
+entries use `name`. The CLI jq expressions could not be run from this process because the human's
+keychain login is not available here.
 
 ```
-flagsmith flag list --jq '(.results? // .)[] | "\(.name) \(.enabled)"'
+flagsmith flag list --jq '(.[] | "\(.feature) \(.enabled)")'
 flagsmith flag get NAME --jq '{enabled, value}'
-flagsmith feature list --include-archived --jq '(.results? // .)[] | .name'
+flagsmith feature list --include-archived --jq '(.[] | .name)'
 ```
 
 Prefer the scripts for reads that feed a change: `snapshot.py` and `verify_change.py` already parse

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fake Flagsmith CLI for offline tests. Reads hand-written *.example.json fixtures.
+"""Fake Flagsmith CLI for offline tests. Starts from scrubbed live-output fixtures.
 
 Behaviour is controlled by environment variables:
   FAKE_FLAGSMITH_MODE     ok | error | notfound | notjson | v1 | loggedout | slow
@@ -39,8 +39,30 @@ def get_state() -> dict[str, Any]:
     path = state_path()
     if path and path.exists():
         return json.loads(path.read_text(encoding="utf-8"))  # type: ignore[no-any-return]
-    return {"flags": load("flag_list.example.json"), "features": load("feature_list.example.json"),
-            "overrides": {}, "persisted": []}
+    # Offline scenarios use stable demo names and states, but retain the captured
+    # top-level `feature` field shape. Adapter schema tests use the live fixtures directly.
+    names = {"new_checkout": "new-checkout", "banner_text": "banner-text",
+             "old_banner": "old-onboarding"}
+    flags = []
+    for source in load("flag_list.json"):
+        item = dict(source)
+        item["feature"] = names.get(str(source["feature"]), str(source["feature"]))
+        if item["feature"] in {"new-checkout", "banner-text"}:
+            item["enabled"] = True
+        flags.append(item)
+    flags.append({"feature": "max-items", "enabled": False, "value": 10})
+    features = []
+    for source in load("feature_list.json"):
+        item = dict(source)
+        item["name"] = names.get(str(source["name"]), str(source["name"]))
+        item["is_archived"] = item["name"] == "old-onboarding"
+        features.append(item)
+    features.append({"id": 900001, "name": "max-items", "is_archived": False})
+    features.extend([
+        {"id": 900002, "name": "dark-mode", "is_archived": False},
+        {"id": 900003, "name": "legacy-export", "is_archived": False},
+    ])
+    return {"flags": flags, "features": features, "overrides": {}, "persisted": []}
 
 
 def save_state(state: dict[str, Any]) -> None:
@@ -83,7 +105,7 @@ def target_key(opts: dict[str, list[str]]) -> str:
 
 def find(state: dict[str, Any], name: str) -> dict[str, Any]:
     for flag in state["flags"]:
-        if flag["feature"]["name"] == name:
+        if flag["feature"] == name:
             return flag  # type: ignore[no-any-return]
     fail(f"error: feature '{name}' not found")
     raise SystemExit(1)
@@ -126,7 +148,7 @@ def main() -> None:
     cmd = positional
 
     if cmd[:1] == ["config"]:
-        cfg = load("config.example.json")
+        cfg = load("config.json")
         cfg["environment"]["name"] = os.environ.get("FAKE_FLAGSMITH_ENV", cfg["environment"]["name"])
         if os.environ.get("FAKE_FLAGSMITH_PROJECT"):
             cfg["project"]["name"] = os.environ["FAKE_FLAGSMITH_PROJECT"]
@@ -186,7 +208,7 @@ def main() -> None:
         traits = dict(t.split("=", 1) for t in opts.get("--trait", []))
         out = []
         for flag in state["flags"]:
-            name = flag["feature"]["name"]
+            name = flag["feature"]
             hit = name == "new-checkout" and traits.get("plan") == "premium"
             out.append({"name": name, "enabled": True if hit else flag["enabled"], "value": flag["value"],
                         "reason": "TARGETING_MATCH" if hit else "DEFAULT", "variant": None})

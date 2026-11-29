@@ -1,0 +1,7 @@
+$ E:\hackathon\flagsmith-operator\.venv\Scripts\python.exe -m pytest tests/unit -q
+exit=0
+--- stdout ---
+........................................................................ [ 52%]
+................................................................         [100%]
+136 passed in 32.48s
+--- stderr ---

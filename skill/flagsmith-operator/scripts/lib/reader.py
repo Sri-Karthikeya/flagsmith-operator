@@ -30,5 +30,14 @@ def read_feature(
     data = cli.run_json(["feature", "list", "--include-archived"], scope=scope)
     for feature in adapter.parse_features(data):
         if feature.name == name:
-            return feature
+            if feature.archived is not None:
+                return feature
+            visible = cli.run_json(["feature", "list"], scope=scope)
+            active_names = {item.name for item in adapter.parse_features(visible)}
+            return adapter.FeatureInfo(
+                feature.name,
+                feature.feature_id,
+                feature.name not in active_names,
+                feature.description,
+            )
     raise adapter.AdapterError(f"Feature {name!r} not found in 'feature list --include-archived'.")

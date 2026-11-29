@@ -10,10 +10,10 @@ Creating a feature does not decide what production sees. State and value are set
 ## Read (no approval needed)
 
 ```
-flagsmith flag list --jq '(.results? // .)[] | "\(.name) \(.enabled)"'
+flagsmith flag list --jq '(.[] | "\(.feature) \(.enabled)")'
 flagsmith flag get NAME --jq '{enabled, value}'
 flagsmith feature get NAME
-flagsmith feature list --include-archived --jq '(.results? // .)[] | .name'
+flagsmith feature list --include-archived --jq '(.[] | .name)'
 ```
 
 Filters are Unverified (see cli-quickref.md). Say which environment you read from. Show only the rows asked for.

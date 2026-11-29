@@ -1,8 +1,7 @@
 """The ONLY place that reads Flagsmith CLI JSON.
 
-The official CLI reference documents commands and options but not the JSON field
-names. Every field name below is therefore a guess that must be confirmed against
-real output (see the repository STATUS notes). Each guess is one line in ASSUMPTIONS.
+Field paths below match scrubbed CLI captures. ASSUMPTIONS lists only fields that
+the available live captures did not establish.
 """
 
 from __future__ import annotations
@@ -13,18 +12,9 @@ from dataclasses import dataclass, field
 from typing import Any
 
 ASSUMPTIONS: list[str] = [
-    "A1 flag list/get: feature name is at 'name', 'feature.name' or 'feature_name'.",
-    "A2 flag list/get: on/off state is the boolean 'enabled'.",
-    "A3 flag list/get: value is at 'value', 'feature_state_value' or 'feature_state.feature_state_value'.",
-    "A4 flag list/get: feature id is at 'feature.id', 'feature_id' or 'id' (optional).",
-    "A5 list commands return a JSON array, or an object holding the array under 'results', 'flags', 'features' or 'items'.",
-    "A6 feature list: name at 'name'; archived state at 'is_archived' or 'archived' (optional); description at 'description' (optional).",
-    "A7 config: project at 'project'; environment at 'environment'; API host at 'api_url', 'api-url', 'apiUrl' or 'host'. Each may be a string or an object with 'name', 'id' or 'value'.",
-    "A8 evaluate: items carry name, enabled and value like flag list; 'reason' and 'variant' are optional (the v2.0.0 release notes say they were added).",
-    "A9 'flagsmith --version' prints a semantic version; v1 (npm) prints a 0.x number.",
-    "A10 'flagsmith auth status' exits 0 when logged in or using static credentials, non-zero otherwise.",
-    "A11 Server /version answers with text that contains x.y.z; anything else means 'unknown'.",
-    "A12 Value type is inferred from the JSON type (bool, int, str) because no type field is documented.",
+    "The safe config capture exposes project.name and environment.name only. API host parsing remains unverified; context uses the documented Cloud default unless explicitly configured.",
+    "Captured flag values are null or strings. Integer and boolean remote value type inference has not been confirmed by a live capture.",
+    "The captured evaluate responses include reason but no variant field; variant parsing remains optional and unverified.",
 ]
 
 # Codex adds an operation here only after its matrix row says Undo tested = yes.
@@ -134,27 +124,20 @@ def infer_type(value: Any) -> str | None:
 
 
 def as_list(data: Any) -> list[Any]:
-    """Return the array inside a list-command result (assumption A5)."""
+    """Return a captured list-command array."""
     if isinstance(data, list):
         return data
-    if isinstance(data, Mapping):
-        for key in ("results", "flags", "features", "items"):
-            if isinstance(data.get(key), list):
-                return list(data[key])
-    raise AdapterError("Expected a JSON array (or results/flags/features/items) from the CLI.")
+    raise AdapterError("Expected a JSON array from the CLI.")
 
 
 def parse_flag(obj: Any) -> FlagState:
     """Parse one flag object. Raises AdapterError if name or enabled is missing."""
-    name = _first(obj, [("name",), ("feature", "name"), ("feature_name",)], "name")
+    name = _first(obj, [("feature",)], "feature")
     enabled = _first(obj, [("enabled",)], "enabled")
     if not isinstance(enabled, bool):
         raise AdapterError(f"Field 'enabled' for {name!r} is not a boolean: {enabled!r}.")
-    value = _first_opt(
-        obj,
-        [("value",), ("feature_state_value",), ("feature_state", "feature_state_value")],
-    )
-    fid = _first_opt(obj, [("feature", "id"), ("feature_id",), ("id",)])
+    value = _first_opt(obj, [("value",)])
+    fid = None
     return FlagState(str(name), enabled, value, infer_type(value), fid)
 
 
@@ -178,7 +161,7 @@ def parse_features(data: Any) -> list[FeatureInfo]:
     out: list[FeatureInfo] = []
     for item in as_list(data):
         name = _first(item, [("name",)], "name")
-        archived = _first_opt(item, [("is_archived",), ("archived",)])
+        archived = _first_opt(item, [("is_archived",)])
         desc = _first_opt(item, [("description",)])
         out.append(
             FeatureInfo(
@@ -196,18 +179,15 @@ def parse_config(data: Any) -> ContextInfo:
     if not isinstance(data, Mapping):
         raise AdapterError("Expected a JSON object from 'flagsmith config'.")
     return ContextInfo(
-        _scalar(_first_opt(data, [("project",)])),
-        _scalar(_first_opt(data, [("environment",)])),
-        _scalar(_first_opt(data, [("api_url",), ("api-url",), ("apiUrl",), ("host",)])),
+        _scalar(_first_opt(data, [("project", "name")])),
+        _scalar(_first_opt(data, [("environment", "name")])),
+        None,
     )
 
 
 def parse_evaluation(data: Any) -> list[Evaluation]:
     """Parse ``flagsmith evaluate`` output (one object or a list of them)."""
-    is_collection = isinstance(data, list) or (
-        isinstance(data, Mapping)
-        and any(isinstance(data.get(key), list) for key in ("results", "flags", "features", "items"))
-    )
+    is_collection = isinstance(data, list)
     items = as_list(data) if is_collection else [data]
     out: list[Evaluation] = []
     for item in items:

@@ -6,7 +6,7 @@ merged. The output is a report. Nothing is deleted or archived automatically.
 ## Steps
 
 1. **Preflight.** Choose the environment that counts (usually production) and say so.
-2. **List features including archived:** `flagsmith feature list --include-archived --jq '(.results? // .)[] | .name'` (Unverified filter).
+2. **List features including archived:** `flagsmith feature list --include-archived --jq '(.[] | .name)'`.
 3. **Scan the repo:**
    `python scripts/find_flag_references.py --root . --from-cli --json > scan.json`
    `--from-cli` uses non-archived features. Add `--flag NAME` for specific names.

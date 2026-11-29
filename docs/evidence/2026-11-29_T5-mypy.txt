@@ -1,0 +1,10 @@
+$ E:\hackathon\flagsmith-operator\.venv\Scripts\mypy.exe --strict skill
+exit=1
+--- stdout ---
+skill\flagsmith-operator\scripts\lib\context.py:88: error: Unused "type: ignore" comment  [unused-ignore]
+skill\flagsmith-operator\scripts\lib\context.py:88: error: Item "object" of "object | Any" has no attribute "__enter__"  [union-attr]
+skill\flagsmith-operator\scripts\lib\context.py:88: note: Error code "union-attr" not covered by "type: ignore[attr-defined]" comment
+skill\flagsmith-operator\scripts\lib\context.py:88: error: Item "object" of "object | Any" has no attribute "__exit__"  [union-attr]
+skill\flagsmith-operator\scripts\restore.py:49: error: Returning Any from function declared to return "bool"  [no-any-return]
+Found 4 errors in 2 files (checked 15 source files)
+--- stderr ---

@@ -74,7 +74,7 @@ class Sandbox(unittest.TestCase):
     def flag_state(self, name: str) -> dict[str, Any]:
         """Read a flag straight from the fake CLI's state file."""
         data = json.loads(self.state.read_text(encoding="utf-8"))
-        return next(f for f in data["flags"] if f["feature"]["name"] == name)  # type: ignore[no-any-return]
+        return next(f for f in data["flags"] if f["feature"] == name)  # type: ignore[no-any-return]
 
     def make_restorable(self, *operations: str) -> None:
         """Pretend Codex proved undo for these operations (unit tests only)."""

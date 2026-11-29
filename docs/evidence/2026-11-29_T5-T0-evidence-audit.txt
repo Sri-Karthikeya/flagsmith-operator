@@ -1,0 +1,6 @@
+T0 committed evidence inspection (2026-11-29)
+Target: docs/evidence/2026-11-28_T0.txt and its git history only.
+History versions containing this path: 1.
+Key-shaped candidate occurrences: 34; 0 occurred in token/secret/password/API-key/authorization/bearer/credential-labeled context.
+Classification from surrounding output: 29 package/path strings and 5 other machine-generated output strings. Candidate values were never printed.
+Conclusion: no real credential or token found in this evidence file. No redaction or history rewrite performed. flagsmith.json was not opened or changed.

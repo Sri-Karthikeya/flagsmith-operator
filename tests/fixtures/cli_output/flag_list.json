@@ -1,0 +1,46 @@
+[
+  {
+    "feature": "show_demo_button",
+    "type": "multivariate",
+    "description": "",
+    "enabled": false,
+    "value": "control",
+    "segment_overrides": 0,
+    "identity_overrides": 0,
+    "code_references": 0,
+    "lifecycle_stage": "new"
+  },
+  {
+    "feature": "new_checkout",
+    "type": "standard",
+    "description": "T3 sandbox seed",
+    "enabled": false,
+    "value": null,
+    "segment_overrides": 1,
+    "identity_overrides": 0,
+    "code_references": 0,
+    "lifecycle_stage": "new"
+  },
+  {
+    "feature": "banner_text",
+    "type": "standard",
+    "description": "T3 sandbox seed",
+    "enabled": false,
+    "value": "Welcome",
+    "segment_overrides": 0,
+    "identity_overrides": 0,
+    "code_references": 0,
+    "lifecycle_stage": "new"
+  },
+  {
+    "feature": "old_banner",
+    "type": "standard",
+    "description": "T3 sandbox seed",
+    "enabled": true,
+    "value": null,
+    "segment_overrides": 0,
+    "identity_overrides": 0,
+    "code_references": 0,
+    "lifecycle_stage": "new"
+  }
+]

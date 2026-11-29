@@ -1,4 +1,4 @@
-"""adapter: every field it reads, plus a missing field. Fixtures are hand-written examples."""
+"""Adapter tests use scrubbed real CLI captures plus explicit malformed inputs."""
 
 import json
 import unittest
@@ -12,25 +12,18 @@ def fixture(name: str) -> object:
 
 
 class AdapterTests(unittest.TestCase):
-    def test_parse_flags_from_example_fixture(self) -> None:
-        flags = adapter.parse_flags(fixture("flag_list.example.json"))
-        self.assertEqual(len(flags), 5)
+    def test_parse_flags_from_live_capture(self) -> None:
+        flags = adapter.parse_flags(fixture("flag_list.json"))
+        self.assertEqual(len(flags), 4)
         by_name = {f.name: f for f in flags}
-        self.assertTrue(by_name["new-checkout"].enabled)
-        self.assertEqual(by_name["banner-text"].value, "Welcome!")
-        self.assertEqual(by_name["banner-text"].value_type, "string")
-        self.assertEqual(by_name["max-items"].value_type, "integer")
-        self.assertEqual(by_name["new-checkout"].feature_id, 11)
+        self.assertFalse(by_name["new_checkout"].enabled)
+        self.assertEqual(by_name["banner_text"].value, "Welcome")
+        self.assertEqual(by_name["banner_text"].value_type, "string")
+        self.assertIsNone(by_name["new_checkout"].feature_id)
 
-    def test_name_and_value_alternatives(self) -> None:
-        self.assertEqual(adapter.parse_flag({"name": "a", "enabled": False}).name, "a")
-        self.assertEqual(adapter.parse_flag({"feature_name": "b", "enabled": True}).name, "b")
-        got = adapter.parse_flag({"name": "c", "enabled": True, "feature_state_value": "v"})
-        self.assertEqual(got.value, "v")
-        nested = adapter.parse_flag(
-            {"name": "d", "enabled": True, "feature_state": {"feature_state_value": 3}}
-        )
-        self.assertEqual((nested.value, nested.value_type), (3, "integer"))
+    def test_flag_capture_fields(self) -> None:
+        got = adapter.parse_flag({"feature": "banner_text", "enabled": True, "value": "Welcome"})
+        self.assertEqual((got.name, got.value, got.value_type), ("banner_text", "Welcome", "string"))
 
     def test_bool_is_not_integer(self) -> None:
         self.assertEqual(adapter.infer_type(True), "boolean")
@@ -41,51 +34,53 @@ class AdapterTests(unittest.TestCase):
     def test_missing_field_raises_with_names_tried(self) -> None:
         with self.assertRaises(adapter.AdapterError) as ctx:
             adapter.parse_flag({"enabled": True})
-        self.assertIn("name", str(ctx.exception))
+        self.assertIn("feature", str(ctx.exception))
         with self.assertRaises(adapter.AdapterError):
             adapter.parse_flag({"name": "x"})
         with self.assertRaises(adapter.AdapterError):
             adapter.parse_flag({"name": "x", "enabled": "yes"})
 
     def test_list_shapes(self) -> None:
-        item = {"name": "a", "enabled": True}
-        for shape in ([item], {"results": [item]}, {"flags": [item]}, {"features": [item]}, {"items": [item]}):
+        item = {"feature": "a", "enabled": True}
+        for shape in ([item],):
             self.assertEqual(len(adapter.parse_flags(shape)), 1)
         with self.assertRaises(adapter.AdapterError):
             adapter.parse_flags({"nope": 1})
+        with self.assertRaises(adapter.AdapterError):
+            adapter.parse_flags({"results": [item]})
 
     def test_find_flag(self) -> None:
-        data = fixture("flag_list.example.json")
-        self.assertEqual(adapter.find_flag(data, "max-items").value, 10)
+        data = fixture("flag_list.json")
+        self.assertEqual(adapter.find_flag(data, "banner_text").value, "Welcome")
         with self.assertRaises(adapter.AdapterError):
             adapter.find_flag(data, "missing")
-        self.assertEqual(adapter.find_flag({"name": "z", "enabled": True}, "z").name, "z")
+        self.assertEqual(adapter.find_flag({"feature": "z", "enabled": True}, "z").name, "z")
 
     def test_parse_features(self) -> None:
-        feats = adapter.parse_features(fixture("feature_list.example.json"))
-        archived = [f.name for f in feats if f.archived]
-        self.assertEqual(archived, ["old-onboarding"])
+        feats = adapter.parse_features(fixture("feature_list.json"))
+        self.assertEqual(len(feats), 4)
+        self.assertEqual(next(f for f in feats if f.name == "banner_text").feature_id, 308138)
         self.assertEqual(adapter.parse_features([{"name": "x"}])[0].archived, None)
         with self.assertRaises(adapter.AdapterError):
             adapter.parse_features([{"id": 1}])
 
     def test_parse_config_forms(self) -> None:
-        info = adapter.parse_config(fixture("config.example.json"))
-        self.assertEqual((info.project, info.environment), ("hackathon-sandbox", "Development"))
-        self.assertEqual(info.api_url, "https://flagsmith.example.test")
-        plain = adapter.parse_config({"project": "p", "environment": "e", "host": "h"})
-        self.assertEqual((plain.project, plain.environment, plain.api_url), ("p", "e", "h"))
-        valued = adapter.parse_config({"project": {"value": "p2", "source": "flagsmith.json"}})
+        info = adapter.parse_config(fixture("config.json"))
+        self.assertEqual((info.project, info.environment), ("operator-sandbox", "Development"))
+        self.assertIsNone(info.api_url)
+        plain = adapter.parse_config({"project": {"name": "p"}, "environment": {"name": "e"}})
+        self.assertEqual((plain.project, plain.environment, plain.api_url), ("p", "e", None))
+        valued = adapter.parse_config({"project": {"name": "p2"}})
         self.assertEqual((valued.project, valued.environment), ("p2", None))
         with self.assertRaises(adapter.AdapterError):
             adapter.parse_config([])
 
     def test_parse_evaluation(self) -> None:
         many = adapter.parse_evaluation(
-            [{"name": "a", "enabled": True, "value": 1, "reason": "DEFAULT", "variant": "v1"}]
+            [{"feature": "a", "enabled": True, "value": 1, "reason": "DEFAULT", "variant": "v1"}]
         )
         self.assertEqual((many[0].reason, many[0].variant), ("DEFAULT", "v1"))
-        one = adapter.parse_evaluation({"name": "a", "enabled": False})
+        one = adapter.parse_evaluation({"feature": "a", "enabled": False})
         self.assertEqual((one[0].reason, one[0].variant), (None, None))
 
     def test_parse_version(self) -> None:
@@ -131,8 +126,10 @@ class AdapterTests(unittest.TestCase):
         state = adapter.FlagState("x", True, 5, "integer", 9)
         self.assertEqual(adapter.state_from_dict(adapter.state_to_dict(state)), state)
 
-    def test_assumptions_list_is_present(self) -> None:
-        self.assertGreaterEqual(len(adapter.ASSUMPTIONS), 10)
+    def test_remaining_assumptions_name_unobserved_fields(self) -> None:
+        self.assertEqual(len(adapter.ASSUMPTIONS), 3)
+        self.assertTrue(all("unverified" in item.lower() or "not present" in item.lower()
+                            or "confirmed" in item.lower() for item in adapter.ASSUMPTIONS))
 
 
 if __name__ == "__main__":

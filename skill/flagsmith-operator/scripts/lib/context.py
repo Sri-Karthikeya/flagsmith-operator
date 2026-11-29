@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Any
 
 from lib import adapter, cli
 
@@ -77,7 +78,7 @@ def resolve(
 
 def fetch_server_version(
     api_url: str,
-    opener: Callable[..., object] | None = None,
+    opener: Callable[..., Any] | None = None,
     timeout: int = 5,
 ) -> tuple[int, int, int] | None:
     """Read the unauthenticated /version endpoint. None means unknown (never 'old')."""
@@ -85,7 +86,7 @@ def fetch_server_version(
     try:
         request = urllib.request.Request(url, headers={"Accept": "application/json"})
         opener_fn = opener or urllib.request.urlopen
-        with opener_fn(request, timeout=timeout) as response:  # type: ignore[attr-defined]
+        with opener_fn(request, timeout=timeout) as response:
             body = response.read(4096).decode("utf-8", errors="replace")
     except (urllib.error.URLError, OSError, ValueError):
         return None

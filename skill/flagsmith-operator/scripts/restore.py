@@ -46,7 +46,8 @@ def _verify(record: dict[str, Any], scope: dict[str, str | None]) -> bool:
         want = adapter.state_from_dict(state)
         return actual.enabled == want.enabled and adapter.norm(actual.value) == adapter.norm(want.value)
     feature = reader.read_feature(record["name"], scope=scope)
-    return feature.archived == state.get("archived")
+    expected = state.get("archived")
+    return isinstance(expected, bool) and feature.archived is expected
 
 
 def run(args: argparse.Namespace) -> int:

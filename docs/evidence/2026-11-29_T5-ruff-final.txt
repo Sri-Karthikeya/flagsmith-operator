@@ -1,0 +1,5 @@
+$ E:\hackathon\flagsmith-operator\.venv\Scripts\ruff.exe check .
+exit=0
+--- stdout ---
+All checks passed!
+--- stderr ---

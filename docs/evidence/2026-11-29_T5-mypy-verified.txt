@@ -1,0 +1,5 @@
+$ E:\hackathon\flagsmith-operator\.venv\Scripts\mypy.exe --strict skill
+exit=0
+--- stdout ---
+Success: no issues found in 15 source files
+--- stderr ---

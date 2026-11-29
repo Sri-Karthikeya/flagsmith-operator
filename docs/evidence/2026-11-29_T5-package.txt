@@ -1,0 +1,31 @@
+$ E:\hackathon\flagsmith-operator\.venv\Scripts\python.exe package_skill.py
+exit=0
+--- stdout ---
+built=E:\hackathon\flagsmith-operator\dist\flagsmith-operator.zip
+files=24
+size_bytes=40778
+  flagsmith-operator/assets/report-template.md
+  flagsmith-operator/references/cli-quickref.md
+  flagsmith-operator/references/evaluation-debugging.md
+  flagsmith-operator/references/feature-management.md
+  flagsmith-operator/references/flag-maintenance.md
+  flagsmith-operator/references/incident-response.md
+  flagsmith-operator/references/release-workflow.md
+  flagsmith-operator/references/safety-rules.md
+  flagsmith-operator/scripts/find_flag_references.py
+  flagsmith-operator/scripts/generate_report.py
+  flagsmith-operator/scripts/lib/__init__.py
+  flagsmith-operator/scripts/lib/adapter.py
+  flagsmith-operator/scripts/lib/cli.py
+  flagsmith-operator/scripts/lib/context.py
+  flagsmith-operator/scripts/lib/guard.py
+  flagsmith-operator/scripts/lib/output.py
+  flagsmith-operator/scripts/lib/reader.py
+  flagsmith-operator/scripts/lib/redact.py
+  flagsmith-operator/scripts/lib/store.py
+  flagsmith-operator/scripts/preflight.py
+  flagsmith-operator/scripts/restore.py
+  flagsmith-operator/scripts/snapshot.py
+  flagsmith-operator/scripts/verify_change.py
+  flagsmith-operator/SKILL.md
+--- stderr ---

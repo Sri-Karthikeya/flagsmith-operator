@@ -11,7 +11,7 @@ from lib import context
 class ContextTests(support.Sandbox):
     def test_resolve_ok(self) -> None:
         ctx = context.resolve()
-        self.assertEqual((ctx.project, ctx.environment), ("hackathon-sandbox", "Development"))
+        self.assertEqual((ctx.project, ctx.environment), ("operator-sandbox", "Development"))
         self.assertEqual(ctx.production, "no")
 
     def test_missing_project_stops(self) -> None:

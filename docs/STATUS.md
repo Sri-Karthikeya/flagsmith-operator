@@ -36,37 +36,22 @@ Packaging: `package_skill.py` builds `dist/flagsmith-operator.zip`. 16 evals wri
 Offline results (see `docs/TEST_LOG.md`): unit 136 passed; failure 20 passed; live suites skipped without the sandbox variable
 and refuse on a mismatched project.
 
-## 3. Assumptions (copied from `scripts/lib/adapter.py`)
+## 3. Remaining adapter assumptions after T5
 
-The official docs show commands and options but **not JSON field names**. Check each line against real output, then fix `adapter.py`:
+`adapter.ASSUMPTIONS` contains only these four items; all other captured shapes were narrowed to the real T4 output:
 
-- A1 flag list/get: feature name is at 'name', 'feature.name' or 'feature_name'.
-- A2 flag list/get: on/off state is the boolean 'enabled'.
-- A3 flag list/get: value is at 'value', 'feature_state_value' or 'feature_state.feature_state_value'.
-- A4 flag list/get: feature id is at 'feature.id', 'feature_id' or 'id' (optional).
-- A5 list commands return a JSON array, or an object holding the array under 'results', 'flags', 'features' or 'items'.
-- A6 feature list: name at 'name'; archived state at 'is_archived' or 'archived' (optional); description at 'description' (optional).
-- A7 config: project at 'project'; environment at 'environment'; API host at 'api_url', 'api-url', 'apiUrl' or 'host'. Each may be a string or an object with 'name', 'id' or 'value'.
-- A8 evaluate: items carry name, enabled and value like flag list; 'reason' and 'variant' are optional (the v2.0.0 release notes say they were added).
-- A9 'flagsmith --version' prints a semantic version; v1 (npm) prints a 0.x number.
-- A10 'flagsmith auth status' exits 0 when logged in or using static credentials, non-zero otherwise.
-- A11 Server /version answers with text that contains x.y.z; anything else means 'unknown'.
-- A12 Value type is inferred from the JSON type (bool, int, str) because no type field is documented.
+- Archive state: the captured feature JSON did not include an archived boolean, so `reader.read_feature` derives it from whether the feature appears in default `feature list` versus `feature list --include-archived`; this list behavior still needs the B1.5 live read-back.
+- Config API host: only a safe projection of `project.name` and `environment.name` was saved because raw config may include the environment key. Adapter falls back to the documented Cloud API host.
+- Remote feature values: T4 showed null and string values, not integer or boolean values; the adapter's primitive type inference for those types is not live-confirmed.
+- Evaluation variant: captured evaluations exposed `reason`, not a `variant` field; parsing remains optional and unverified.
 
 Also unverified: the `--jq` filters in `references/` (they use the same guessed field names).
 
-## 4. Open questions (from CLI_COMMAND_MATRIX.md, section 5 of the spec)
+## 4. Open questions and T4 dispositions
 
-1. Does `flagsmith --version` exist and what does it print? (M01)
-2. Real JSON for `flag get`, `flag list`, `feature list`, `config`, `evaluate`: field names, value types.
-3. What happens when no project/environment is resolved (message, exit code)? Is `-e` really the SDK key and does `config` print a name?
-4. Rule JSON accepted by `segment create --rules` for a `% Split` rule (copy from a real segment's `segment get --json`).
-5. What do `feature update --archive` and `--unarchive` return? Do they change `flag list` output?
-6. Exact `/version` path and body on Flagsmith Cloud and self-hosted; what `latest` images report.
-7. Exact error and exit code when an environment has change-request workflows enabled, and when the server is too old.
-8. Does `flag update --enable --value X` in one call work? (the skill uses two separate commands to stay safe)
-9. Does `evaluate` report the matching segment? Real names of its `reason` and `variant` fields.
-10. Exit code of `auth status` when logged out; behaviour with only `FLAGSMITH_API_KEY` set.
+Resolved by captured evidence: CLI v2.0.0; field shapes for flag list/get, feature list/get and evaluation; `project.name` / `environment.name`; the 10% identity segment rule; evaluation `reason`/segment name; Cloud `/version` returns `image_tag=2.295.2`; archive/unarchive print `Updated feature`.
+
+Still unverified: error text when no context resolves; raw config API-host field; archive boolean in JSON; old-server and change-request workflow errors; combined enable+value update; logged-out/API-key-only auth behavior; and whether `--persist` writes identity data. See `docs/CLI_COMMAND_MATRIX.md` for per-command notes.
 
 ## 5. What Claude could not do, and why
 
@@ -161,3 +146,13 @@ Also unverified: the `--jq` filters in `references/` (they use the same guessed 
 - Open-question dispositions: the installed CLI is v2.0.0; captured JSON names/types, environment selection, the `$.identity.identifier` / `PERCENTAGE_SPLIT` rule, and evaluation reason fields are recorded above. Cloud `/version` was reachable and returned image tag 2.295.2. Archive and unarchive both returned `Updated feature`; `feature list --include-archived` included the feature, but its JSON did not expose an archive boolean. The minimum supported server version, self-hosted/latest `/version` values, old-server/workflow error text, logged-out/API-key-only auth behavior, whether a combined enable+value update succeeds, and `--persist` storage behavior were not proven in this sandbox and remain unverified (no old server/workflow or credential-only context was available; `--persist` was intentionally not used).
 - The final key-shaped scan is recorded in `docs/evidence/2026-11-29_T4-key-scan-final.txt`. Contextual credential patterns in history matched only existing test fixtures; the broader heuristic also flagged opaque strings in old T0 evidence. The local untracked `flagsmith.json` remains a key-shaped candidate and was not opened, printed, staged, or committed.
 - T4 is complete. T4 writes are evidenced, but the matrix remains at Checked until the capability-specific tests and failure cases in T6 provide the evidence required for Tested live. No credentials were committed.
+
+### T5 result (2026-11-29)
+
+- Inspected the committed T0 evidence file and its history without printing candidate values. Reviewed 34 key-shaped occurrences across its single historical version: 29 were package/path output and 5 were other machine-output strings; none appeared in credential-labeled context. No real key/token was found. No redaction or history rewrite was needed. `flagsmith.json` was not opened or changed. Evidence: `docs/evidence/2026-11-29_T5-T0-evidence-audit.txt`.
+- Reworked `adapter.py` to the T4 captured JSON: flag rows use `feature`/`enabled`/`value`, feature definitions use `id`/`name`/`default_value`/`enabled`, context names are under `project.name` and `environment.name`, and evaluation uses `name`/`enabled`/`value`/`reason`. Replaced the `.example.json` fixtures with scrubbed captures. Updated fake CLI scenario state to preserve unit-test behavior while using the captured flag field shape.
+- Archive state is absent from captured feature JSON. `reader.read_feature` now infers archive state by comparing the regular feature list with `--include-archived`; this read-back behavior remains for B1.5 to verify live.
+- Updated the documented list jq paths for `flag list` (`feature`) and feature lists (`name`). The actual CLI jq expressions could not be executed in Codex's process because its CLI process has no access to the human's keychain login. Field paths match the captured JSON; mark filter execution pending.
+- Fixed the two pre-existing strict-mypy issues in context handling and archive restore verification. Final offline checks: unit 136 passed; failure 20 passed; Ruff passed; strict mypy passed (15 source files); packaging passed. Raw output and one TEST_LOG row per final check are saved under `docs/evidence/`.
+- T5 implementation is complete and the final verification rerun passed: unit 136, failure 20, Ruff, strict mypy (15 source files), and packaging. Evidence: `docs/evidence/2026-11-29_T5-unit-verified.txt`, `T5-failure-verified.txt`, `T5-ruff-verified.txt`, `T5-mypy-verified.txt`, and `T5-package-verified.txt`.
+- The CLI jq filters were corrected against captured JSON shapes, but actual CLI executions remain unverified because this Codex process cannot access the human's keychain login. The matrix is still Checked; no capability is marked Tested live. Stop here for human review before T6.

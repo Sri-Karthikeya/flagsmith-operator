@@ -48,7 +48,7 @@ class SafetyFailureTests(support.Sandbox):
         self.assertIn("next=", proc.stdout)
 
     def test_unexpected_json_shape_stops_and_points_at_assumptions(self) -> None:
-        state = {"flags": [{"feature": {"name": "x", "id": 1}, "on": True}], "features": [], "overrides": {}, "persisted": []}
+        state = {"flags": [{"feature": "x", "on": True}], "features": [], "overrides": {}, "persisted": []}
         self.state.write_text(__import__("json").dumps(state))
         proc = self.script("verify_change.py", "--feature", "x", "--expect-enabled", "true")
         self.assertEqual(proc.returncode, 4)

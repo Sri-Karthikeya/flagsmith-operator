@@ -11,7 +11,7 @@ class PreflightTests(support.Sandbox):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         out = self.parse(proc.stdout)
         self.assertEqual(out["ready"], "true")
-        self.assertEqual(out["project"], "hackathon-sandbox")
+        self.assertEqual(out["project"], "operator-sandbox")
         self.assertEqual(out["production"], "no")
         self.assertTrue(out["cli"].startswith("ok"))
 

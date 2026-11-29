@@ -17,7 +17,7 @@ class SnapshotRestoreTests(support.Sandbox):
         self.assertEqual(out["restorable"], "false")
         self.assertIn("note", out)
         record = store.read_snapshot(out["snapshot_id"])
-        self.assertEqual(record["state"]["value"], "Welcome!")
+        self.assertEqual(record["state"]["value"], "Welcome")
         self.assertEqual(record["environment"], "Development")
         self.assertTrue(record["restore_commands"])
 
@@ -91,7 +91,7 @@ class RestoreApplyTests(support.Sandbox):
 
     def record(self, **over: object) -> str:
         base = {
-            "project": "hackathon-sandbox", "environment": "Development", "kind": "flag",
+            "project": "operator-sandbox", "environment": "Development", "kind": "flag",
             "name": "banner-text", "scope": {"segment": None, "identifier": None},
             "operation": "flag.update", "restorable": True,
             "state": {"name": "banner-text", "enabled": True, "value": "Welcome!",
