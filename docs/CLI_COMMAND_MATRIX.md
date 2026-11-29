@@ -58,7 +58,7 @@ Each block records syntax, required inputs, options, captured output shape where
 
 ### M04 `flag list`
 - Syntax: `flagsmith flag list [--feature NAME [--identities]] [--segment ID]`.
-- Output shape: captured array rows use `feature`, `enabled`, `value`; sample `docs/samples/flag-list.json`. `--jq`: `'(.[] | "\(.feature) \(.enabled)")'` (field paths match sample; CLI invocation unavailable in Codex's unlogged-in context).
+- Output shape: captured array rows use `feature`, `enabled`, `value`; sample `docs/samples/flag-list.json`. PowerShell-safe `--jq`: `'map({feature: .feature, enabled: .enabled})'` returns only the needed fields. The previous interpolation filter was split by PowerShell and failed; the corrected filter still needs a live rerun.
 - Verify: n/a. Undo: n/a. [reference](https://flagsmith.github.io/flagsmith-cli/flag/list/)
 
 ### M09/M10/M11/M12/M13 `flag enable | disable | update`

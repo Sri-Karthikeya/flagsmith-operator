@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 ASSUMPTIONS: list[str] = [
-    "The safe config capture exposes project.name and environment.name only. API host parsing remains unverified; context uses the documented Cloud default unless explicitly configured.",
+    "The safe config capture exposes project_name and environment_name only. API host parsing remains unverified; context uses the documented Cloud default unless explicitly configured.",
     "Captured flag values are null or strings. Integer and boolean remote value type inference has not been confirmed by a live capture.",
     "The captured evaluate responses include reason but no variant field; variant parsing remains optional and unverified.",
 ]
@@ -179,8 +179,8 @@ def parse_config(data: Any) -> ContextInfo:
     if not isinstance(data, Mapping):
         raise AdapterError("Expected a JSON object from 'flagsmith config'.")
     return ContextInfo(
-        _scalar(_first_opt(data, [("project", "name")])),
-        _scalar(_first_opt(data, [("environment", "name")])),
+        _scalar(_first_opt(data, [("project_name",), ("project", "name")])),
+        _scalar(_first_opt(data, [("environment_name",), ("environment", "name")])),
         None,
     )
 

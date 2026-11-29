@@ -1,0 +1,5 @@
+$ErrorActionPreference = 'Stop'
+& (Join-Path $PSScriptRoot 'live_runner_common.ps1') -Capability 'B1.2' -TestSelectors @(
+    'tests/cli/test_cli_commands.py::LiveCliTests::test_flag_get_matches_adapter',
+    'tests/e2e/test_workflows.py::WorkflowTests::test_b12_segment_rollout_step'
+)

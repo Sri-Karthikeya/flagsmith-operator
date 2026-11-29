@@ -1,0 +1,6 @@
+PowerShell syntax check for guarded T6 runner scripts
+
+Command: Windows PowerShell System.Management.Automation.Language.Parser::ParseFile over scripts/live_runner_common.ps1 and scripts/run_live_B1_1.ps1 through run_live_B1_5.ps1
+Result: parsed successfully (6 files, 0 parser errors).
+
+No live CLI commands or sandbox tests were run in Codex's shell because it cannot access the human's keychain login.

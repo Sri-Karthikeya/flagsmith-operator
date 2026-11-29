@@ -10,7 +10,7 @@ Creating a feature does not decide what production sees. State and value are set
 ## Read (no approval needed)
 
 ```
-flagsmith flag list --jq '(.[] | "\(.feature) \(.enabled)")'
+flagsmith flag list --jq 'map({feature: .feature, enabled: .enabled})'
 flagsmith flag get NAME --jq '{enabled, value}'
 flagsmith feature get NAME
 flagsmith feature list --include-archived --jq '(.[] | .name)'

@@ -149,11 +149,11 @@ def main() -> None:
 
     if cmd[:1] == ["config"]:
         cfg = load("config.json")
-        cfg["environment"]["name"] = os.environ.get("FAKE_FLAGSMITH_ENV", cfg["environment"]["name"])
+        cfg["environment_name"] = os.environ.get("FAKE_FLAGSMITH_ENV", cfg["environment_name"])
         if os.environ.get("FAKE_FLAGSMITH_PROJECT"):
-            cfg["project"]["name"] = os.environ["FAKE_FLAGSMITH_PROJECT"]
+            cfg["project_name"] = os.environ["FAKE_FLAGSMITH_PROJECT"]
         if os.environ.get("FAKE_FLAGSMITH_NOPROJECT"):
-            cfg.pop("project")
+            cfg.pop("project_name")
         print(json.dumps(cfg))
     elif cmd[:2] == ["flag", "list"]:
         print(json.dumps(state["flags"]))

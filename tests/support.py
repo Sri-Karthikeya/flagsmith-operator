@@ -97,10 +97,16 @@ def require_sandbox() -> None:
         raise unittest.SkipTest("Refusing: FLAGSMITH_SANDBOX_PROJECT is not set.")
     from lib import adapter, cli
 
-    info = adapter.parse_config(cli.run_json(["config"]))
+    info = adapter.parse_config(
+        cli.run_json(["config", "--jq", "{project_name: .project.name, environment_name: .environment.name}"])
+    )
     if info.project != expected:
         raise unittest.SkipTest(
             f"Refusing to run: active project {info.project!r} is not the sandbox project {expected!r}."
+        )
+    if info.environment != "Development":
+        raise unittest.SkipTest(
+            f"Refusing to run: active environment {info.environment!r} is not Development."
         )
 
 

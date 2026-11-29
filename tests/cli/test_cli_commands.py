@@ -36,8 +36,10 @@ class LiveCliTests(support.LiveCase):
         self.assertGreaterEqual(version[0], 2)  # type: ignore[index]
 
     def test_config_matches_adapter(self) -> None:
-        raw = cli.run_json(["config"])
-        (SAMPLES / "config.json").write_text(json.dumps(raw, indent=2))
+        raw = cli.run_json(
+            ["config", "--jq", "{project_name: .project.name, environment_name: .environment.name}"]
+        )
+        (SAMPLES / "config-context-safe.json").write_text(json.dumps(raw, indent=2))
         info = adapter.parse_config(raw)
         self.assertEqual(info.project, os.environ["FLAGSMITH_SANDBOX_PROJECT"])
         self.assertTrue(info.environment)
@@ -111,7 +113,9 @@ class LiveCliTests(support.LiveCase):
     def test_server_version_detection(self) -> None:
         from lib import context
 
-        info = adapter.parse_config(cli.run_json(["config"]))
+        info = adapter.parse_config(
+            cli.run_json(["config", "--jq", "{project_name: .project.name, environment_name: .environment.name}"])
+        )
         version = context.fetch_server_version(info.api_url or context.DEFAULT_API_URL)
         Path(support.ROOT / "docs" / "samples" / "server_version.txt").write_text(str(version))
         self.assertIn(context.writes_supported(version), {"supported", "unknown"})

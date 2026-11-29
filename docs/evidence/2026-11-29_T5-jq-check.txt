@@ -1,0 +1,15 @@
+T5 jq checks; human terminal output supplied to Codex.
+
+1. flagsmith flag list --jq '(.[] | "\(.feature) \(.enabled)")'
+Result: failed. The CLI reported an unknown command for the trailing interpolation text; PowerShell split the quoted expression before flagsmith received it. Corrected filter: flagsmith flag list --jq 'map({feature: .feature, enabled: .enabled})'. The corrected filter has not yet been rerun live.
+
+2. flagsmith flag get new_checkout --jq '{enabled, value}'
+Result: exit 0; {"enabled":false,"value":null}
+
+3. flagsmith feature list --include-archived --jq '(.[] | .name)'
+Result: exit 0; returned show_demo_button, new_checkout, banner_text, old_banner.
+
+4. flagsmith evaluate new_checkout --identity user-123 --trait plan=premium --jq .value
+Result: exit 0; null. This filter returns only the requested value.
+
+No credentials or environment keys were included in the supplied output.

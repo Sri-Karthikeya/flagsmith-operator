@@ -63,7 +63,7 @@ entries use `name`. The CLI jq expressions could not be run from this process be
 keychain login is not available here.
 
 ```
-flagsmith flag list --jq '(.[] | "\(.feature) \(.enabled)")'
+flagsmith flag list --jq 'map({feature: .feature, enabled: .enabled})'
 flagsmith flag get NAME --jq '{enabled, value}'
 flagsmith feature list --include-archived --jq '(.[] | .name)'
 ```

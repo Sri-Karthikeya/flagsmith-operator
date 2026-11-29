@@ -4,6 +4,8 @@ One row per test run by anyone. Evidence files are raw output in `docs/evidence/
 
 | Date | Who | What was run | Result | Evidence | Notes |
 |---|---|---|---|---|---|
+| 2026-11-29 | Human (terminal output supplied to Codex) | T5: four documented `--jq` checks | 3 passed; 1 failed due to PowerShell splitting a jq string interpolation filter | [2026-11-29_T5-jq-check.txt](evidence/2026-11-29_T5-jq-check.txt) | Replaced the failing flag-list filter with `map({feature: .feature, enabled: .enabled})`, which returns only needed fields and avoids embedded quotes; corrected live rerun pending. |
+| 2026-11-29 | Codex | T6 guarded runner syntax check: Windows PowerShell parser over common helper and B1.1-B1.5 entry points | 6 files parsed, 0 syntax errors | [2026-11-29_T6-runner-parse.txt](evidence/2026-11-29_T6-runner-parse.txt) | No live tests run here. Runners verify project/environment, redact captured output before evidence/console, judge native exit codes, and keep per-test progress under ignored `.flagsmith-operator/live-runs/`. |
 | 2026-11-28 | Claude web | `python -m unittest discover -s tests/unit -t . -v` | 136 passed, 0 failed, 0 skipped | [2026-1128_unit.txt](evidence/2026-1128_unit.txt) | Fake CLI, hand-written fixtures. Not pytest (not installable). |
 | 2026-11-28 | Claude web | `python -m unittest discover -s tests/failure -t . -v` | 20 passed, 0 failed, 0 skipped | [2026-1128_failure.txt](evidence/2026-1128_failure.txt) | Timeout, missing binary, bad JSON, redaction, refusals. |
 | 2026-11-28 | Claude web | `tests/cli` and `tests/e2e` without `FLAGSMITH_SANDBOX` | 0 run, 2 classes skipped (as designed) | [2026-1128_live_skipped.txt](evidence/2026-1128_live_skipped.txt) | Live suites are written, **not run**. |
